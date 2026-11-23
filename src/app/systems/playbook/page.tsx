@@ -32,23 +32,21 @@ export const metadata: Metadata = {
 };
 
 const scriptSource = `#!/usr/bin/env python3
-import os, sys, json
+import os, json
 from urllib import request as http
 
 ANTHROPIC_KEY = os.environ["ANTHROPIC_API_KEY"]
 TG_TOKEN      = os.environ["TG_BOT_TOKEN"]
 TG_CHAT_ID    = os.environ["TG_CHAT_ID"]
 
-# --- 1. Ask Claude for the morning summary
-prompt = "Give me a 5-bullet morning brief. Today is " \\
-         + __import__('datetime').date.today().isoformat() + ". " \\
-         + "Cover: top news for property managers in Alabama, weather, " \\
-         + "one thing worth thinking about today. Be specific, no fluff."
+# --- 1. Ask Claude to organize the notes you supply
+notes = os.environ["BRIEF_NOTES"]
+prompt = "Turn these notes into a short action list. Only use the notes.\\n" + notes
 
 req = http.Request(
     "https://api.anthropic.com/v1/messages",
     data=json.dumps({
-        "model": "claude-haiku-5-5",
+        "model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"),
         "max_tokens": 600,
         "messages": [{"role": "user", "content": prompt}],
     }).encode(),
@@ -58,27 +56,35 @@ req = http.Request(
         "content-type": "application/json",
     },
 )
-data = json.loads(http.urlopen(req).read())
+with http.urlopen(req, timeout=60) as response:
+    data = json.loads(response.read())
 text = data["content"][0]["text"]
 
 # --- 2. Send it to Telegram
-http.urlopen(http.Request(
+send_request = http.Request(
     f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
     data=json.dumps({
         "chat_id": int(TG_CHAT_ID),
-        "text": "*Morning brief*\\n" + text,
-        "parse_mode": "Markdown",
+        "text": "Morning brief\\n" + text,
     }).encode(),
     headers={"content-type": "application/json"},
-))
+)
+with http.urlopen(send_request, timeout=60):
+    pass
 print("sent.")`;
 
-const testCommand = `ANTHROPIC_API_KEY=sk-ant-... \\
-TG_BOT_TOKEN=123456:ABC... \\
-TG_CHAT_ID=12345678 \\
+const testCommand = `set -a
+source ~/.morning-brief.env
+set +a
 python3 ~/morning-brief.py`;
 
-const cronLine = `0 8 * * * ANTHROPIC_API_KEY=sk-ant-... TG_BOT_TOKEN=123456:ABC... TG_CHAT_ID=12345678 /usr/bin/python3 /path/to/morning-brief.py >> /tmp/morning-brief.log 2>&1`;
+const envExample = `ANTHROPIC_API_KEY=your_api_key
+TG_BOT_TOKEN=your_bot_token
+TG_CHAT_ID=your_chat_id
+BRIEF_NOTES='Call the supplier. Review two open work orders.'
+# CLAUDE_MODEL=claude-haiku-5-5`;
+
+const cronLine = `0 8 * * * /bin/sh -c 'set -a; . "$HOME/.morning-brief.env"; set +a; /usr/bin/python3 "$HOME/morning-brief.py"' >> /tmp/morning-brief.log 2>&1`;
 
 export default function PlaybookStartPage() {
   return (
@@ -89,75 +95,27 @@ export default function PlaybookStartPage() {
     >
       <Playbook
         current="start"
-        eyebrow="Playbook"
-        title="Build your own version."
+        eyebrow="Playbook / Start"
+        title="Build your first workflow."
         lead={
-          <>
-            <p>
-              This is the teaching version of Carson&apos;s setup. It explains the idea in plain English so you can
-              copy it for your own work, whether that is a property portfolio, a client list, or just your own to-do
-              list. You do not need his tools or his data.
-            </p>
-            <p>
-              Four habits are what matter: everything that comes in goes to the right place, every repeating job has
-              an owner, anything risky waits for a person, and every job leaves a record. Copy those. Skip the parts
-              that don&apos;t fit.
-            </p>
-            <p>
-              <strong>Looking for the actual setup?</strong>{" "}The <Link href="/systems">Systems page</Link>{" "}shows
-              what Carson&apos;s system does every day. This playbook is the general version for
-              friends and colleagues building their own.
-            </p>
-          </>
+          <p>
+            Start with one job you repeat. Give it an owner, a reliable source, a review step, and a record of what
+            happened. Then use the quickstart to turn a short list of notes into a brief in Telegram.
+          </p>
         }
       >
-        <Section label="If you only read 3 things" title="The shortest path through the playbook.">
-          <Lead>
-            The whole playbook is four pages — Start, Build, Costs, and Reference. If you can only spare 15 minutes
-            today, read these three in order. They answer &ldquo;is this for me?&rdquo;, &ldquo;what does it
-            cost?&rdquo;, and &ldquo;how do I start?&rdquo;. Everything else is detail you can pick up later.
-          </Lead>
+        <Section label="Plan your first build" title="Choose a workflow worth repeating.">
           <Cards columns={3}>
-            <Card
-              marker="1"
-              title={<Link href="/systems/playbook/costs#honest">Will this help me?</Link>}
-              meta="4 min read · honest answer"
-            >
-              <p>
-                Six situations where you should not build this, plus a 5-minute test. Read it first so you
-                don&apos;t spend an evening on the wrong tool.
-              </p>
+            <Card title={<Link href="/systems/playbook/costs#honest">Is it a fit?</Link>}>
+              <p>Look for recurring work with a clear owner and a result you can check.</p>
             </Card>
-            <Card
-              marker="2"
-              title={<Link href="/systems/playbook/costs">What it costs</Link>}
-              meta="5 min read · honest bill"
-            >
-              <p>
-                Three sizes: about $20 a month, about $60–$135, and $400+ for the full setup, with what each
-                dollar pays for. Know the bill before you start.
-              </p>
+            <Card title={<Link href="/systems/playbook/costs">What will it cost?</Link>}>
+              <p>Estimate tool usage and the time it will take to review and maintain.</p>
             </Card>
-            <Card
-              marker="3"
-              title={<Link href="/systems/playbook#quickstart">30-minute quickstart</Link>}
-              meta="6 min read · build tonight"
-            >
-              <p>
-                The smallest version that really works: every morning an AI sends one useful summary to your
-                phone. Everything you need is included. Build it tonight, decide tomorrow whether to go further.
-              </p>
+            <Card title={<Link href="/systems/playbook/build">How should it work?</Link>}>
+              <p>Map what comes in, which source to check, and what a person needs to approve.</p>
             </Card>
           </Cards>
-          <Callout>
-            <p>
-              <strong>If you have 30 more minutes:</strong>{" "}the{" "}
-              <Link href="/systems/playbook/reference#broke">Things that broke</Link>{" "}and{" "}
-              <Link href="/systems/playbook/reference">FAQ</Link>{" "}sections on the Reference page cover the next 90% of
-              common questions. The glossary, also on Reference, explains any term you don&apos;t know, and the{" "}
-              <Link href="/systems/playbook/build">Build</Link>{" "}page goes deeper when you are ready.
-            </p>
-          </Callout>
         </Section>
 
         <Section id="start" label="The whole idea" title="Seven simple jobs.">
@@ -286,48 +244,28 @@ export default function PlaybookStartPage() {
 
         <Section id="quickstart" label="30-minute quickstart" title="One real automation, running every morning.">
           <Lead>
-            At the end you will have a short AI-written summary of one thing that matters to you, sent to your phone at
-            8 AM every day. Nothing else happens until you reply APPROVE. You will paste a few commands into your
-            computer&apos;s Terminal app. If that is new to you, an AI assistant can walk you through each one.
+            Take a few sample notes and have Claude turn them into an action list. The script sends the brief to
+            your Telegram bot. Once you see it arrive, schedule it for 8 AM.
           </Lead>
           <Cards>
-            <Card title="Concrete examples">
-              <p>
-                &ldquo;Read my last 24 hours of inbox and tell me what needs a reply&rdquo; → a 5-line message at 8 AM
-                → I reply APPROVE 1 and it drafts a reply to the first one.
-              </p>
-              <p>
-                &ldquo;Check yesterday&apos;s calendar and tell me what didn&apos;t get done&rdquo; → a list of what carried
-                over → I reply APPROVE and it goes on today&apos;s plan.
-              </p>
-              <p>
-                &ldquo;Read the property news for my market&rdquo; → three bullets → I reply APPROVE 2 and the
-                second one is saved to my notes.
-              </p>
+            <Card title="What to put in the notes">
+              <p>Try a supplier follow-up, two open work orders, or a reminder to check a lease date. Use sample details for the first run.</p>
             </Card>
-            <Card title="What you skip on night one">
-              <p>
-                The phone line, the team of specialists, the property-software connection, the notebook. All of
-                it.
-              </p>
-              <p>
-                You build those later, only after this first one feels obvious. Most people quit because they try to
-                skip to the end.
-              </p>
+            <Card title="What to add later">
+              <p>Connect one approved source and add a review step before using the output to draft replies or change records.</p>
             </Card>
           </Cards>
         </Section>
 
         <Section label="Step 1 · 5 minutes" title="Get a key for the AI.">
           <p>
-            Sign up at <code>console.anthropic.com</code>{" "}(Anthropic makes Claude). Add $5 of credit. Create an
+            Sign up at <code>console.anthropic.com</code>{" "}(Anthropic makes Claude). Set up API billing and create an
             API key, which is a private password that lets your script use the AI, and save it somewhere safe (a
             password manager, not a notes app).
           </p>
           <Callout>
             <p>
-              <strong>Why Anthropic specifically:</strong>{" "}it is what Carson uses. You can switch to ChatGPT or
-              Gemini later and everything else stays the same. Pick one for tonight.
+              <strong>Choosing a model.</strong> The example uses Claude Haiku. Use <code>CLAUDE_MODEL</code> to choose an available model ID from the <a href="https://platform.claude.com/docs/en/models/overview">Claude API model list</a>.
             </p>
           </Callout>
         </Section>
@@ -365,8 +303,9 @@ export default function PlaybookStartPage() {
               <strong>Let your computer run it:</strong> <code>chmod +x ~/morning-brief.py</code>
             </p>
             <p>
-              <strong>Test it now:</strong>
+              Save the settings in <code>~/.morning-brief.env</code>, then restrict access with <code>chmod 600 ~/.morning-brief.env</code>.
             </p>
+            <Code label="Private settings template">{envExample}</Code>
             <Code label="Test command">{testCommand}</Code>
             <p>If you see &ldquo;sent.&rdquo; and a message arrives on your phone, it works.</p>
           </Callout>
@@ -379,8 +318,7 @@ export default function PlaybookStartPage() {
           </p>
           <Code label="Crontab line">{cronLine}</Code>
           <p>
-            Save and close. Your computer will run it tomorrow at 8 AM and every day after. If something goes wrong,
-            the error is written to <code>/tmp/morning-brief.log</code>.
+            While the computer is awake at 8 AM, cron runs the script with the saved notes. Check <code>/tmp/morning-brief.log</code> for errors.
           </p>
           <Callout>
             <p>
@@ -421,7 +359,7 @@ export default function PlaybookStartPage() {
           </Cards>
         </Section>
 
-        <Section label="Skip the blank page" title="Starter pack: everything for night one.">
+        <Section id="starter-pack" label="Skip the blank page" title="Starter pack: everything for night one.">
           <Lead>
             Most people stall the first time they sit down to build, because the blank page is the hardest part. The
             starter pack is a download with the finished script from the quickstart, step-by-step setup notes, and
@@ -439,7 +377,7 @@ export default function PlaybookStartPage() {
                 <code>setup-telegram-bot.md</code>{" "}— a 5-minute walkthrough for setting up the chat bot.
               </p>
               <p>
-                <code>.env.example</code>{" "}— a fill-in-the-blanks file for your three private keys.
+                <code>.env.example</code>{" "}— a template for your credentials, sample notes, and model choice.
               </p>
               <p>
                 <code>crontab.example</code>{" "}— the one line that schedules it for 8 AM every day.
@@ -458,10 +396,10 @@ export default function PlaybookStartPage() {
                   Open <code>setup-telegram-bot.md</code>{" "}and follow it to set up your chat bot. (5 min)
                 </li>
                 <li>
-                  Sign up at <code>console.anthropic.com</code>, add $5 of credit. (5 min)
+                  Set up billing and create an API key at <code>console.anthropic.com</code>.
                 </li>
                 <li>
-                  Copy <code>.env.example</code>{" "}to <code>.env</code>, fill in the three values.
+                  Copy <code>.env.example</code>{" "}to <code>.env</code>, fill in your settings and sample notes.
                 </li>
                 <li>
                   Test: <code>set -a; source .env; set +a; python3 morning-brief.py</code>

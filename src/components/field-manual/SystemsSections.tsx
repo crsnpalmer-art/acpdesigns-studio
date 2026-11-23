@@ -12,7 +12,6 @@ import {
   knowledge,
   lyra,
   offPage,
-  requestLoop,
   requestPath,
   underTheHood,
   workflows,
@@ -42,34 +41,14 @@ function SectionHead({
   );
 }
 
-export function RequestLoop() {
-  return (
-    <section className={styles.loop} aria-labelledby="loop-title">
-      <h2 id="loop-title" className={styles.srOnly}>
-        One request, four moves
-      </h2>
-      <ol>
-        {requestLoop.map((step) => (
-          <li key={step.step}>
-            <em>{step.step}</em>
-            <strong>{step.title}</strong>
-            <span>{step.detail}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/** The automations themselves — shown first, above the specialist list. */
-export function Workflows() {
+function Workflows() {
   return (
     <section id="workflows" className={styles.section} aria-labelledby="workflows-title">
       <SectionHead
         id="workflows-title"
         eyebrow="The automations"
-        title="What runs without me."
-        lead={`${workflows.length} workflows that run every day or every week. Each one says what happens and where I step in.`}
+        title="What the workflows do."
+        lead="Three examples of the work we’re building around property operations."
         icon={FlowArrowIcon}
       />
       <div className={`${styles.cards} ${styles.cardsThree}`}>
@@ -96,12 +75,46 @@ export function Workflows() {
 export default function SystemsSections() {
   return (
     <>
+      <section id="tools" className={styles.section} aria-labelledby="tools-title">
+        <SectionHead
+          id="tools-title"
+          eyebrow="Studio stack"
+          title="The AI platforms we use."
+          lead="We choose tools by the task, from building software and reviewing records to answering a call."
+          icon={GearSixIcon}
+        />
+        <dl className={`${styles.toolGrid} ${styles.modelGrid}`}>
+          {underTheHood.models.map((m) => (
+            <div key={m.id}>
+              <dt>
+                <small>{m.role}</small>
+                {m.name}
+              </dt>
+              <dd>{m.blurb}</dd>
+            </div>
+          ))}
+        </dl>
+        <dl className={styles.toolGrid}>
+          {underTheHood.tools.map((t) => (
+            <div key={t.name}>
+              <dt>
+                <small>{t.category}</small>
+                {t.name}
+              </dt>
+              <dd>{t.blurb}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <Workflows />
+
       <section id="request-path" className={styles.section} aria-labelledby="request-path-title">
         <SectionHead
           id="request-path-title"
           eyebrow="Step by step"
           title="How one request moves."
-          lead="Every piece of work takes the same six steps, whether it starts with a phone call or a schedule."
+          lead="A typical request moves from intake through verification, review, and a record of what happened."
           icon={FlowArrowIcon}
         />
         <ol className={styles.path}>
@@ -201,44 +214,12 @@ export default function SystemsSections() {
         </dl>
       </section>
 
-      <section id="tools" className={styles.section} aria-labelledby="tools-title">
-        <SectionHead
-          id="tools-title"
-          eyebrow="Under the hood"
-          title="What it is built on."
-          lead="For the curious. The apps the system connects to, and which AI does which job."
-          icon={GearSixIcon}
-        />
-        <dl className={styles.toolGrid}>
-          {underTheHood.tools.map((t) => (
-            <div key={t.name}>
-              <dt>
-                <small>{t.category}</small>
-                {t.name}
-              </dt>
-              <dd>{t.blurb}</dd>
-            </div>
-          ))}
-        </dl>
-        <dl className={`${styles.toolGrid} ${styles.toolGridFour}`}>
-          {underTheHood.models.map((m) => (
-            <div key={m.id}>
-              <dt>
-                <small>{m.role}</small>
-                {m.name}
-              </dt>
-              <dd>{m.blurb}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       <section id="off-page" className={styles.section} aria-labelledby="off-page-title">
         <SectionHead
           id="off-page-title"
           eyebrow="The boundary"
           title="What stays off this page."
-          lead="How the system works is public. The private details are not."
+          lead="The public examples use summaries and omit private records."
           icon={LockKeyIcon}
         />
         <dl className={styles.toolGrid}>
@@ -256,7 +237,7 @@ export default function SystemsSections() {
           id="playbook-title"
           eyebrow="Build your own"
           title="The playbook is for you."
-          lead="Everything above is mine. The playbook is the general version: the same approach, built with your own tools on your own computer."
+          lead="Follow the Playbook to build one workflow with your own tools, then expand it as you learn."
           icon={BookOpenTextIcon}
         />
         <ul className={styles.links}>

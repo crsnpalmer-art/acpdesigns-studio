@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { numberWord, operatingStats } from "@/content/operating-map";
 import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
 import Playbook, { Faq, Lead, Section, TableWrap } from "@/components/field-manual/Playbook";
 
@@ -26,13 +25,13 @@ const glossary = [
   [
     "AI model",
     "A computer helper that reads, writes, summarizes, and sorts.",
-    "Claude and ChatGPT are both AI models.",
+    "Claude and ChatGPT are product families. A model is the specific system an app or API uses to generate its output.",
     "Give each one a job. Do not make one do everything.",
   ],
   [
     "Hermes",
-    "The program on Carson's Mac that receives work and hands it to the right specialist.",
-    "It gets a message, picks who handles it, and asks for approval if needed.",
+    "A local tool for coordinating AI agents and selected jobs.",
+    "It routes selected requests and records the handoff.",
     "Have one central place where work comes in and gets assigned.",
   ],
   [
@@ -157,9 +156,8 @@ export default function PlaybookReferencePage() {
     >
       <Playbook
         current="reference"
-        eyebrow="Common questions"
-        meta="6 min read"
-        title="Things friends always ask."
+        eyebrow="Playbook / Reference"
+        title="Questions from the field."
         lead={
           <p>
             Click a question to expand. If you have one that&apos;s not here, the answer is probably: I&apos;m still
@@ -170,7 +168,7 @@ export default function PlaybookReferencePage() {
         <Section label="Building it" title="Getting started.">
           <Faq question="How long did this take to build?">
             <p>
-              Evenings and weekends since March 2026 to get to what&apos;s on the Systems page today. The first useful
+              Evenings and weekends since January 2026 to get to what&apos;s on the Systems page today. The first useful
               version (one scheduled job that waits for my approval in chat) took about a weekend. Lyra (then called
               Sarah) took maybe three weeks. The shared notebook took a few weeks to get right. The rest was added
               a little at a time.
@@ -196,83 +194,36 @@ export default function PlaybookReferencePage() {
               for Mac and Linux.
             </p>
             <p>
-              On Windows, look at an online tool like n8n instead, or rent a small Linux computer online for about
-              $5 a month to run the schedule.
+              On Windows, look at an online tool like n8n instead, or use a hosted Linux machine to run the schedule.
             </p>
           </Faq>
-          <Faq question="Can I use ChatGPT instead of Claude?">
+          <Faq question="Can I use OpenAI or Gemini instead of Claude?">
             <p>
-              Yes. The approach works with any AI. In the script, swap Anthropic for OpenAI and change the model
-              name from <code>claude-haiku-5-5</code>{" "}to OpenAI&apos;s current small model. The request is worded
-              slightly differently, and an AI assistant can make that change for you.
-            </p>
-            <p>
-              That said, I use both Claude and OpenAI because they catch each other&apos;s mistakes. Two are better
-              than one. Pick either for night one and consider adding the other later.
+              Yes. The starter script uses Anthropic’s Messages API. To use another provider, update the API endpoint,
+              key, request format, and response parsing for that provider, then test against a few known inputs.
             </p>
           </Faq>
-          <Faq question="Why Telegram and not Slack / Discord / iMessage?">
+          <Faq question="Can I use a different chat app?">
             <p>
-              Three reasons: a chat bot takes five minutes to set up with nobody&apos;s permission, it is reliable,
-              and its threads let me organize {numberWord(operatingStats.agents)} agent lanes inside one app instead of {numberWord(operatingStats.agents)} different inboxes.
-            </p>
-            <p>
-              Slack works well for a team. iMessage does not allow bots. Discord works but is more than one person
-              needs.
+              Yes. The quickstart uses a Telegram bot. Choose the channel your team will actually check and make
+              approvals traceable to the person who gave them.
             </p>
           </Faq>
         </Section>
 
         <Section label="Safety & trust" title="What happens when things go wrong.">
           <Faq question="What happens when the AI makes something up?">
-            <p>
-              This is the single most important question, and the answer is:{" "}
-              <strong>the system is built so a made-up answer cannot do real damage</strong>. Anything risky
-              (account or money questions, legal issues, work orders, moving money) stops and waits for my approval
-              in chat, and scheduled jobs cannot take risky actions at all. Simple factual replies (property facts,
-              prices, how-tos) can go out automatically, but only after a safety check that holds anything
-              uncertain for me.
-            </p>
-            <p>
-              The mistakes that do slip through are small ones: a wrong date in a summary, a message sorted into
-              the wrong pile. I catch those in the morning review. They&apos;re embarrassing, not dangerous.
-            </p>
+            <p>Check factual claims against the source records. Hold sensitive actions for human review and record what the reviewer approved.</p>
           </Faq>
           <Faq question="What if the system crashes overnight?">
-            <p>
-              The Mac restarts it automatically. Any scheduled job that was missed is run again within 20 minutes.
-              Logins are checked several times a day, and I get a message if one stops working.
-            </p>
-            <p>
-              Net result: I&apos;ve had maybe one outage I noticed in the first 6 months, and the system told me about it before I
-              noticed it myself.
-            </p>
+            <p>Check the scheduler’s run history and confirm which outputs already exist before replaying a job. Design retries so they cannot send the same message or apply the same change twice.</p>
           </Faq>
           <Faq question="Is my information safe? Where does it go?">
-            <p>
-              Honest answer: it goes to the companies whose services I use. Anthropic, OpenAI, xAI, ElevenLabs,
-              Twilio, Cloudflare, Google. You have to decide whether you trust each one, and each has its own terms.
-            </p>
-            <p>
-              What I keep <em>off</em>{" "}this website: passwords, resident information, addresses, and financial
-              details. What I keep away from those companies: anything I would not want made public. There is a{" "}
-              <Link href="/systems#off-page">clear line</Link>{" "}I hold on every workflow.
-            </p>
-            <p>
-              If your information is legally protected (medical records, attorney-client material), this setup is
-              wrong for you. You need AI that runs entirely on machines you own.
-            </p>
+            <p>Data goes to the services involved in the workflow. Limit each service to the fields it needs and confirm its permissions, retention, and data handling before connecting a real account.</p>
+            <p>See the <Link href="/systems#off-page">Systems data boundaries</Link> for what the studio keeps out of public examples.</p>
           </Faq>
-          <Faq question="What if I miss a message and an emergency goes unhandled?">
-            <p>
-              Emergencies take a fast lane: an alert in a chat thread reserved for emergencies and a text message to
-              my phone, both at once. If I miss both, I have bigger problems than the AI.
-            </p>
-            <p>
-              For non-emergencies, the answer is: nothing terrible happens. The work waits. I review it the next
-              time I check the chat. Only routine, fact-only replies go out on their own; anything that needs
-              judgment waits for me.
-            </p>
+          <Faq question="What if I miss an urgent alert?">
+            <p>Give urgent intake a designated person and a backup channel. Test the escalation path and agree who takes over if an alert goes unacknowledged.</p>
           </Faq>
           <Faq question="How do I undo it if I hate it?">
             <p>
@@ -298,28 +249,8 @@ export default function PlaybookReferencePage() {
               instruction. It is less &ldquo;fixing the system&rdquo; and more &ldquo;running the system.&rdquo;
             </p>
           </Faq>
-          <Faq question="What if I just want the cheap version?">
-            <p>
-              The 30-minute quickstart costs about $20/month total. That is a real, useful automation: a daily AI
-              summary, your approval in chat, one scheduled job. You can stop there and most people probably should.
-            </p>
-            <p>
-              The <Link href="/systems/playbook/costs">full setup</Link>{" "}(its AI plans alone run about
-              $400/month) makes sense if you run a real business with work that repeats. If you&apos;re an
-              individual, the cheap version is probably enough.
-            </p>
-          </Faq>
-          <Faq question="Did this actually save you money or just shift it?">
-            <p>
-              For me running a property business: it&apos;s saved money. The alternative would have been hiring a
-              part-time assistant (~$2,000/month at minimum) or accepting more things falling through. Roughly $400 and up a month
-              for a system that answers the phone and sorts the inbox around the clock is a clear win.
-            </p>
-            <p>
-              If I were running it just for myself with no business behind it, I&apos;d probably break
-              even on the cheap version and lose money on the full version. Be honest about the math for your
-              situation.
-            </p>
+          <Faq question="How much should I budget for the first workflow?">
+            <p>Price one scheduled brief using your chosen model, expected usage, and where it will run. The <Link href="/systems/playbook/costs">Costs chapter</Link> shows how to estimate tool charges and staff time.</p>
           </Faq>
         </Section>
 

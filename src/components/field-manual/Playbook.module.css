@@ -146,15 +146,6 @@
   transform: scaleX(1);
 }
 
-.subNavIndex {
-  color: var(--muted);
-  font-family: var(--label);
-  font-weight: 700;
-  font-size: 0.75rem;
-  grid-row: span 2;
-  padding-top: 0.3rem;
-}
-
 .subNav strong {
   font-size: 1rem;
   font-weight: 600;
@@ -585,11 +576,7 @@
   }
 
   .subNav small,
-  .subNavIndex {
-    display: none;
-  }
-
-  .subNav a {
+    .subNav a {
     grid-template-columns: minmax(0, 1fr);
     padding: 0.75rem 0;
   }
@@ -607,4 +594,112 @@
 /* Sub-headings that follow body copy inside one section (privacy page). */
 .section :is(p, ul, ol) + h3 {
   margin-top: 2.25rem;
+}
+
+.studio {
+  --display: var(--label);
+  --gutter: var(--studio-padding);
+  --radius: 0;
+}
+
+.studio .intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.33fr);
+  gap: clamp(1.5rem, 6vw, 6rem);
+  align-items: center;
+  border-bottom: 4px solid var(--accent);
+}
+
+.studio .intro h1 {
+  font: 800 clamp(3rem, 7.2vw, 7.75rem) / 0.94 var(--label);
+  letter-spacing: -0.067em;
+  margin: 0.85rem 0 1.4rem;
+  max-width: 13ch;
+  text-wrap: initial;
+}
+
+.studio .eyebrow,
+.studio .label {
+  font-family: var(--mono);
+  letter-spacing: 0.07em;
+}
+
+.studio .section h2 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.studio .subNav {
+  top: 0;
+}
+
+.studio .subNav a {
+  display: block;
+  padding-left: clamp(0.4rem, 1.1vw, 1.1rem);
+}
+
+.studio .subNav small {
+  display: block;
+}
+
+.studio .subNav a[aria-current="page"] {
+  background: var(--accent);
+}
+
+.studio .subNav a[aria-current="page"]::after {
+  width: 100%;
+}
+
+@media (max-width: 530px) {
+  .studio .subNav small {
+    display: none;
+  }
+
+  .studio .subNav a {
+    padding-right: 0.25rem;
+  }
+
+  .studio .subNav strong {
+    font-size: 0.875rem;
+  }
+}
+
+.chapterLinks {
+  background: var(--dark-raised);
+  border: 1px solid var(--line-dark);
+  padding: 1rem 1.25rem;
+}
+
+.chapterLinks p {
+  color: var(--on-dark-muted);
+  font: 650 0.73rem / 1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.chapterLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.chapterLinks a + a {
+  border-top: 1px solid var(--line-dark);
+}
+
+.chapterLinks svg {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .studio .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

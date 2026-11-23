@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
-
-const displayFont = Bodoni_Moda({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 const sansFont = Manrope({
   subsets: ["latin"],
@@ -25,7 +19,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "ACP Designs Studio — Real work. Better systems.",
+    title: "ACP Designs Studio — Built for real work.",
     description:
       "Useful systems for real property operations, practical software, and human-supervised AI.",
     url: "/",
@@ -34,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ACP Designs Studio — Real work. Better systems.",
+    title: "ACP Designs Studio — Built for real work.",
     description:
       "Useful systems for real property operations, practical software, and human-supervised AI.",
   },
@@ -69,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+    <html lang="en" className={sansFont.variable}>
       <body>
         {children}
         <script

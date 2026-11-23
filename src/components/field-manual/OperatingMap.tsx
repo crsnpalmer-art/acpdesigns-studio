@@ -1,4 +1,9 @@
+import Link from "next/link";
 import {
+  ArrowRightIcon,
+  ArrowDownIcon,
+  CubeIcon,
+  CodeIcon,
   BrainIcon,
   BuildingsIcon,
   ChatCircleDotsIcon,
@@ -13,14 +18,12 @@ import {
 } from "@phosphor-icons/react/ssr";
 import {
   agents,
-  numberWord,
-  operatingStats,
   snapshotDate,
   type Agent,
   type Job,
 } from "@/content/operating-map";
 import styles from "./OperatingMap.module.css";
-import SystemsSections, { RequestLoop, Workflows } from "./SystemsSections";
+import SystemsSections from "./SystemsSections";
 
 const icons = {
   main: CirclesThreePlusIcon,
@@ -34,8 +37,8 @@ const icons = {
   tweeter: XLogoIcon,
 } as const;
 
-const emptyChat = "Nothing scheduled. This specialist works when I ask.";
-const emptyMac = "Nothing always-on here.";
+const emptyChat = "This lane had no scheduled jobs in the snapshot.";
+const emptyMac = "This lane had no background jobs in the snapshot.";
 
 function JobList({ jobs, empty }: { jobs: Job[]; empty?: string }) {
   if (jobs.length === 0) {
@@ -113,70 +116,121 @@ function Dossier({ agent }: { agent: Agent }) {
   );
 }
 
+const projects = [
+  {
+    discipline: "Property operations",
+    title: "Leasing and maintenance",
+    description: "Lyra handles voice and text intake. Behind the scenes, we’re refining work-order reporting, renewals, and review queues around AppFolio.",
+    href: "/#lyra-demo",
+    action: "Try the Lyra demo",
+    icon: PhoneCallIcon,
+  },
+  {
+    discipline: "Property visualization",
+    title: "Interactive 3D tours",
+    description: "We turn architectural drawings into walkthroughs and renderings for Pinnacle Park, The Station, and First & Main.",
+    href: "/#case-studies",
+    action: "See property case studies",
+    icon: CubeIcon,
+  },
+  {
+    discipline: "Product development",
+    title: "The Portal",
+    description: "An iPhone app for following college football transfers, with a searchable feed organized around players and teams.",
+    href: "/#selected-work",
+    action: "See selected work",
+    icon: CodeIcon,
+  },
+];
+
+const reviewPath = [
+  ["Incoming", "Calls, texts, email, property records"],
+  ["Prepared", "Find the source, draft the next step"],
+  ["Reviewed", "A person decides on sensitive actions"],
+];
+
 export default function OperatingMap() {
   return (
-    <section id="operating-map" className={styles.map} aria-labelledby="systems-title">
+    <section id="operating-map" className={styles.map} aria-labelledby="systems-title" tabIndex={-1}>
       <header className={styles.intro}>
         <div>
-          <p>Systems · Hermes</p>
-          <h1 id="systems-title">{numberWord(operatingStats.agents, true)} specialists.<br />One chat.</h1>
+          <p className={styles.kicker}>ACP Designs Studio / Systems</p>
+          <h1 id="systems-title">The work behind <em>the work.</em></h1>
+          <p className={styles.lead}>
+            Property operations, interactive 3D, and software we build in the studio. Here’s
+            where AI fits into that work and where a person takes over.
+          </p>
+          <div className={styles.jumpLinks}>
+            <a href="#building">What we’re building <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#tools">AI platforms <ArrowDownIcon aria-hidden="true" /></a>
+          </div>
         </div>
-        <p className={styles.lead}>
-          Hermes is the AI team that helps me run the property business. This page shows
-          what it does in plain words: the work that runs on its own, who handles what, and
-          where a person still makes the call on money, leases, and legal.
-        </p>
+        <div className={styles.diagram}>
+          <p className={styles.kicker}>A property workflow</p>
+          <ol>
+            {reviewPath.map(([title, detail], index) => (
+              <li key={title} style={{ "--step": index } as React.CSSProperties}>
+                <span aria-hidden="true" />
+                <div><strong>{title}</strong><p>{detail}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </header>
 
-      <dl className={styles.stats} aria-label="Hermes public snapshot">
-        <div><dt>{String(operatingStats.agents).padStart(2, "0")}</dt><dd>AI specialists</dd></div>
-        <div><dt>{operatingStats.routines}</dt><dd>Scheduled jobs</dd></div>
-        <div><dt>{String(operatingStats.macJobs).padStart(2, "0")}</dt><dd>Always-on helpers</dd></div>
-        <div><dt>{String(operatingStats.chats).padStart(2, "0")}</dt><dd>Chat to run it all</dd></div>
-      </dl>
-
-      <RequestLoop />
-
-      <Workflows />
-
-      <header className={styles.teamHead}>
-        <p>The team</p>
-        <h2>Who handles what.</h2>
-        <span>Each specialist covers one part of the business. Open any scheduled job to see what it looks at, what it produces, and what is left for me.</span>
-      </header>
-
-      <div className={styles.layout}>
-        <nav className={styles.laneNav} aria-label="Specialists">
-          {agents.map((agent) => {
-            const Icon = icons[agent.id];
-            return (
-              <a key={agent.id} href={`#${agent.id}`}>
+      <div className={styles.body}>
+        <section className={styles.projects} id="building" aria-labelledby="building-title">
+          <h2 id="building-title">What we’re building<span>.</span></h2>
+          <div className={styles.projectGrid}>
+            {projects.map(({ discipline, title, description, href, action, icon: Icon }) => (
+              <article key={title}>
                 <Icon aria-hidden="true" />
-                <span>{agent.lane}</span>
-                <strong>{agent.name}</strong>
-              </a>
-            );
-          })}
-        </nav>
+                <p className={styles.kicker}>{discipline}</p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <Link href={href}>{action} <ArrowRightIcon aria-hidden="true" /></Link>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        <div className={styles.dossiers}>
-          {agents.map((agent) => (
-            <Dossier key={agent.id} agent={agent} />
-          ))}
-        </div>
+        <SystemsSections />
+
+        <details className={styles.archive}>
+          <summary>October Hermes operating map</summary>
+          <header className={styles.teamHead}>
+            <h2>How Hermes was organized.</h2>
+            <span>Snapshot from {snapshotDate}. The lanes and job descriptions show how this version was set up.</span>
+          </header>
+
+          <div className={styles.layout}>
+            <nav className={styles.laneNav} aria-label="October Hermes specialists">
+              {agents.map((agent) => {
+                const Icon = icons[agent.id];
+                return (
+                  <a key={agent.id} href={`#${agent.id}`}>
+                    <Icon aria-hidden="true" />
+                    <span>{agent.lane}</span>
+                    <strong>{agent.name}</strong>
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className={styles.dossiers}>
+              {agents.map((agent) => (
+                <Dossier key={agent.id} agent={agent} />
+              ))}
+            </div>
+          </div>
+        </details>
+
+        <footer className={styles.note}>
+          <ChatCircleDotsIcon aria-hidden="true" />
+          <p>See how the studio handles email and other data on the <Link href="/privacy">privacy page</Link>.</p>
+          <HardDrivesIcon aria-hidden="true" />
+        </footer>
       </div>
-
-      <SystemsSections />
-
-      <footer className={styles.note}>
-        <ChatCircleDotsIcon aria-hidden="true" />
-        <p>
-          Checked against the live system on {snapshotDate}. Public names only —
-          resident details, addresses, and logins stay off this page. Gmail handling is covered
-          on the <a href="/privacy">privacy page</a>.
-        </p>
-        <HardDrivesIcon aria-hidden="true" />
-      </footer>
     </section>
   );
 }

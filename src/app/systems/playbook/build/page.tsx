@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
-import { numberWord, operatingStats } from "@/content/operating-map";
 import Playbook, {
   Callout,
   Card,
@@ -206,13 +206,11 @@ export default function PlaybookBuildPage() {
     >
       <Playbook
         current="build"
-        eyebrow="How to build it"
-        meta="4 min read"
-        title="Build one workflow first."
+        eyebrow="Playbook / Build"
+        title="Design the workflow."
         lead={
           <p>
-            The safest way to copy this system is not to automate everything. Pick one task that wears you out, make
-            it easy to see, check that it works, and only then add the next.
+            Map the inputs, access, and approval steps. Use the prompts to build one workflow you can run by hand and verify before putting it on a schedule.
           </p>
         }
       >
@@ -447,7 +445,7 @@ export default function PlaybookBuildPage() {
           <Flow
             rows={[
               ["The AI", "Pick which AI does which kind of work: one for careful thinking, one for quick sorting, one for building things."],
-              ["The dispatcher", "Add one program that receives every request, sends it to the right specialist, and keeps the logs. Carson uses one called Hermes."],
+              ["The dispatcher", "Give a workflow a clear entry point, an owner, and a log. Hermes is one way the studio coordinates its local jobs."],
               ["The records", "Connect the software your business already runs on: your property software, spreadsheets, and accounting reports."],
               ["The messages", "Connect how people reach you: a chat app for approvals, email, and a phone line if you want one."],
               ["The schedule", "Put repeating work on a schedule, and keep the simple always-on checks separate from the work that takes judgment."],
@@ -498,32 +496,26 @@ export default function PlaybookBuildPage() {
           </TableWrap>
           <Callout>
             <p>
-              <strong>In Carson&apos;s setup today:</strong>{" "}Claude handles the dispatcher, leasing, collections, Lyra&apos;s
-              text replies, and record-keeping. OpenAI handles maintenance and system upkeep. Grok handles quick research.
-              ElevenLabs gives Lyra her voice.
+              I use Codex and Claude Code to build and review software. Hermes coordinates local agents and jobs,
+              while selected scheduled workflows run through Claude Duet. See the
+              {" "}<Link href="/systems#tools">studio’s platform overview</Link> for the other tools and their roles.
             </p>
           </Callout>
         </Section>
 
-        <Section label="The dispatcher" title="One program runs the team.">
+        <Section label="Orchestration" title="Give each workflow an owner.">
           <Cards>
-            <Card title="Always listening">
-              <p>One program stays on all the time. It receives every message and starts every scheduled job.</p>
+            <Card title="Routing">
+              <p>Define what starts the workflow, which tool takes it, and where to look up the run afterward.</p>
             </Card>
-            <Card title="The specialists">
-              <p>
-                {numberWord(operatingStats.agents, true)} of them: a dispatcher, leasing, Lyra on the phone line,
-                maintenance, collections, system upkeep, record-keeping, market research, and quick research.
-              </p>
-            </Card>
-            <Card title="What they can touch">
-              <p>Each specialist can reach only the files and software its own work needs.</p>
+            <Card title="Permissions">
+              <p>Give each workflow access to the files and software it needs. Start with read access to source records.</p>
             </Card>
             <Card title="Approvals">
-              <p>
-                Approvals happen in the chat. Work orders, sensitive messages, anything legal or financial, and anything
-                that deletes data wait for a person.
-              </p>
+              <p>Choose where reviews happen. Sensitive messages, account changes, and destructive actions wait for a person.</p>
+            </Card>
+            <Card title="Handoffs">
+              <p>Record who owns the next step, especially when a local job hands work to another scheduler or team.</p>
             </Card>
           </Cards>
         </Section>
@@ -540,14 +532,14 @@ export default function PlaybookBuildPage() {
             <tbody>
               {(
                 [
-                  ["Telegram", "The chat where alerts arrive and approvals happen.", "Start with one chat everyone can see. Every risky job needs one clear place to approve it."],
+                  ["Telegram", "A private channel for selected alerts and approvals.", "Start with one chat everyone can see. Every risky job needs one clear place to approve it."],
                   ["Google Workspace", "Email, spreadsheets, documents, and the calendar.", "If your team already lives here, use it as your first to-do list and record."],
                   ["AppFolio", "The property records: residents, work orders, vendors, occupancy, and late rent.", "Connect your main records. Read first, draft second, approve before anything is changed."],
                   ["ElevenLabs", "Lyra's voice on the phone line.", "Start with answering calls only. Let it gather details and hand off before it promises anything."],
                   ["Twilio", "The phone number and two-way texting.", "Keep opt-in and legal rules in the phone service itself, not in the AI."],
-                  ["iMessage", "A digest of business texts and a watch for urgent ones.", "Keep message checkers separate, so one failing does not stop the rest."],
+                  ["Hermes", "Local agents and selected background jobs.", "Log failures and verify the output before relying on an automated job."],
                   ["A handoff board", "A shared list for passing work from one specialist to another.", "Give every handoff an owner, so nothing falls between two people."],
-                  ["Vercel and Cloudflare", "Where this website and Lyra's text service are hosted.", "Use public pages to explain how it works, never to show private details."],
+                  ["Vercel", "Hosts the studio website.", "Use public pages to explain how it works, never to show private details."],
                   ["A robot browser", "Clicks through a website the way a person would, when there is no better way in.", "Use a proper connection when one exists. Use this for older websites and for screenshots as proof."],
                   ["Small scripts", "Short programs that download, sort, and report.", "Keep each one small, named, logged, and easy to run by hand before you schedule it."],
                 ] as const
@@ -564,134 +556,20 @@ export default function PlaybookBuildPage() {
           </TableWrap>
         </Section>
 
-        <Section label="Schedules" title="Two kinds of scheduled work.">
+        <Section label="Schedules" title="Schedule checks and reviews.">
+          <Lead>Choose an owner, a success record, and a fallback before putting work on a schedule.</Lead>
           <Cards>
-            <Card title="Jobs that take judgment">
-              <p>
-                The morning digest, occupancy, the tenant directory, lease renewals, the daily rent roll, the weekly
-                late-rent report and collections snapshot, the unit turn board, text digests, reviews of Lyra&apos;s
-                calls, tidying the notebook, daily logs, weekly reviews, backups, and a morning newsletter.
-              </p>
+            <Card title="Work-order reporting">
+              <p>Read the AppFolio records into a report, flag missing entries, and have a person check the output before sharing it.</p>
             </Card>
-            <Card title="Helpers that just keep running">
-              <p>
-                Only a handful: the dispatcher itself, checking email every five minutes, the daily download from
-                AppFolio, the weekly update of what Lyra knows, re-sending messages that failed, and collecting new
-                notes.
-              </p>
+            <Card title="Renewal review">
+              <p>Compare source dates with the team’s checklist. Prepare follow-ups and flag exceptions for a person to resolve.</p>
             </Card>
-          </Cards>
-          <p>
-            The rule is simple. If a job takes judgment, give it to an AI specialist on a schedule. If it only checks,
-            downloads, or keeps something alive, make it a plain script.
-          </p>
-        </Section>
-
-        <Section label="The scheduled jobs" title="What the repeating work covers.">
-          <Lead>
-            The real setup has {operatingStats.routines} scheduled jobs. They fall into these groups.
-          </Lead>
-          <TableWrap label="Scheduled job families">
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">What it does</th>
-                <th scope="col">Why it exists</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(
-                [
-                  [
-                    "Notebook upkeep",
-                    "Files new notes into the shared notebook and keeps recent decisions easy to find.",
-                    "Stops the AI from working from old notes.",
-                  ],
-                  [
-                    "Lyra call review (twice daily)",
-                    "Reviews calls and texts and flags anything that was handled poorly.",
-                    "Keeps the phone line useful and accountable.",
-                  ],
-                  ["Daily log", "Writes down what happened today.", "Tomorrow's work starts from the facts."],
-                  [
-                    "Weekly fix-it review",
-                    "Looks for repeated failures and turns them into rules or fixes.",
-                    "Prevents the same mistake from repeating quietly.",
-                  ],
-                  [
-                    "Property records download",
-                    "Brings over work orders, occupancy, and resident updates from the property software.",
-                    "Keeps every summary and follow-up based on current records.",
-                  ],
-                  [
-                    "Work-order sheets",
-                    "Turns the day's open work orders into one sheet for each vendor.",
-                    "Every vendor sees exactly what is theirs.",
-                  ],
-                  ["Morning digest", "Summarizes the properties and the open work.", "One message to start the day."],
-                  [
-                    "Occupancy report",
-                    "Shows which units are leased, empty, or about to change.",
-                    "Helps leasing and keeps owners informed.",
-                  ],
-                  [
-                    "Weekly collections snapshot",
-                    "Sums up late rent for the week.",
-                    "Turns the accounting numbers into something you can read in a minute.",
-                  ],
-                  [
-                    "Weekly late-rent report and daily rent roll",
-                    "Tracks who is past due and who needs a follow-up.",
-                    "Keeps late rent from slipping through.",
-                  ],
-                  [
-                    "Text digests and urgent-text watch",
-                    "Summarizes business texts three times a day and watches for urgent ones every 15 minutes in the daytime.",
-                    "Nothing important sits unanswered.",
-                  ],
-                  [
-                    "Lease renewal list",
-                    "Tracks upcoming renewals and the next step on each.",
-                    "Turns lease timing into tasks before it becomes urgent.",
-                  ],
-                  [
-                    "Tenant directory refresh",
-                    "Keeps resident contact details current.",
-                    "The system can always find the right person and unit.",
-                  ],
-                  [
-                    "Work-order history",
-                    "Keeps a longer record of past work orders.",
-                    "Helps with reports, vendor reviews, and spotting repeat problems.",
-                  ],
-                ] as const
-              ).map(([family, what, why]) => (
-                <tr key={family}>
-                  <td>
-                    <strong>{family}</strong>
-                  </td>
-                  <td>{what}</td>
-                  <td>{why}</td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrap>
-        </Section>
-
-        <Section label="Always running" title="The helpers that never stop.">
-          <Lead>{numberWord(operatingStats.macJobs, true)} small helpers run all the time on the studio Mac.</Lead>
-          <Cards>
-            <Card title="The dispatcher">
-              <p>Stays on so every specialist and the chat can reach each other.</p>
+            <Card title="Intake quality">
+              <p>Review a sample of completed calls or text handoffs to find missing context and update the approved answers.</p>
             </Card>
-            <Card title="The inbox">
-              <p>Checks email every five minutes and drafts leasing replies, so messages keep moving.</p>
-            </Card>
-            <Card title="Property records and Lyra">
-              <p>Runs the daily download from AppFolio and the weekly update of what Lyra knows.</p>
-            </Card>
-            <Card title="Safety nets">
-              <p>Re-sends messages that failed and collects new notes. Login checks, backups, and missed-job catch-up run on the schedule.</p>
+            <Card title="Background services">
+              <p>Keep routine checks, data pulls, and health signals in small scripts. Log failures so a person can tell when to retry.</p>
             </Card>
           </Cards>
         </Section>

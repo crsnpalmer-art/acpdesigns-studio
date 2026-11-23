@@ -1,48 +1,5 @@
-/* Systems page sections below the lane dossiers. Tokens come from .manual. */
+/* Systems workflow and platform sections. */
 
-.srOnly {
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}
-
-/* ---------- Request loop (dark strip) ---------- */
-
-.loop {
-  --fg: var(--on-dark);
-  --fg-muted: var(--on-dark-muted);
-  --rule: var(--line-dark);
-  background: var(--dark);
-  border-radius: var(--radius);
-  color: var(--fg);
-  margin-top: 1rem;
-  padding: 0.5rem clamp(1.25rem, 2.5vw, 2rem);
-}
-
-.loop ol {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.loop li {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  padding: 1.25rem 1.5rem 1.4rem 0;
-}
-
-.loop li + li {
-  border-left: 1px solid var(--rule);
-  padding-left: 1.5rem;
-}
-
-.loop em,
 .path em,
 .head > p,
 .card > p,
@@ -55,21 +12,6 @@
   font-style: normal;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.loop em {
-  color: var(--accent);
-}
-
-.loop strong {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.loop span {
-  color: var(--fg-muted);
-  font-size: 0.9375rem;
 }
 
 /* ---------- Section scaffolding ---------- */
@@ -327,8 +269,8 @@
   margin-top: 1rem;
 }
 
-.toolGridFour {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+.modelGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .toolGrid > div {
@@ -433,43 +375,46 @@
 
   .cardsThree,
   .toolGrid,
-  .toolGridFour,
+  .modelGrid,
   .path {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .loop ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .loop li:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
 
-  .loop li:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
 }
 
 @media (max-width: 700px) {
   .cardsThree,
   .links,
   .toolGrid,
-  .toolGridFour,
+  .modelGrid,
   .path,
-  .split,
-  .loop ol {
+  .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .loop li + li {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-    padding-left: 0;
-  }
 
   .defs > div {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.head h2 {
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.modelGrid > div {
+  --rule: var(--line-dark);
+  color: var(--on-dark);
+  background: var(--dark-raised);
+}
+
+.modelGrid dt small {
+  color: var(--accent);
+}
+
+.modelGrid dd {
+  color: var(--on-dark-muted);
 }

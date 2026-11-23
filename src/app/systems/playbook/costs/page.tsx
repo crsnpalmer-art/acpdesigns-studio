@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { numberWord, operatingStats, snapshotDate } from "@/content/operating-map";
 import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
 import Playbook, { Callout, Card, Cards, Lead, Section, TableWrap } from "@/components/field-manual/Playbook";
 
 const description =
-  "The honest monthly bill for an AI operating setup — from a ~$20 starter to the $400+ full stack — plus time saved, what didn't pay off, and who shouldn't build this.";
+  "Budget for an AI workflow with model usage, subscriptions, voice, hosting, and the time it takes to review and maintain.";
 
 export const metadata: Metadata = {
   title: "Playbook: Costs | ACP Designs Studio",
@@ -21,41 +20,6 @@ export const metadata: Metadata = {
     type: "article",
   },
 };
-
-type Row = readonly [string, string, string];
-
-function CostTable({ label, head, rows, total }: { label: string; head: Row; rows: readonly Row[]; total: React.ReactNode }) {
-  return (
-    <TableWrap label={label}>
-      <thead>
-        <tr>
-          {head.map((cell) => (
-            <th scope="col" key={cell}>
-              {cell}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(([service, role, cost]) => (
-          <tr key={service}>
-            <td>
-              <strong>{service}</strong>
-            </td>
-            <td>{role}</td>
-            <td>{cost}</td>
-          </tr>
-        ))}
-        <tr>
-          <td colSpan={2}>
-            <strong>Total</strong>
-          </td>
-          <td>{total}</td>
-        </tr>
-      </tbody>
-    </TableWrap>
-  );
-}
 
 function DontBuild({ id, title, lead, children }: { id?: string; title: string; lead: React.ReactNode; children: React.ReactNode }) {
   return (
@@ -75,119 +39,21 @@ export default function PlaybookCostsPage() {
     >
       <Playbook
         current="costs"
-        eyebrow="What it actually costs"
-        meta="5 min read"
-        title="The honest monthly bill."
-        lead={
-          <>
-            <p>
-              Most &ldquo;AI agent&rdquo; sites are vague about money. Here&apos;s the real picture: roughly what Carson
-              pays per month at his volume (property portfolio, 24/7 voice and text agent, {operatingStats.routines} scheduled
-              jobs, and {numberWord(operatingStats.agents)} AI specialists), and what the cheapest possible version costs if you&apos;re starting tonight.
-            </p>
-            <p>
-              These are honest estimates, not invoices. Your actual bill depends on call volume, message volume, model
-              choice, and how aggressive you get with caching.
-            </p>
-            <p>
-              <small>Counts verified {snapshotDate} · some prices still being confirmed</small>
-            </p>
-          </>
-        }
+        eyebrow="Playbook / Costs"
+        title="Budget for the work."
+        lead={<p>Estimate the tools, usage, and review time a workflow needs. Start with one job and use your own usage records to decide whether to expand.</p>}
       >
-        <Section label="Cheapest possible version" title="~$20 / month.">
-          <Lead>If you only build the 30-minute quickstart, here&apos;s what it costs:</Lead>
-          <CostTable
-            label="Cheapest version costs"
-            head={["Service", "What you use it for", "Monthly cost"]}
-            rows={[
-              ["Claude (the AI)", "One short summary every morning.", "~$3"],
-              ["Telegram", "The chat where it messages you and you approve.", "$0 (free)"],
-              ["Your computer", "Runs the schedule itself. No rented server needed.", "$0"],
-              ["Room for extra questions", "Asking the AI things through the day on the same account.", "~$15"],
-            ]}
-            total={<strong>~$18 / month</strong>}
-          />
+        <Section label="Cost drivers" title="What to price before you build.">
+          <TableWrap label="Workflow cost drivers">
+            <thead><tr><th scope="col">Setup</th><th scope="col">What to budget</th><th scope="col">What to measure</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">One scheduled brief</th><td>Model API usage and a machine or service to run the schedule.</td><td>Runs per month, tokens per run, and retry rate.</td></tr>
+              <tr><th scope="row">A team workflow</th><td>Model usage, team seats, connectors, and hosting.</td><td>Vendors billed, active seats, workflow volume, and human review time.</td></tr>
+              <tr><th scope="row">Voice and text intake</th><td>Voice usage, phone number, call minutes, texts, and monitoring.</td><td>Average call length, message volume, escalations, and follow-up time.</td></tr>
+            </tbody>
+          </TableWrap>
           <Callout>
-            <p>
-              <strong>Stays under $20 if</strong>{" "}you use the smallest, cheapest Claude model for everyday work and
-              only use the bigger ones when a question is truly hard. Most days, the small one is fine.
-            </p>
-          </Callout>
-        </Section>
-
-        <Section label="Mid-tier version" title="~$60–$135 / month.">
-          <Lead>
-            If you add a few real workflows (scheduled jobs, a shared dashboard, automatic inbox sorting) but still no
-            phone line:
-          </Lead>
-          <CostTable
-            label="Mid-tier costs"
-            head={["Service", "Role", "Monthly cost"]}
-            rows={[
-              ["Claude (the AI)", "Daily summaries, about ten scheduled jobs, and your own questions.", "$30–60"],
-              ["OpenAI (a second AI)", "Building scripts and giving second opinions.", "$20–40"],
-              ["Notion", "Dashboards and shared lists.", "$10 (Plus plan)"],
-              ["Vercel", "Hosting for a website. Free until it gets busy.", "$0–20"],
-              ["Cloudflare", "Only if you need a small always-on web service. The free tier is generous.", "$0–5"],
-              ["Domain name", "Optional but nice.", "~$1 (amortized)"],
-            ]}
-            total={<strong>~$60–135 / month</strong>}
-          />
-        </Section>
-
-        <Section label="Carson's full setup" title="$400+ / month.">
-          <Lead>
-            The real bill for the system on the <Link href="/systems">Systems page</Link>{" "}— 24/7 voice and text agent,
-            property operations, {operatingStats.routines} scheduled jobs, and {operatingStats.macJobs} Mac background services. The two AI plans alone
-            are about $400/month. The pay-as-you-go items below are still being added up, so no grand total is shown
-            yet:
-          </Lead>
-          <CostTable
-            label="Full setup costs"
-            head={["Service", "Role", "Monthly cost"]}
-            rows={[
-              [
-                "OpenAI / Codex",
-                "The OpenAI plan. Runs maintenance, system upkeep, and market research, and is the backup if Claude is unavailable.",
-                "~$200 (plan)",
-              ],
-              [
-                "Anthropic Claude",
-                "The Claude plan. Runs the dispatcher, leasing, collections, Lyra, and record-keeping.",
-                "~$200 (plan)",
-              ],
-              ["Claude, pay-as-you-go", "Drafting Lyra's text replies.", "Based on use"],
-              ["xAI Grok", "Quick research and web searches.", "Subscription (price to confirm)"],
-              ["ElevenLabs", "Lyra's voice. Cost rises with call minutes.", "Subscription (tier to confirm)"],
-              [
-                "Twilio",
-                "The phone number, two-way texting, and emergency texts.",
-                "Based on use",
-              ],
-              [
-                "AppFolio",
-                "Property management software. Per-unit pricing.",
-                "$$$ (separate business cost; not really “AI cost”)",
-              ],
-              ["Vercel", "Hosting for this website and others.", "Plan (to confirm)"],
-              ["Cloudflare", "The small web service behind Lyra's texting and approval links.", "Plan (to confirm)"],
-              ["Google Workspace", "Six email accounts.", "Per account (to confirm)"],
-              ["Cursor", "An AI tool for building and changing the scripts.", "Subscription (to confirm)"],
-            ]}
-            total={
-              <>
-                <strong>$400+ / month</strong>{" "}for the two AI plans, plus the pay-as-you-go items above (a fresh total is
-                still being added up; AppFolio not included)
-              </>
-            }
-          />
-          <Callout>
-            <p>
-              <strong>Important context:</strong>{" "}Carson is running this for a real property-management business. The
-              cost takes the place of hours of his own time each week plus a part-time assistant. The math works
-              because the alternative is not $0. It is another hire, or more things falling through.
-            </p>
+            <p>Track subscriptions separately from metered API use. Check each provider’s current rates and compare them with actual usage after the first week.</p>
           </Callout>
         </Section>
 
@@ -221,20 +87,9 @@ export default function PlaybookCostsPage() {
           </Cards>
         </Section>
 
-        <Section label="The honest math" title="Compare to the alternative." tone="dark">
-          <p>
-            If this system saves you 8 hours a week (a conservative estimate at Carson&apos;s full scale) and your time is
-            worth $50/hr, that&apos;s about $1,740/month of recovered time against a bill that starts around $400/month for
-            the AI plans. The hard part is being honest with yourself about whether you&apos;d actually <em>do</em>{" "}
-            something productive with the recovered hours.
-          </p>
-        </Section>
-
-        <Section id="impact" label="The headline" title="~8 hours per week, recovered.">
+        <Section id="impact" label="Time recovered" title="Measure time before and after.">
           <Lead>
-            Across all workflows combined, the system replaces about 8 hours of weekly work for me at property-portfolio
-            scale. Not all of that is &ldquo;time off&rdquo; — most of it gets reabsorbed by higher-leverage work I
-            couldn&apos;t get to before.
+            This earlier studio estimate illustrates how to compare workflows. Measure your own baseline and deduct the time you spend reviewing outputs, maintaining the system, and recovering from failures.
           </Lead>
           <TableWrap label="Weekly time saved by workflow">
             <thead>
@@ -280,8 +135,7 @@ export default function PlaybookCostsPage() {
           </TableWrap>
           <Callout>
             <p>
-              <strong>Caveat:</strong>{" "}~2 hr/wk of new work appeared — keeping the system tuned, fixing things that
-              broke, reviewing logs. So net is roughly 8 hours/wk, not 10.
+              <strong>Caveat:</strong>{" "}About two hours per week went to tuning, fixes, and review. The resulting estimate was about eight hours recovered per week.
             </p>
           </Callout>
         </Section>
@@ -404,44 +258,9 @@ export default function PlaybookCostsPage() {
           </Cards>
         </Section>
 
-        <Section label="The honest dollar math" title="Time × hourly value vs. monthly bill.">
-          <Lead>If your time is worth $X/hour and the system saves you 8 hours/week, the rough math:</Lead>
-          <TableWrap label="Return on time saved">
-            <thead>
-              <tr>
-                <th scope="col">If your hour is worth…</th>
-                <th scope="col">Monthly value of 8 hr/wk</th>
-                <th scope="col">Compared with the ~$400/month for AI plans</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(
-                [
-                  ["$25 (admin time)", "$870", "~2x return"],
-                  ["$50 (skilled professional)", "$1,740", "~4x return"],
-                  ["$100 (your time on real work)", "$3,480", "~9x return"],
-                  ["$200 (founder/owner doing $200/hr work)", "$6,960", "~17x return"],
-                ] as const
-              ).map(([rate, value, ret]) => (
-                <tr key={rate}>
-                  <td>{rate}</td>
-                  <td>{value}</td>
-                  <td>{ret}</td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrap>
-          <Callout>
-            <p>
-              <strong>The honest catch:</strong>{" "}these returns only matter if you actually <em>do</em>{" "}something with
-              the recovered time. If you&apos;d just spend it on Twitter, your effective hourly rate during the saved
-              hours is $0, and the math collapses to &ldquo;this is an expensive way to read more news.&rdquo;
-            </p>
-            <p>
-              Be honest with yourself about what you&apos;d actually do with the time before deciding whether the bill
-              is worth it.
-            </p>
-          </Callout>
+        <Section label="Value of time" title="Compare the time saved with the bill.">
+          <Lead>For example, eight hours per week comes to roughly 35 hours per month. At $50 an hour, that’s about $1,750 in time you can put toward other work.</Lead>
+          <p>Compare that estimate with actual subscription and usage charges. Track whether the recovered time reduced a backlog, improved service, or freed up capacity for other work.</p>
         </Section>
 
         <DontBuild

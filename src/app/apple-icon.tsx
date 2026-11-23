@@ -13,13 +13,13 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#171817",
-          color: "#f3efe6",
+          background: "#d9f76b",
+          color: "#18151e",
           fontFamily:
             "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           letterSpacing: "-0.04em",
           fontSize: 66,
-          fontWeight: 600,
+          fontWeight: 800,
         }}
       >
         ACP

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
 import OperatingMap from "@/components/field-manual/OperatingMap";
-import { numberWord, operatingStats } from "@/content/operating-map";
 
-const description = `${numberWord(operatingStats.agents, true)} AI specialists and ${operatingStats.routines} scheduled jobs that help run a property business — what each automation does, in plain words, and where a person still decides.`;
+const description = "Explore ACP Designs Studio’s property workflows, interactive 3D tours, software, and the AI platforms behind the work.";
 
 export const metadata: Metadata = {
   title: "Systems | ACP Designs Studio",

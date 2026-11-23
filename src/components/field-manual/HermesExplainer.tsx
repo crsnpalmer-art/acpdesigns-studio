@@ -19,7 +19,7 @@ import {
   WrenchIcon,
   XLogoIcon,
 } from "@phosphor-icons/react";
-import { agents, numberWord, operatingStats, snapshotDate, type AgentId } from "@/content/operating-map";
+import { agents, operatingStats, snapshotDate, type AgentId } from "@/content/operating-map";
 import styles from "./HermesExplainer.module.css";
 
 const views = [
@@ -52,14 +52,12 @@ export default function HermesExplainer() {
     <section id="hermes" className={styles.hermes} aria-labelledby="hermes-title">
       <header className={styles.intro}>
         <div>
-          <p>The AI team · Hermes</p>
-          <h2 id="hermes-title">A dispatcher and {numberWord(operatingStats.agents - 1)} specialists.<br />One chat to run them.</h2>
+          <p>October 2026 · Hermes snapshot</p>
+          <h2 id="hermes-title">How I organized Hermes.</h2>
         </div>
         <p className={styles.lead}>
-          An AI team that works the property business alongside me. It answers the leasing
-          line, sorts the inbox, tracks rent and renewals, lines up maintenance, and writes
-          down what happened. Routine work goes out on its own. Money, leases, and legal
-          still wait for a person.
+          This snapshot shows how I organized property work around local agents and jobs.
+          The Systems page covers the newer setup across Hermes, Claude, and the other tools in the studio.
         </p>
       </header>
 
@@ -71,8 +69,8 @@ export default function HermesExplainer() {
       </dl>
 
       <a className={styles.mapCta} href="/systems">
-        <span>See every automation</span>
-        <small>What runs on its own, who handles it, and where I step in.</small>
+        <span>Explore the studio systems</span>
+        <small>What we’re building, the platforms we use, and where people step in.</small>
         <ArrowRightIcon aria-hidden="true" />
       </a>
 
@@ -216,7 +214,7 @@ export default function HermesExplainer() {
       </div>
 
       <p className={styles.snapshot}>
-        <ShieldCheckIcon aria-hidden="true" />Checked against the live system on {snapshotDate}. Public names only.
+        <ShieldCheckIcon aria-hidden="true" />Historical snapshot from {snapshotDate}.
       </p>
     </section>
   );

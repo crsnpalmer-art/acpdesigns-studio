@@ -3,25 +3,22 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const alt =
-  "ACP Designs Studio — Real work. Better systems. Useful systems for real property operations.";
+  "ACP Designs Studio — Built for real work. Interactive 3D, AI-assisted property operations, and apps by Carson Palmer.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Field-manual palette, mirrored from FieldManual.module.css so the share card
-// and the page it links to read as the same object.
-const PAPER = "#f3efe6";
-const INK = "#171817";
-const MUTED = "#5d5a52";
-const ACCENT = "#f04a17";
-const LINE = "rgba(23, 24, 23, 0.1)";
-const RULE = "rgba(23, 24, 23, 0.22)";
+// Studio palette, mirrored from StudioHome.module.css (.studioTheme) so the share
+// card matches the dark hero of the page it links to.
+const PAPER = "#18151e";
+const INK = "#f5f1eb";
+const MUTED = "#c8c0cf";
+const ACCENT = "#d9f76b";
+const LINE = "rgba(183, 164, 211, 0.1)";
+const RULE = "rgba(245, 241, 235, 0.19)";
 
 export default async function Image() {
   const fontDir = join(process.cwd(), "src/app/og-fonts");
-  const [display, body] = await Promise.all([
-    readFile(join(fontDir, "BodoniModa-SemiBold.ttf")),
-    readFile(join(fontDir, "Manrope-SemiBold.ttf")),
-  ]);
+  const body = await readFile(join(fontDir, "Manrope-SemiBold.ttf"));
 
   // Faint grid, drawn as discrete rules — Satori has no repeating-gradient.
   const columns = Array.from({ length: 11 }, (_, i) => (i + 1) * 100);
@@ -107,7 +104,7 @@ export default async function Image() {
                   justifyContent: "center",
                   width: 46,
                   height: 46,
-                  background: INK,
+                  background: ACCENT,
                   color: PAPER,
                   fontSize: 17,
                   letterSpacing: "0.02em",
@@ -162,18 +159,14 @@ export default async function Image() {
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontFamily: "Bodoni",
-                fontSize: 96,
-                lineHeight: 1.04,
-                letterSpacing: "-0.015em",
+                fontSize: 104,
+                lineHeight: 0.98,
+                letterSpacing: "-0.045em",
                 color: INK,
               }}
             >
-              <div style={{ display: "flex" }}>Real work.</div>
-              <div style={{ display: "flex", flexDirection: "row" }}>
-                <span style={{ display: "flex" }}>Better systems</span>
-                <span style={{ display: "flex", color: ACCENT }}>.</span>
-              </div>
+              <div style={{ display: "flex" }}>Built for</div>
+              <div style={{ display: "flex", color: ACCENT }}>real work.</div>
             </div>
             <div
               style={{
@@ -185,7 +178,7 @@ export default async function Image() {
                 maxWidth: 760,
               }}
             >
-              Useful systems for real property operations — built for people, not dashboards.
+              Interactive 3D, AI-assisted property operations, and apps by Carson Palmer.
             </div>
           </div>
 
@@ -247,7 +240,6 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Bodoni", data: display, style: "normal", weight: 600 },
         { name: "Manrope", data: body, style: "normal", weight: 600 },
       ],
     },

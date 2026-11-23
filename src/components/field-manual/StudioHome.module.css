@@ -1,4 +1,4 @@
-.homeManual.homeManual {
+.studioTheme.studioTheme {
   --bg: #f2efe7;
   --surface: #fbf9f2;
   --ink: #1a171e;
@@ -576,5 +576,31 @@
   .heroLink svg,
   .phone {
     transition: none;
+  }
+}
+
+.header nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 760px) {
+  .interiorHeader nav .headerResource {
+    display: inline-flex;
+  }
+
+  .interiorHeader nav .headerWork {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .interiorHeader .brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
