@@ -6,13 +6,12 @@ import {
   ClipboardTextIcon,
   FlowArrowIcon,
   PhoneCallIcon,
-  ShieldCheckIcon,
 } from "@phosphor-icons/react/ssr";
 import DayTimeline from "./DayTimeline";
-import { numberWord, operatingStats } from "@/content/operating-map";
 import FieldManualChrome from "./FieldManualChrome";
 import HermesExplainer from "./HermesExplainer";
 import PropertyShowcase from "./PropertyShowcase";
+import StudioHomeIntro from "./StudioHomeIntro";
 import WorkflowFilm from "./WorkflowFilm";
 import styles from "./FieldManual.module.css";
 
@@ -128,86 +127,7 @@ export default function FieldManualPage() {
       skipHref="#main-content"
       skipLabel="Skip to the work"
     >
-      <section id="main-content" className={styles.hero} aria-labelledby="hero-title">
-        <Image
-          className={styles.heroImage}
-          src="/workflow-film/handoff.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-        />
-        <dl className={styles.heroProof} aria-label="ACP field snapshot">
-          <div className={styles.heroProofHead}><dt>Field snapshot</dt><dd>Live</dd></div>
-          <div><dt>109</dt><dd>Palmer-managed rentals</dd></div>
-          <div><dt>05</dt><dd>Communities</dd></div>
-          <div><dt>24/7</dt><dd>Answered calls</dd></div>
-        </dl>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>ACP Designs Studio · Tuscaloosa, Alabama</p>
-          <h1 id="hero-title">Real work. Better systems.</h1>
-          <p className={styles.heroLead}>
-            I go into the messy parts of property operations and come back with calm,
-            useful systems—built for people, not dashboards.
-          </p>
-          <div className={styles.heroActions}>
-            <a className={styles.primaryButton} href="#workflow">
-              Enter the field <ArrowRightIcon aria-hidden="true" />
-            </a>
-            <a className={styles.secondaryButton} href="/systems">
-              Systems map <ArrowUpRightIcon aria-hidden="true" />
-            </a>
-          </div>
-          <p className={styles.approvalStamp}>
-            <ShieldCheckIcon aria-hidden="true" />
-            Human judgment stays in the loop
-          </p>
-        </div>
-      </section>
-
-      <WorkflowFilm />
-
-      <section id="work-stats" className={styles.workStats} aria-labelledby="work-stats-title">
-        <div className={styles.workStatsIntro}>
-          <p className={styles.sectionLabel}>Work in numbers</p>
-          <h2 id="work-stats-title">What the work supports.</h2>
-          <p>Real properties, real residents, and real calls.</p>
-        </div>
-        <div className={styles.workStatsBody}>
-          <dl className={styles.workStatsGrid}>
-            <div>
-              <dt>109</dt>
-              <dd>Rental units</dd>
-              <p>Homes where these systems answer calls, track rent, and line up repairs.</p>
-            </div>
-            <div>
-              <dt>05</dt>
-              <dd>Communities</dd>
-              <p>Pinnacle Park, First and Main, The Station, Forest Lake, and Rosemary Circle.</p>
-            </div>
-            <div>
-              <dt>24/7</dt>
-              <dd>Answered calls</dd>
-              <p>Leasing and maintenance calls and texts, picked up day or night.</p>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section className={styles.chapterMap} aria-labelledby="chapter-map-title">
-        <div>
-          <p className={styles.sectionLabel}>Chapters</p>
-          <h2 id="chapter-map-title">Where to go from here.</h2>
-        </div>
-        <div>
-          <ol>
-            <li><span>01</span><a href="#projects"><strong>Projects</strong><small>Live work, real impact.</small></a></li>
-            <li><span>02</span><a href="/systems"><strong>Systems</strong><small>A dispatcher and {numberWord(operatingStats.agents - 1)} specialists, and every job they run.</small></a></li>
-            <li><span>03</span><a href="#systems"><strong>How I work</strong><small>Operations become systems.</small></a></li>
-            <li><span>04</span><a href="#field-notes"><strong>What I&apos;ve learned</strong><small>Patterns worth keeping.</small></a></li>
-          </ol>
-        </div>
-      </section>
+      <StudioHomeIntro />
 
       <section id="projects" className={styles.projectIndex} aria-labelledby="project-index-title">
         <p className={styles.sectionLabel} id="project-index-title">Featured projects</p>
@@ -260,6 +180,8 @@ export default function FieldManualPage() {
           ))}
         </div>
       </section>
+
+      <WorkflowFilm />
 
       <HermesExplainer />
 

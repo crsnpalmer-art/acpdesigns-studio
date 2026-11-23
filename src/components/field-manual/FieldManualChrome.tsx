@@ -1,5 +1,7 @@
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
+import Link from "next/link";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import styles from "./FieldManual.module.css";
+import studioStyles from "./StudioHome.module.css";
 
 const nav = [
   { id: "projects", home: "#projects", away: "/#projects", label: "Projects" },
@@ -39,6 +41,25 @@ function Wordmark() {
   );
 }
 
+function StudioHomeHeader() {
+  return (
+    <header className={studioStyles.header}>
+      <a className={studioStyles.brand} href="#top" aria-label="ACP Designs Studio home">
+        <b aria-hidden="true">ACP<span>.</span></b>
+        <span>Designs<br />Studio</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#selected-work">Selected work</a>
+        <a className={studioStyles.headerResource} href="/systems">Systems</a>
+        <a className={studioStyles.headerResource} href="/systems/playbook">Playbook</a>
+        <a className={studioStyles.pill} href="#lyra-demo">
+          Try Lyra <ArrowUpRightIcon aria-hidden="true" />
+        </a>
+      </nav>
+    </header>
+  );
+}
+
 export default function FieldManualChrome({
   children,
   page,
@@ -48,35 +69,35 @@ export default function FieldManualChrome({
   const onHome = page === "home";
 
   return (
-    <main id={onHome ? "top" : undefined} className={styles.manual}>
+    <main id={onHome ? "top" : undefined} className={onHome ? `${styles.manual} ${studioStyles.homeManual}` : styles.manual}>
       <a className={styles.skipLink} href={skipHref}>
         {skipLabel}
       </a>
 
-      <span className={styles.readingLine} aria-hidden="true" />
-
-      <header className={styles.header}>
-        <a href={onHome ? "#top" : "/"} className={styles.identity} aria-label="ACP Designs Studio home">
-          <Wordmark />
-        </a>
-        <nav aria-label="Primary" className={styles.primaryNav}>
-          <ul>
-            {nav.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={onHome ? item.home : item.away}
-                  aria-current={item.id === page ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <a className={styles.headerContact} href={onHome ? "#contact" : "/#contact"}>
-          Contact
-        </a>
-      </header>
+      {onHome ? (
+        <StudioHomeHeader />
+      ) : (
+        <>
+          <span className={styles.readingLine} aria-hidden="true" />
+          <header className={styles.header}>
+            <Link href="/" className={styles.identity} aria-label="ACP Designs Studio home">
+              <Wordmark />
+            </Link>
+            <nav aria-label="Primary" className={styles.primaryNav}>
+              <ul>
+                {nav.map((item) => (
+                  <li key={item.id}>
+                    <a href={item.away} aria-current={item.id === page ? "page" : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Link className={styles.headerContact} href="/#contact">Contact</Link>
+          </header>
+        </>
+      )}
 
       {children}
 
