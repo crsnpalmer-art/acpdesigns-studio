@@ -1,0 +1,197 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import styles from "./StudioVisualShowcase.module.css";
+
+const BARNDO_VIEWS = [
+  {
+    id: "twilight",
+    label: "Twilight Exterior",
+    caption: "01 · Proposed exterior · Cycles render",
+    src: "/studio/barndominium-twilight.webp",
+    alt: "Twilight 3D architectural rendering of the 45 by 26 foot post-frame barndominium conversion",
+  },
+  {
+    id: "kitchen",
+    label: "Interior Kitchen",
+    caption: "02 · Living & kitchen · Material study",
+    src: "/studio/barndominium-kitchen.webp",
+    alt: "Interior kitchen and living area 3D rendering inside the barndominium conversion",
+  },
+  {
+    id: "cutaway",
+    label: "3D Cutaway",
+    caption: "03 · Section cutaway · Framing & layout",
+    src: "/studio/barndominium-cutaway.webp",
+    alt: "Architectural 3D section cutaway showing the full barndominium floor plan",
+  },
+  {
+    id: "mep",
+    label: "MEP & Slab",
+    caption: "04 · Plumbing, HVAC & electrical coordination",
+    src: "/studio/barndominium-mep.webp",
+    alt: "3D MEP coordination render showing plumbing risers, HVAC ducting, and sub-slab trenching",
+  },
+] as const;
+
+const PROPERTY_RENDERS = [
+  {
+    title: "Pinnacle Park at Northriver",
+    tag: "50 townhomes · Interactive 3D",
+    detail: "Architectural plans turned into an interactive aerial and interior walkthrough for Tuscaloosa townhomes.",
+    image: "/studio/pinnacle-aerial.webp",
+    alt: "3D aerial rendering of Pinnacle Park at Northriver townhomes",
+    href: "https://www.pinnacleparknr.com/",
+    cta: "Visit Pinnacle Park",
+  },
+  {
+    title: "First and Main Condominiums",
+    tag: "30 condos · 3D tour & panoramas",
+    detail: "Browser-based 3D model, panorama viewer, and unit measurement tools built from floor-plan measurements.",
+    image: "/studio/first-and-main-3d.webp",
+    alt: "3D tour preview of First and Main Condominiums in Northport",
+    href: "https://www.firstandmaincondos.com/",
+    cta: "Visit First and Main",
+  },
+  {
+    title: "The Station Townhomes",
+    tag: "16 townhomes · 3D & floor plans",
+    detail: "Site model, interactive gallery, and dimension-verified unit layouts for Northport student townhomes.",
+    image: "/property-videos/the-station.jpg",
+    alt: "The Station Townhomes in Northport, Alabama",
+    href: "https://www.thestationonmainave.com/",
+    cta: "Visit The Station",
+  },
+] as const;
+
+const STACK_PILLS = [
+  "Hermes",
+  "Claude",
+  "Gemini",
+  "Cortex",
+  "Twilio",
+  "ElevenLabs",
+  "Figma",
+  "AppFolio",
+  "Blender · Three.js",
+] as const;
+
+export default function StudioVisualShowcase() {
+  const [activeView, setActiveView] = useState(0);
+  const view = BARNDO_VIEWS[activeView];
+
+  return (
+    <section id="3d-showcase" className={styles.showcase} aria-labelledby="showcase-3d-title">
+      <div className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>3D renderings, CAD &amp; spatial builds</p>
+          <h2 id="showcase-3d-title">From raw dimensions to interactive 3D.</h2>
+        </div>
+        <p>
+          Architectural visualizations, MEP coordination models, and browser-based property walkthroughs built alongside the software and operations stack.
+        </p>
+      </div>
+
+      <article className={styles.barndo} aria-label="Barndominium 3D CAD and MEP showcase">
+        <div className={styles.barndoStage}>
+          <Image
+            src={view.src}
+            alt={view.alt}
+            fill
+            sizes="(max-width: 960px) 100vw, 58vw"
+          />
+          <span className={styles.barndoCaption}>{view.caption}</span>
+        </div>
+
+        <div className={styles.barndoCopy}>
+          <div>
+            <p className={styles.barndoKicker}>Featured 3D CAD &amp; MEP build</p>
+            <h3>Barndominium Conversion</h3>
+            <p>
+              A full 45′ × 26′ post-frame conversion modeled from one shared spec—linking Cycles renders, an interactive Three.js walkthrough with ⅛-inch measurement tools, eight 2D DXF trade drawings, and contractor bid &amp; permit sets.
+            </p>
+          </div>
+
+          <div className={styles.viewTabs} role="group" aria-label="Choose a Barndominium render view">
+            {BARNDO_VIEWS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                className={styles.viewTab}
+                aria-pressed={idx === activeView}
+                onClick={() => setActiveView(idx)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <dl className={styles.specs}>
+            <div>
+              <dt>Footprint</dt>
+              <dd>45′ × 26′ post-frame</dd>
+            </div>
+            <div>
+              <dt>3D pipeline</dt>
+              <dd>Blender Cycles + Three.js GLB</dd>
+            </div>
+            <div>
+              <dt>CAD sheets</dt>
+              <dd>8 DXF trade drawings</dd>
+            </div>
+            <div>
+              <dt>Deliverables</dt>
+              <dd>4-sheet bid &amp; 12-sheet permit PDF</dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+
+      <div className={styles.renderGrid}>
+        {PROPERTY_RENDERS.map((item) => (
+          <article key={item.title} className={styles.renderCard}>
+            <div className={styles.renderThumb}>
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 960px) 100vw, 31vw"
+              />
+            </div>
+            <div className={styles.renderBody}>
+              <small>{item.tag}</small>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              <a
+                className={styles.renderLink}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {item.cta} <ArrowUpRightIcon aria-hidden="true" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className={styles.stackStrip} aria-label="Platforms and tools we build with">
+        <div className={styles.stackTitle}>
+          <small>The studio stack</small>
+          <strong>Built across AI, voice, design, and 3D pipelines</strong>
+        </div>
+        <ul className={styles.stackPills}>
+          {STACK_PILLS.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+        </ul>
+        <Link className={styles.stackLink} href="/systems">
+          See the full stack <ArrowRightIcon aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}

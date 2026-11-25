@@ -221,7 +221,7 @@ export default function PropertyShowcase() {
             <button
               type="button"
               key={item.slug}
-              aria-label={`Show ${item.title.join(" ")}`}
+              aria-label={`${String(index + 1).padStart(2, "0")}: Show ${item.title.join(" ")}`}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => selectProperty(index)}
             >

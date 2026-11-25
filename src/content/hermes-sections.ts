@@ -128,18 +128,20 @@ export const guardrails: string[] = [
 
 export const underTheHood = {
   models: [
-    { id: "codex", name: "OpenAI · Codex & ChatGPT", role: "Build and verify", blurb: "Codex helps build and test studio software, property sites, and 3D tools. ChatGPT helps explore ideas and work through research." },
-    { id: "claude", name: "Anthropic · Claude", role: "Build and review", blurb: "Claude Code works in project repositories. Claude Duet supports selected property reviews and scheduled workflows." },
-    { id: "gemini", name: "Google · Gemini", role: "Workspace analysis", blurb: "Helps with selected Drive and spreadsheet tasks where the work already lives in Google Workspace." },
-    { id: "grok", name: "xAI · Grok", role: "Research", blurb: "An on-demand option for web research and a second read." },
-    { id: "elevenlabs", name: "ElevenLabs", role: "Voice", blurb: "Provides Lyra’s voice for leasing and maintenance intake." },
+    { id: "claude", name: "Anthropic · Claude", role: "Build & cloud ops", blurb: "Claude Code builds across studio repositories; Claude Duet runs scheduled property workflows, reviews, and daily digests." },
+    { id: "gemini", name: "Google · Gemini", role: "Multimodal & workspace", blurb: "Powers multimodal design/code workflows, Workspace analysis, and cross-system review where files already live." },
+    { id: "codex", name: "OpenAI · Codex & ChatGPT", role: "Build & verify", blurb: "Builds and tests studio apps, property sites, and 3D CAD pipelines, plus second-pass verification." },
+    { id: "elevenlabs", name: "ElevenLabs", role: "Voice synthesis", blurb: "Provides Lyra’s natural voice for 24/7 leasing and maintenance phone intake." },
+    { id: "cortex", name: "Cortex", role: "Memory & context", blurb: "Structured AI memory and cross-project recall that keeps agents, decisions, and operating playbooks aligned." },
   ],
   tools: [
-    { category: "Local orchestration", name: "Hermes", blurb: "Organizes local agents, tools, chat handoffs, and selected background jobs." },
-    { category: "Property records", name: "AppFolio", blurb: "Source records for occupancy, work orders, vendors, and accounting." },
-    { category: "Email and sheets", name: "Google Workspace", blurb: "Property email, shared worksheets, and working documents." },
-    { category: "Phone and texting", name: "Twilio", blurb: "Carries Lyra’s phone calls and text messages." },
-    { category: "Handoffs", name: "Telegram", blurb: "A private channel for selected alerts, drafts, and approvals." },
+    { category: "Local orchestration", name: "Hermes", blurb: "Coordinates local agents, tools, chat handoffs, memory curation, and background system health jobs." },
+    { category: "Phone & texting", name: "Twilio", blurb: "Carries Lyra’s 24/7 phone calls, call routing, and two-way resident texting." },
+    { category: "Interface & specs", name: "Figma", blurb: "UI design, component libraries, interactive prototypes, and design-to-code specs across studio apps and sites." },
+    { category: "Property records", name: "AppFolio", blurb: "Source of truth for occupancy, work orders, vendors, lease renewals, and accounting." },
+    { category: "3D & CAD", name: "Blender & Three.js", blurb: "Architectural 3D modeling, Cycles rendering, MEP/CAD coordination, and interactive browser walkthroughs." },
+    { category: "Email & sheets", name: "Google Workspace", blurb: "Property inboxes, shared worksheets, and working documents." },
+    { category: "Approvals", name: "Telegram", blurb: "Private operational channel for alerts, drafts, and human-in-the-loop approvals." },
   ],
 };
 

@@ -1,13 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
+import { ArrowRightIcon, ArrowUpRightIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
 import styles from "./FieldManual.module.css";
 import studioStyles from "./StudioHome.module.css";
 
 const nav = [
   { id: "projects", home: "#projects", away: "/#projects", label: "Projects" },
+  { id: "3d-showcase", home: "#3d-showcase", away: "/#3d-showcase", label: "3D & Barndominium" },
   { id: "systems", home: "/systems", away: "/systems", label: "Systems" },
   { id: "case-studies", home: "#case-studies", away: "/#case-studies", label: "Case studies" },
-  { id: "field-notes", home: "#field-notes", away: "/#field-notes", label: "What I've learned" },
+  { id: "family", home: "/family", away: "/family", label: "Family Tree (Private)" },
   { id: "playbook", home: "/systems/playbook", away: "/systems/playbook", label: "Playbook" },
 ] as const;
 
@@ -31,12 +33,15 @@ type FieldManualChromeProps = {
 
 function Wordmark() {
   return (
-    <span className={styles.wordmark}>
-      <b aria-hidden="true">ACP</b>
-      <span>
-        ACP Designs Studio
-        <small>Carson Palmer</small>
-      </span>
+    <span className={studioStyles.footerLogoWrap}>
+      <Image
+        src="/studio/acp-logo-light.png"
+        alt="ACP Designs Studio — Armon Carson Palmer"
+        width={701}
+        height={253}
+        className={studioStyles.footerLogo}
+      />
+      <small>Armon Carson Palmer</small>
     </span>
   );
 }
@@ -46,13 +51,24 @@ function StudioHeader({ page }: { page: ChromePage }) {
   return (
     <header className={`${studioStyles.header}${home ? "" : ` ${studioStyles.interiorHeader}`}`}>
       <Link className={studioStyles.brand} href={home ? "#top" : "/"} aria-label="ACP Designs Studio home">
-        <b aria-hidden="true">ACP<span>.</span></b>
-        <span>Designs<br />Studio</span>
+        <Image
+          src="/studio/acp-mark-light.png"
+          alt=""
+          width={660}
+          height={182}
+          className={studioStyles.brandMark}
+          priority
+        />
+        <span className={studioStyles.brandText}>Designs<br />Studio</span>
       </Link>
       <nav aria-label="Primary">
-        <Link className={studioStyles.headerWork} href={home ? "#selected-work" : "/#selected-work"}>Selected work</Link>
+        <Link className={studioStyles.headerWork} href={home ? "#selected-work" : "/#selected-work"}>Work</Link>
+        <Link className={studioStyles.headerWork} href={home ? "#3d-showcase" : "/#3d-showcase"}>3D</Link>
         <Link className={studioStyles.headerResource} href="/systems" aria-current={page === "systems" ? "page" : undefined}>Systems</Link>
         <Link className={studioStyles.headerResource} href="/systems/playbook" aria-current={page === "playbook" ? "page" : undefined}>Playbook</Link>
+        <Link className={studioStyles.headerFamily} href="/family">
+          <LockSimpleIcon aria-hidden="true" /> Family
+        </Link>
         <Link className={studioStyles.pill} href={home ? "#lyra-demo" : "/#lyra-demo"}>
           Try Lyra <ArrowUpRightIcon aria-hidden="true" />
         </Link>
@@ -96,7 +112,7 @@ export default function FieldManualChrome({
           <nav aria-label="Site">
             <p>Site</p>
             <ul>
-              {nav.slice(0, 4).map((item) => (
+              {nav.slice(0, 5).map((item) => (
                 <li key={item.id}>
                   <a href={onHome ? item.home : item.away}>{item.label}</a>
                 </li>

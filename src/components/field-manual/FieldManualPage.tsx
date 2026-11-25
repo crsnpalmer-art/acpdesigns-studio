@@ -12,25 +12,32 @@ import FieldManualChrome from "./FieldManualChrome";
 import HermesExplainer from "./HermesExplainer";
 import PropertyShowcase from "./PropertyShowcase";
 import StudioHomeIntro from "./StudioHomeIntro";
+import StudioVisualShowcase from "./StudioVisualShowcase";
 import WorkflowFilm from "./WorkflowFilm";
 import styles from "./FieldManual.module.css";
 
 const projectGroups = [
   {
-    label: "Property workflows",
+    label: "Property systems & automations",
     slug: "property-workflows",
     projects: [
       {
         name: "Lyra",
-        detail: "Answers leasing and maintenance calls and texts, day and night.",
+        detail: "24/7 Twilio + ElevenLabs voice & text assistant for leasing and maintenance.",
         status: "Live",
-        href: "#hermes",
+        href: "#lyra-demo",
+      },
+      {
+        name: "Hermes + Claude Duet",
+        detail: "Multi-agent orchestration, scheduled property reviews, and Cortex memory.",
+        status: "Live",
+        href: "/systems",
       },
       {
         name: "AppFolio Workflow",
-        detail: "Open work orders organized for each vendor, every morning.",
+        detail: "Open work orders organized into daily vendor sheets and exception flags.",
         status: "Live",
-        href: "#hermes",
+        href: "/systems#workflows",
       },
       {
         name: "Kae",
@@ -42,43 +49,73 @@ const projectGroups = [
         name: "Lease Tracker",
         detail: "Occupancy, renewals, and the next action on every unit.",
         status: "Live",
-        href: "#hermes",
+        href: "/systems#workflows",
       },
       {
         name: "Palmer Control Center",
-        detail: "Private command center for daily property work.",
+        detail: "Internal command center for daily property operations.",
         status: "Private",
-        href: "https://palmercontrolcenter.com",
+        href: null,
+      },
+    ],
+  },
+  {
+    label: "Apps & software",
+    slug: "apps-and-software",
+    projects: [
+      {
+        name: "The Portal",
+        detail: "Every FBS college football transfer, in one fast iOS scan.",
+        status: "App Store",
+        href: "https://apps.apple.com/us/app/the-portal-cfb-transfers/id6757326986",
+      },
+      {
+        name: "HabitForge",
+        detail: "Calm daily structure across four parts of the day.",
+        status: "Web live",
+        href: "https://habitforgeai.com",
+      },
+      {
+        name: "KnowYourHome",
+        detail: "Home maintenance tracking, systems inventory, and service history for iOS.",
+        status: "In progress",
+        href: null,
+      },
+      {
+        name: "TodoToNotes",
+        detail: "Turns handwritten lists into structured Apple Notes.",
+        status: "Prototype",
+        href: null,
       },
       {
         name: "Find Your Fit",
-        detail: "Matches prospects to the right property.",
+        detail: "Matches prospective residents to the right property.",
         status: "In review",
         href: null,
       },
     ],
   },
   {
-    label: "Side projects",
-    slug: "side-projects",
+    label: "3D, CAD & Family Archive",
+    slug: "spatial-and-family",
     projects: [
       {
-        name: "Transfer Portal",
-        detail: "Every FBS transfer, in one quick scan.",
-        status: "App Store",
-        href: "https://apps.apple.com/us/app/the-portal-cfb-transfers/id6757326986",
+        name: "Barndominium 3D CAD & MEP",
+        detail: "45′ × 26′ post-frame conversion with Cycles renders, Three.js viewer, and DXF/PDF permit sets.",
+        status: "Public",
+        href: "#3d-showcase",
       },
       {
-        name: "HabitForge",
-        detail: "Calm structure across four parts of a day.",
-        status: "Web live",
-        href: "https://habitforgeai.com",
+        name: "3D Property Walkthroughs",
+        detail: "Interactive models and panoramas for Pinnacle Park, First and Main, and The Station.",
+        status: "Live",
+        href: "#3d-showcase",
       },
       {
-        name: "TodoToNotes",
-        detail: "Handwritten lists become useful Apple Notes.",
-        status: "Prototype",
-        href: null,
+        name: "Palmer Family Tree",
+        detail: "Sourced genealogy archive, 215+ profiles, and family line stories.",
+        status: "Password protected",
+        href: "/family",
       },
     ],
   },
@@ -128,6 +165,8 @@ export default function FieldManualPage() {
       skipLabel="Skip to the work"
     >
       <StudioHomeIntro />
+
+      <StudioVisualShowcase />
 
       <section id="projects" className={styles.projectIndex} aria-labelledby="project-index-title">
         <p className={styles.sectionLabel} id="project-index-title">Featured projects</p>

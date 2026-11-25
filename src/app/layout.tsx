@@ -12,16 +12,16 @@ const sansFont = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.acpdesigns.studio"),
-  title: "ACP Designs Studio — Systems for real property operations",
+  title: "ACP Designs Studio — 3D, Software & AI Property Systems",
   description:
-    "Carson Palmer builds useful systems for real property operations, practical software, and human-supervised AI.",
+    "Armon Carson Palmer (ACP Designs Studio) builds interactive 3D renderings and CAD, iOS & web apps, and human-supervised AI workflows with Hermes, Claude, Gemini, Cortex, Twilio, ElevenLabs, and Figma.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "ACP Designs Studio — Built for real work.",
     description:
-      "Useful systems for real property operations, practical software, and human-supervised AI.",
+      "Interactive 3D & CAD, iOS & web apps, and human-supervised AI property systems by Armon Carson Palmer.",
     url: "/",
     siteName: "ACP Designs Studio",
     type: "website",

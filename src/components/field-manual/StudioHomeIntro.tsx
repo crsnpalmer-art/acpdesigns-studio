@@ -12,7 +12,7 @@ export default function StudioHomeIntro() {
             <p className={styles.kicker}>Independent design &amp; software studio</p>
             <h1 id="hero-title">Built for<br />{" "}<em>real work.</em></h1>
             <p className={styles.leadDetail}>
-              Interactive 3D, AI-assisted property operations, and apps by Carson Palmer.
+              Interactive 3D &amp; CAD, AI-assisted property operations, and apps by Armon Carson Palmer.
             </p>
             <a className={styles.heroLink} href="#selected-work">
               Explore the work <ArrowDownRightIcon aria-hidden="true" />
