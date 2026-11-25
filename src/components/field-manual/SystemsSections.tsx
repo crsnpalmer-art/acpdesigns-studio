@@ -47,8 +47,8 @@ function Workflows() {
       <SectionHead
         id="workflows-title"
         eyebrow="The automations"
-        title="What the workflows do."
-        lead="Three examples of the work we’re building around property operations."
+        title="What the workflows actually do."
+        lead="Four production pipelines spanning voice intake, AppFolio operations, renewals, and 3D CAD-to-code delivery."
         icon={FlowArrowIcon}
       />
       <div className={`${styles.cards} ${styles.cardsThree}`}>

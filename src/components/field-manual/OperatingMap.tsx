@@ -10,6 +10,8 @@ import {
   CirclesThreePlusIcon,
   CurrencyDollarIcon,
   HardDrivesIcon,
+  LockSimpleIcon,
+  PaletteIcon,
   PhoneCallIcon,
   ShieldCheckIcon,
   TrendUpIcon,
@@ -119,34 +121,71 @@ function Dossier({ agent }: { agent: Agent }) {
 const projects = [
   {
     discipline: "Property operations",
-    title: "Leasing and maintenance",
-    description: "Lyra handles voice and text intake. Behind the scenes, we’re refining work-order reporting, renewals, and review queues around AppFolio.",
+    title: "Automated daily ops",
+    description:
+      "End-to-end leasing, maintenance, unit turns, and collections workflows across 109 units in four Tuscaloosa and Northport communities—synced directly with AppFolio.",
+    specs: ["Hermes", "Claude Duet", "AppFolio", "109 units"],
+    href: "#workflows",
+    action: "See the workflows",
+    icon: BuildingsIcon,
+  },
+  {
+    discipline: "3D renderings & CAD",
+    title: "Barndominium & 3D tours",
+    description:
+      "A full 45′ × 26′ post-frame barndominium conversion (Cycles renders, 8 DXF trade drawings, 12-sheet permit PDF) plus interactive Three.js walkthroughs for Pinnacle Park, First & Main, and The Station.",
+    specs: ["Blender Cycles", "Three.js GLB", "8 DXF sheets", "MEP & CAD"],
+    href: "/#3d-showcase",
+    action: "Explore 3D & Barndominium",
+    icon: CubeIcon,
+  },
+  {
+    discipline: "Voice & messaging",
+    title: "Lyra 24/7 phone & SMS",
+    description:
+      "Answers leasing and maintenance calls and texts around the clock using Twilio and ElevenLabs—verifying callers, checking live availability, and escalating emergencies or money/lease decisions.",
+    specs: ["Twilio", "ElevenLabs", "24/7 voice & SMS", "Human handoff"],
     href: "/#lyra-demo",
     action: "Try the Lyra demo",
     icon: PhoneCallIcon,
   },
   {
-    discipline: "Property visualization",
-    title: "Interactive 3D tours",
-    description: "We turn architectural drawings into walkthroughs and renderings for Pinnacle Park, The Station, and First & Main.",
-    href: "/#case-studies",
-    action: "See property case studies",
-    icon: CubeIcon,
+    discipline: "Apps & software",
+    title: "iOS & web products",
+    description:
+      "Shipping focused software from scratch: The Portal (CFB transfers on the App Store), HabitForge (live web app), KnowYourHome (iOS home records), TodoToNotes, and Find Your Fit.",
+    specs: ["SwiftUI · iOS", "Next.js", "The Portal", "HabitForge"],
+    href: "/#projects",
+    action: "View all apps",
+    icon: CodeIcon,
   },
   {
-    discipline: "Product development",
-    title: "The Portal",
-    description: "An iPhone app for following college football transfers, with a searchable feed organized around players and teams.",
-    href: "/#selected-work",
-    action: "See selected work",
-    icon: CodeIcon,
+    discipline: "Design & memory",
+    title: "Figma, Cortex & multi-model AI",
+    description:
+      "Component systems and visual specs in Figma paired with Cortex structured memory and plain-text playbooks—so Claude, Gemini, and Codex stay aligned across every repo and workflow.",
+    specs: ["Figma", "Cortex", "Claude", "Gemini"],
+    href: "#tools",
+    action: "Inspect the stack",
+    icon: PaletteIcon,
+  },
+  {
+    discipline: "Private archive",
+    title: "Palmer Family Tree",
+    description:
+      "A sourced genealogy archive with 215+ profiles, 739+ verified historical record passages, and readable family line stories built through a two-key agent verification loop.",
+    specs: ["215+ profiles", "739+ citations", "Two-key verify", "Password gated"],
+    href: "/family",
+    action: "Unlock family archive",
+    icon: LockSimpleIcon,
   },
 ];
 
 const reviewPath = [
-  ["Incoming", "Calls, texts, email, property records"],
-  ["Prepared", "Find the source, draft the next step"],
-  ["Reviewed", "A person decides on sensitive actions"],
+  ["01 · Incoming", "Twilio calls & SMS, property email, AppFolio records, or CAD specs"],
+  ["02 · Verified", "Cross-checked against live source data, Cortex memory, and approved rules"],
+  ["03 · Prepared", "Hermes, Claude Duet, and Gemini draft replies, vendor sheets, or builds"],
+  ["04 · Approved", "Routine facts ship cleanly; money, leases, and dispatch wait for a person"],
 ];
 
 export default function OperatingMap() {
@@ -182,12 +221,17 @@ export default function OperatingMap() {
         <section className={styles.projects} id="building" aria-labelledby="building-title">
           <h2 id="building-title">What we’re building<span>.</span></h2>
           <div className={styles.projectGrid}>
-            {projects.map(({ discipline, title, description, href, action, icon: Icon }) => (
+            {projects.map(({ discipline, title, description, specs, href, action, icon: Icon }) => (
               <article key={title}>
                 <Icon aria-hidden="true" />
                 <p className={styles.kicker}>{discipline}</p>
                 <h3>{title}</h3>
                 <p>{description}</p>
+                <ul className={styles.projectSpecs} aria-label={`${title} stack and scope`}>
+                  {specs.map((spec) => (
+                    <li key={spec}>{spec}</li>
+                  ))}
+                </ul>
                 <Link href={href}>{action} <ArrowRightIcon aria-hidden="true" /></Link>
               </article>
             ))}

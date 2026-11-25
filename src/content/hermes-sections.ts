@@ -6,24 +6,51 @@
 export const workflows = [
   {
     id: "lyra-call",
-    label: "Phone and text intake",
-    summary: "Lyra answers common property questions and captures leasing or maintenance requests for follow-up.",
-    steps: ["Capture the request", "Check approved property information", "Prepare a handoff"],
-    human: "I confirm appointments and decide how to respond to escalations.",
+    label: "24/7 Voice & SMS Intake",
+    summary:
+      "Lyra answers calls and two-way texts over Twilio with ElevenLabs voice synthesis, checks live availability, and captures structured maintenance or leasing requests.",
+    steps: [
+      "Identify caller and verify resident context",
+      "Answer routine questions from approved property rules",
+      "Log structured intake notes and escalate emergencies",
+    ],
+    human: "I confirm tours, approve lease commitments, and decide how to handle escalations.",
   },
   {
     id: "appfolio-sync",
-    label: "Work-order reporting",
-    summary: "Turn AppFolio work-order records into reports that make open items and vendor follow-up easier to review.",
-    steps: ["Read work-order records", "Group and format the items", "Review the report"],
-    human: "I check for missing information and decide what to share or assign.",
+    label: "Daily Work-Order & Vendor Sync",
+    summary:
+      "Pulls open work orders from AppFolio every morning, groups them by trade and property, and formats clean action sheets for each vendor.",
+    steps: [
+      "Export open AppFolio work orders at 6:05 AM",
+      "Group by vendor, urgency, and missing resident info",
+      "Surface bottlenecks and unit-turn blockers in the morning digest",
+    ],
+    human: "I review scope, approve vendor dispatch, and resolve edge cases before anything goes out.",
   },
   {
     id: "rent-renewals",
-    label: "Renewals and collections",
-    summary: "Review upcoming lease milestones and balances, then prepare checklists or drafts tied to the source records.",
-    steps: ["Check the source", "Flag exceptions", "Prepare the next step"],
-    human: "I approve resident notices and verify lease or payment details.",
+    label: "Renewals, Balances & Inbox Triage",
+    summary:
+      "Claude Duet and Hermes review upcoming lease expirations, delinquency balances, and property inboxes against live records to prepare checklists and reply drafts.",
+    steps: [
+      "Audit live occupancy, renewal dates, and ledger balances",
+      "Flag exceptions, unsigned renewals, and past-due accounts",
+      "Draft resident notices and next-step checklists tied to source records",
+    ],
+    human: "I verify dollar amounts and approve every financial notice, payment plan, or lease change.",
+  },
+  {
+    id: "cad-design-pipeline",
+    label: "3D CAD, Figma & App Delivery",
+    summary:
+      "Turns architectural dimensions and Figma component specs into Blender Cycles renders, interactive Three.js walkthroughs, DXF/PDF permit sets, and production Next.js or SwiftUI code.",
+    steps: [
+      "Define one structured JSON spec for dimensions, layers, and materials",
+      "Generate 3D models, 2D DXF trade sheets, and interactive browser viewers",
+      "Build and verify web & iOS interfaces with Claude, Gemini, and Codex",
+    ],
+    human: "I verify field measurements, sign off on design craft, and approve every production deploy.",
   },
 ];
 

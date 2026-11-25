@@ -23,9 +23,9 @@
 
 .header h2 {
   margin: 0;
-  font: 800 clamp(2.1rem, 4.8vw, 4.2rem) / 0.98 var(--label);
-  letter-spacing: -0.055em;
-  max-width: 16ch;
+  font: 600 clamp(2.4rem, 4.8vw, 4.3rem) / 0.98 var(--display);
+  letter-spacing: -0.025em;
+  max-width: 18ch;
 }
 
 .headerRight {
@@ -102,8 +102,8 @@
 
 .barndoCopy h3 {
   margin: 0.35rem 0 0.65rem;
-  font: 800 clamp(1.6rem, 2.6vw, 2.35rem) / 1.05 var(--label);
-  letter-spacing: -0.045em;
+  font: 600 clamp(1.9rem, 2.9vw, 2.7rem) / 1.02 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .barndoCopy p {
@@ -221,8 +221,8 @@
 
 .renderBody h3 {
   margin: 0;
-  font: 800 1.2rem / 1.15 var(--label);
-  letter-spacing: -0.03em;
+  font: 600 1.45rem / 1.12 var(--display);
+  letter-spacing: -0.015em;
 }
 
 .renderBody p {

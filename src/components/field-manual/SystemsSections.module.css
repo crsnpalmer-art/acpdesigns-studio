@@ -59,7 +59,7 @@
 }
 
 .cardsThree {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* "My part" — where the person steps in, pinned to the bottom of a workflow card. */

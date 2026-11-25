@@ -33,8 +33,8 @@
 .gateCard h1,
 .hero h1 {
   margin: 0 0 0.75rem;
-  font: 800 clamp(2rem, 4.4vw, 3.4rem) / 1.02 var(--label);
-  letter-spacing: -0.05em;
+  font: 600 clamp(2.3rem, 4.4vw, 3.6rem) / 1 var(--display);
+  letter-spacing: -0.02em;
 }
 
 .lead {
