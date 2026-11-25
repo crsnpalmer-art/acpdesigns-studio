@@ -40,30 +40,36 @@ const BARNDO_VIEWS = [
 const PROPERTY_RENDERS = [
   {
     title: "Pinnacle Park at Northriver",
-    tag: "50 townhomes · Interactive 3D",
-    detail: "Architectural plans turned into an interactive aerial and interior walkthrough for Tuscaloosa townhomes.",
+    tag: "50 townhomes · 360° & 3D",
+    detail: "Photo-matched Cycles renders, 6-view 360° walkthrough with Day ↔ Dusk and Pool Pavilion, plus architectural 2D & 3D plans.",
     image: "/studio/pinnacle-aerial.webp",
     alt: "3D aerial rendering of Pinnacle Park at Northriver townhomes",
-    href: "https://www.pinnacleparknr.com/",
-    cta: "Visit Pinnacle Park",
+    href: "https://palmer-pinnacle.vercel.app/panoramas/",
+    cta: "Launch 360° Tour",
+    tourHref: "https://palmer-pinnacle.vercel.app/floorplan/",
+    siteHref: "https://www.pinnacleparknr.com/",
   },
   {
     title: "First and Main Condominiums",
-    tag: "30 condos · 3D tour & panoramas",
-    detail: "Browser-based 3D model, panorama viewer, and unit measurement tools built from floor-plan measurements.",
+    tag: "30 condos · 360° & A111 plans",
+    detail: "Live Day ↔ Dusk 360° room walkthroughs, 3D tour, and dimension-verified A111 architectural 2D floor plans.",
     image: "/studio/first-and-main-3d.webp",
     alt: "3D tour preview of First and Main Condominiums in Northport",
-    href: "https://www.firstandmaincondos.com/",
-    cta: "Visit First and Main",
+    href: "https://palmer-firstmain.vercel.app/panoramas/",
+    cta: "Launch 360° Tour",
+    tourHref: "https://palmer-firstmain.vercel.app/",
+    siteHref: "https://www.firstandmaincondos.com/",
   },
   {
     title: "The Station Townhomes",
-    tag: "16 townhomes · 3D & floor plans",
-    detail: "Site model, interactive gallery, and dimension-verified unit layouts for Northport student townhomes.",
-    image: "/property-videos/the-station.jpg",
-    alt: "The Station Townhomes in Northport, Alabama",
-    href: "https://www.thestationonmainave.com/",
-    cta: "Visit The Station",
+    tag: "16 townhomes · 360° & floor plans",
+    detail: "Twilight & daylight 360° walkthroughs, Cycles gallery, and detailed 2D/3D unit layouts for Main Avenue townhomes.",
+    image: "/studio/the-station-dusk.webp",
+    alt: "Twilight 3D rendering of The Station Townhomes in Northport, Alabama",
+    href: "https://palmer-station.vercel.app/panoramas/",
+    cta: "Launch 360° Tour",
+    tourHref: "https://palmer-station.vercel.app/",
+    siteHref: "https://www.thestationonmainave.com/",
   },
 ] as const;
 
@@ -90,9 +96,19 @@ export default function StudioVisualShowcase() {
           <p className={styles.eyebrow}>3D renderings, CAD &amp; spatial builds</p>
           <h2 id="showcase-3d-title">From raw dimensions to interactive 3D.</h2>
         </div>
-        <p>
-          Architectural visualizations, MEP coordination models, and browser-based property walkthroughs built alongside the software and operations stack.
-        </p>
+        <div className={styles.headerRight}>
+          <p>
+            Architectural visualizations, MEP coordination models, and browser-based property walkthroughs built alongside the software and operations stack.
+          </p>
+          <a
+            className={styles.hubLink}
+            href="https://palmer-3d-tours.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open Interactive 3D Hub <ArrowUpRightIcon aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       <article className={styles.barndo} aria-label="Barndominium 3D CAD and MEP showcase">
@@ -165,14 +181,24 @@ export default function StudioVisualShowcase() {
               <small>{item.tag}</small>
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
-              <a
-                className={styles.renderLink}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {item.cta} <ArrowUpRightIcon aria-hidden="true" />
-              </a>
+              <div className={styles.renderLinks}>
+                <a
+                  className={styles.renderLink}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.cta} <ArrowUpRightIcon aria-hidden="true" />
+                </a>
+                <a
+                  className={styles.renderLinkMuted}
+                  href={item.tourHref}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  3D Floor Plan <ArrowUpRightIcon aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </article>
         ))}
