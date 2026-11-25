@@ -13,8 +13,8 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#d9f76b",
-          color: "#18151e",
+          background: "#1f3b30",
+          color: "#f5f1e8",
           fontFamily:
             "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           letterSpacing: "-0.04em",

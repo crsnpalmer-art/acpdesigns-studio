@@ -9,12 +9,12 @@ export const contentType = "image/png";
 
 // Studio palette, mirrored from StudioHome.module.css (.studioTheme) so the share
 // card matches the dark hero of the page it links to.
-const PAPER = "#18151e";
-const INK = "#f5f1eb";
-const MUTED = "#c8c0cf";
-const ACCENT = "#d9f76b";
-const LINE = "rgba(183, 164, 211, 0.1)";
-const RULE = "rgba(245, 241, 235, 0.19)";
+const PAPER = "#141c19";
+const INK = "#f5f1e8";
+const MUTED = "#b7c0ba";
+const ACCENT = "#c9a25e";
+const LINE = "rgba(201, 162, 94, 0.1)";
+const RULE = "rgba(245, 241, 232, 0.19)";
 
 export default async function Image() {
   const fontDir = join(process.cwd(), "src/app/og-fonts");

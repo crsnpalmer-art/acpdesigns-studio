@@ -102,8 +102,8 @@ html {
 }
 
 body {
-  background: #f2efe7;
-  color: #1a171e;
+  background: #f6f3ec;
+  color: #161a18;
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   text-rendering: optimizeLegibility;

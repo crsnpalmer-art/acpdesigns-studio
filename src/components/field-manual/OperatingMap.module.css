@@ -68,7 +68,7 @@
 }
 
 .diagram {
-  --diagram-border: #b7a4d34d;
+  --diagram-border: rgba(201, 162, 94, 0.32);
   padding: clamp(1rem, 2.8vw, 2.75rem);
   border: 1px solid var(--diagram-border);
   background: var(--blueprint), var(--dark-raised);
