@@ -46,7 +46,7 @@ const PROPERTY_RENDERS = [
     alt: "3D aerial rendering of Pinnacle Park at Northriver townhomes",
     href: "https://palmer-pinnacle.vercel.app/panoramas/",
     cta: "Launch 360° Tour",
-    tourHref: "https://palmer-pinnacle.vercel.app/floorplan/",
+    tourHref: "https://palmer-pinnacle.vercel.app/",
     siteHref: "https://www.pinnacleparknr.com/",
   },
   {
