@@ -14,7 +14,7 @@ import PropertyShowcase from "./PropertyShowcase";
 import StudioHomeIntro from "./StudioHomeIntro";
 import StudioLabSection from "./StudioLabSection";
 import StudioVisualShowcase from "./StudioVisualShowcase";
-import WorkflowFilm from "./WorkflowFilm";
+import WorkflowConstellation from "./WorkflowConstellation";
 import styles from "./FieldManual.module.css";
 
 const projectGroups = [
@@ -167,6 +167,8 @@ export default function FieldManualPage() {
     >
       <StudioHomeIntro />
 
+      <WorkflowConstellation sectionId="workflow" />
+
       <StudioVisualShowcase />
 
       <StudioLabSection />
@@ -222,8 +224,6 @@ export default function FieldManualPage() {
           ))}
         </div>
       </section>
-
-      <WorkflowFilm />
 
       <HermesExplainer />
 

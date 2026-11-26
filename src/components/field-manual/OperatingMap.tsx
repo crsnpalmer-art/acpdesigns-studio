@@ -26,6 +26,7 @@ import {
 } from "@/content/operating-map";
 import styles from "./OperatingMap.module.css";
 import SystemsSections from "./SystemsSections";
+import WorkflowConstellation from "./WorkflowConstellation";
 
 const icons = {
   main: CirclesThreePlusIcon,
@@ -217,6 +218,8 @@ export default function OperatingMap() {
           </ol>
         </div>
       </header>
+
+      <WorkflowConstellation sectionId="systems-workflow-map" />
 
       <div className={styles.body}>
         <section className={styles.projects} id="building" aria-labelledby="building-title">

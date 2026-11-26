@@ -64,6 +64,7 @@ function StudioHeader({ page }: { page: ChromePage }) {
       </Link>
       <nav aria-label="Primary">
         <Link className={studioStyles.headerWork} href={home ? "#selected-work" : "/#selected-work"}>Work</Link>
+        <Link className={studioStyles.headerWork} href={home ? "#workflow" : "/#workflow"}>Workflows</Link>
         <Link className={studioStyles.headerWork} href={home ? "#3d-showcase" : "/#3d-showcase"}>3D</Link>
         <Link className={studioStyles.headerResource} href="/systems" aria-current={page === "systems" ? "page" : undefined}>Systems</Link>
         <Link className={studioStyles.headerResource} href="/systems/playbook" aria-current={page === "playbook" ? "page" : undefined}>Playbook</Link>
