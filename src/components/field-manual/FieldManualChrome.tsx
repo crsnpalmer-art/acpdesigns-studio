@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
+import SiteLockLink from "./SiteLockLink";
 import styles from "./FieldManual.module.css";
 import studioStyles from "./StudioHome.module.css";
 
@@ -134,6 +135,7 @@ export default function FieldManualChrome({
             <ul>
               <li><a href="/privacy">Privacy &amp; data use</a></li>
               <li><a href={contactHref}>Email Carson</a></li>
+              <li><SiteLockLink /></li>
             </ul>
           </nav>
         </div>
