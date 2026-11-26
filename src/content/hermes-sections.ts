@@ -178,3 +178,142 @@ export const offPage: { title: string; detail: string }[] = [
   { title: "Phone numbers and inboxes", detail: "The property email addresses, chat groups, and the numbers that receive alerts." },
   { title: "Passwords and keys", detail: "Credentials and access keys stay in the tools authorized to use them." },
 ];
+
+export type FleetLayer = {
+  id: string;
+  name: string;
+  status: "Active · Cloud" | "Active · Local Mac" | "Retired · Nov 2026";
+  role: string;
+  summary: string;
+  owns: string[];
+  lesson: string;
+};
+
+export const fleetEvolution: FleetLayer[] = [
+  {
+    id: "claude-duet",
+    name: "Claude Duet",
+    status: "Active · Cloud",
+    role: "Cloud property operations & inbox workflows",
+    summary:
+      "Handles recurring property operations in the cloud so daily digests, email triage, and portfolio checks run reliably even when the studio Mac is asleep.",
+    owns: [
+      "Leasing, renewals, and Unit Turn Board tracking",
+      "Collections, delinquency checks, and Lyra tenant balance reviews",
+      "Maintenance, preventive maintenance, compliance, and marketing reviews",
+      "Property email triage across all portfolio inboxes (replacing the old local email watcher)",
+    ],
+    lesson:
+      "Moving scheduled property ops to Claude Duet (with Claude Desktop handling local signing watches and urgent text scans) cut local machine fragility without giving up human approval gates.",
+  },
+  {
+    id: "hermes",
+    name: "Hermes",
+    status: "Active · Local Mac",
+    role: "Local control plane, ops health & memory curation",
+    summary:
+      "Our local multi-agent switchboard and Telegram lane hub on the studio Mac—coordinating specialist lanes, Kanban handoffs, system health, and durable plain-text memory.",
+    owns: [
+      "Local Ops & System Health monitors, backups, and delivery retry",
+      "Cortex memory curation and nightly/weekly planning-wiki synthesis",
+      "Cross-agent Kanban handoffs across specialist lanes (main, work, lyra, maintenance, collections, marketing, ops, memory)",
+      "Local AppFolio syncs and studio scripts tied to files on the Mac",
+    ],
+    lesson:
+      "Keep Hermes focused on what actually belongs on the Mac—ops health, local tools, and durable memory—instead of duplicating cloud jobs.",
+  },
+  {
+    id: "grok-bot",
+    name: "Grok Bot",
+    status: "Retired · Nov 2026",
+    role: "Former research, fallback & experimental trading lane",
+    summary:
+      "An earlier xAI Grok-powered bot built for fast web research, fallback checks, and an experimental trading lane alongside the main property stack.",
+    owns: [
+      "On-demand web research and second-opinion market reads",
+      "Experimental trading alerts and fallback monitoring jobs",
+      "Stress-testing multi-provider agent routing before we standardized",
+    ],
+    lesson:
+      "Retired and archived in November 2026: extra fallback bots added maintenance overhead and alert noise without beating Claude Duet + Hermes. Reliability comes from deleting complexity.",
+  },
+];
+
+export type LabItem = {
+  name: string;
+  category: string;
+  status: string;
+  summary: string;
+  stack: string[];
+  href?: string;
+  linkLabel?: string;
+};
+
+export const labBuilds: LabItem[] = [
+  {
+    name: "Human Atlas",
+    category: "Interactive 3D · Web",
+    status: "Live demo",
+    summary:
+      "Interactive 3D anatomy explorer built on BodyParts3D: 2,234 individually selectable meshes across 15 anatomical systems and 3,432 searchable concepts.",
+    stack: ["React", "Three.js", "2,234 meshes"],
+    href: "https://human-atlas-seven.vercel.app",
+    linkLabel: "Open live demo",
+  },
+  {
+    name: "KnowYourHome",
+    category: "iOS App · Property",
+    status: "In progress",
+    summary:
+      "Resident move-in companion iOS app for Palmer Construction communities—pairing unit setup checklists with a Cloudflare Worker access-code backend.",
+    stack: ["SwiftUI", "Cloudflare Workers", "iOS"],
+  },
+  {
+    name: "Third Eye",
+    category: "Desktop Utility",
+    status: "Built · Mac & Win",
+    summary:
+      "Menu-bar and system-tray utility that shifts the entire display to pure red-only night mode using hardware gamma tables and color matrices.",
+    stack: ["macOS", "Windows", "Display Gamma"],
+  },
+  {
+    name: "Jarvis",
+    category: "Personal Ops · iOS",
+    status: "Prototype",
+    summary:
+      "Personal daily briefing and local status companion pulling automated refresh summaries into a clean mobile interface.",
+    stack: ["SwiftUI", "Local scripts", "Daily brief"],
+  },
+  {
+    name: "TodoToNotes",
+    category: "iOS Utility",
+    status: "Prototype",
+    summary:
+      "Turns quick handwritten task lists into clean, structured Apple Notes without adding another heavy task manager.",
+    stack: ["SwiftUI", "Vision", "Apple Notes"],
+  },
+  {
+    name: "Find Your Fit",
+    category: "Leasing Matcher",
+    status: "In review",
+    summary:
+      "Interactive guided flow that matches prospective Tuscaloosa and Northport residents to the right property, unit size, and move-in window.",
+    stack: ["Next.js", "Leasing", "Portfolio UX"],
+  },
+  {
+    name: "Tablemate",
+    category: "Chrome Extension",
+    status: "Local build",
+    summary:
+      "Draggable Manifest V3 blackjack basic-strategy overlay with customizable table rules and zero external servers or tracking.",
+    stack: ["Chrome MV3", "JavaScript", "Offline"],
+  },
+  {
+    name: "PS Remote Bridge",
+    category: "macOS Swift CLI",
+    status: "Local build",
+    summary:
+      "Bridges named PlayStation controller actions directly into Chiaki-ng Remote Play keyboard events without needing a virtual gamepad driver.",
+    stack: ["Swift", "macOS", "Chiaki-ng"],
+  },
+];

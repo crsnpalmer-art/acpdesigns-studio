@@ -118,6 +118,106 @@
   font-size: 0.9375rem;
 }
 
+/* ---------- Fleet Architecture (Hermes, Claude Duet, Grok Bot) ---------- */
+
+.fleetGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fleetCard {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.fleetRetired {
+  background: var(--bg);
+  border-style: dashed;
+}
+
+.fleetTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.fleetTop > p {
+  color: var(--fg-muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fleetBadge {
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fleetRetired .fleetBadge {
+  color: var(--fg-muted);
+}
+
+.fleetCard h3 {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.fleetSummary {
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.fleetLesson {
+  border-top: 1px solid var(--rule);
+  color: var(--fg);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.fleetLesson b {
+  background: var(--accent);
+  border-radius: 0.2rem;
+  color: var(--accent-ink);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-right: 0.55rem;
+  padding: 0.18rem 0.5rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 980px) {
+  .fleetGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

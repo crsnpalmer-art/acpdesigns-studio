@@ -202,6 +202,7 @@ export default function OperatingMap() {
           <div className={styles.jumpLinks}>
             <a href="#building">What we’re building <ArrowDownIcon aria-hidden="true" /></a>
             <a href="#tools">AI platforms <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#fleet">Hermes, Claude Duet &amp; Grok <ArrowDownIcon aria-hidden="true" /></a>
           </div>
         </div>
         <div className={styles.diagram}>

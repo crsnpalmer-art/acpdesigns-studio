@@ -12,6 +12,7 @@ import FieldManualChrome from "./FieldManualChrome";
 import HermesExplainer from "./HermesExplainer";
 import PropertyShowcase from "./PropertyShowcase";
 import StudioHomeIntro from "./StudioHomeIntro";
+import StudioLabSection from "./StudioLabSection";
 import StudioVisualShowcase from "./StudioVisualShowcase";
 import WorkflowFilm from "./WorkflowFilm";
 import styles from "./FieldManual.module.css";
@@ -77,9 +78,9 @@ const projectGroups = [
       },
       {
         name: "KnowYourHome",
-        detail: "Home maintenance tracking, systems inventory, and service history for iOS.",
+        detail: "Resident move-in companion iOS app with unit codes and setup checklists.",
         status: "In progress",
-        href: null,
+        href: "#lab",
       },
       {
         name: "TodoToNotes",
@@ -167,6 +168,8 @@ export default function FieldManualPage() {
       <StudioHomeIntro />
 
       <StudioVisualShowcase />
+
+      <StudioLabSection />
 
       <section id="projects" className={styles.projectIndex} aria-labelledby="project-index-title">
         <p className={styles.sectionLabel} id="project-index-title">Featured projects</p>

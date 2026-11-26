@@ -3,11 +3,13 @@ import {
   BookOpenTextIcon,
   FlowArrowIcon,
   GearSixIcon,
+  GitBranchIcon,
   HandPalmIcon,
   LockKeyIcon,
   PhoneCallIcon,
 } from "@phosphor-icons/react/ssr";
 import {
+  fleetEvolution,
   guardrails,
   knowledge,
   lyra,
@@ -105,6 +107,42 @@ export default function SystemsSections() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section id="fleet" className={styles.section} aria-labelledby="fleet-title">
+        <SectionHead
+          id="fleet-title"
+          eyebrow="Fleet architecture"
+          title="Hermes, Claude Duet, and what we retired."
+          lead="How we split cloud property operations, local Mac control, and why we cleanly retired Grok Bot in favor of a simpler stack."
+          icon={GitBranchIcon}
+        />
+        <div className={styles.fleetGrid}>
+          {fleetEvolution.map((layer) => (
+            <article
+              key={layer.id}
+              className={`${styles.fleetCard} ${
+                layer.status.startsWith("Retired") ? styles.fleetRetired : ""
+              }`}
+            >
+              <div className={styles.fleetTop}>
+                <p>{layer.role}</p>
+                <em className={styles.fleetBadge}>{layer.status}</em>
+              </div>
+              <h3>{layer.name}</h3>
+              <p className={styles.fleetSummary}>{layer.summary}</p>
+              <ul className={styles.bullets}>
+                {layer.owns.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className={styles.fleetLesson}>
+                <b>Takeaway</b>
+                {layer.lesson}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <Workflows />
