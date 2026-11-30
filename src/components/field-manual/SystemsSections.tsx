@@ -1,18 +1,23 @@
 import {
   ArrowRightIcon,
+  ArrowUpRightIcon,
   BookOpenTextIcon,
   FlowArrowIcon,
   GearSixIcon,
   GitBranchIcon,
+  GlobeHemisphereWestIcon,
   HandPalmIcon,
   LockKeyIcon,
   PhoneCallIcon,
+  TableIcon,
 } from "@phosphor-icons/react/ssr";
 import {
   fleetEvolution,
   guardrails,
   knowledge,
+  leasingPipeline,
   lyra,
+  marketingWebsites,
   offPage,
   requestPath,
   underTheHood,
@@ -50,7 +55,7 @@ function Workflows() {
         id="workflows-title"
         eyebrow="The automations"
         title="What the workflows actually do."
-        lead="Four production pipelines spanning voice intake, AppFolio operations, renewals, and 3D CAD-to-code delivery."
+        lead="Six production pipelines spanning Lyra voice/SMS, leasing & referrals, cloud collections, vendor work orders, Volley messaging, and websites/SEO."
         icon={FlowArrowIcon}
       />
       <div className={`${styles.cards} ${styles.cardsThree}`}>
@@ -113,8 +118,8 @@ export default function SystemsSections() {
         <SectionHead
           id="fleet-title"
           eyebrow="Fleet architecture"
-          title="Hermes, Claude Duet, and what we retired."
-          lead="How we split cloud property operations, local Mac control, and why we cleanly retired Grok Bot in favor of a simpler stack."
+          title="Claude Duet, Apps Script, Hermes standby, and what we retired."
+          lead="How we split 17+ cloud property workflows, serverless Sheet/Drive bridges, 14 local Mac ops/wiki jobs with 33 failover clones, and why we retired Grok Bot."
           icon={GitBranchIcon}
         />
         <div className={styles.fleetGrid}>
@@ -146,6 +151,68 @@ export default function SystemsSections() {
       </section>
 
       <Workflows />
+
+      <section id="leasing-pipeline" className={styles.section} aria-labelledby="leasing-pipeline-title">
+        <SectionHead
+          id="leasing-pipeline-title"
+          eyebrow="Leasing & renewals pipeline"
+          title="Intake, referrals, application linking & Sheet trackers."
+          lead={leasingPipeline.intro}
+          icon={TableIcon}
+        />
+        <div className={styles.cards}>
+          {leasingPipeline.pillars.map((pillar) => (
+            <article key={pillar.title} className={styles.card}>
+              <p>{pillar.eyebrow}</p>
+              <h3>{pillar.title}</h3>
+              <span>{pillar.body}</span>
+              <ul className={styles.bullets} style={{ marginTop: "0.75rem" }}>
+                {pillar.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="marketing-sites" className={styles.section} aria-labelledby="marketing-sites-title">
+        <SectionHead
+          id="marketing-sites-title"
+          eyebrow="AppFolio websites & marketing"
+          title="Five custom-themed property sites + rentpalmer.com."
+          lead={marketingWebsites.intro}
+          icon={GlobeHemisphereWestIcon}
+        />
+        <div className={`${styles.cards} ${styles.cardsThree}`}>
+          {marketingWebsites.sites.map((site) => (
+            <article key={site.name} className={styles.card}>
+              <p>{site.platform}</p>
+              <h3>{site.name}</h3>
+              <strong>{site.lane}</strong>
+              <span>{site.detail}</span>
+              <p className={styles.human}>
+                <a
+                  href={site.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontWeight: 700 }}
+                >
+                  Visit live site <ArrowUpRightIcon aria-hidden="true" />
+                </a>
+              </p>
+            </article>
+          ))}
+        </div>
+        <dl className={styles.defs} style={{ marginTop: "2rem" }}>
+          {marketingWebsites.strategy.map((item) => (
+            <div key={item.title}>
+              <dt>{item.title}</dt>
+              <dd>{item.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section id="request-path" className={styles.section} aria-labelledby="request-path-title">
         <SectionHead

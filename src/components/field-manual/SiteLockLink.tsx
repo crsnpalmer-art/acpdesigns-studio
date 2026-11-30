@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 
-export default function SiteLockLink() {
+export default function SiteLockLink({
+  label = "Lock private sections",
+}: {
+  label?: string;
+}) {
   const [locking, setLocking] = useState(false);
 
   const handleLock = async () => {
     setLocking(true);
     await fetch("/api/site-auth", { method: "DELETE" });
-    window.location.assign("/unlock");
+    window.location.assign("/");
   };
 
   return (
@@ -22,7 +26,7 @@ export default function SiteLockLink() {
         textUnderlineOffset: "0.25em",
       }}
     >
-      {locking ? "Locking…" : "Lock site"}
+      {locking ? "Locking…" : label}
     </button>
   );
 }

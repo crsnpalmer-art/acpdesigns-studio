@@ -19,7 +19,7 @@ import {
   WrenchIcon,
   XLogoIcon,
 } from "@phosphor-icons/react";
-import { agents, operatingStats, snapshotDate, type AgentId } from "@/content/operating-map";
+import { agents, snapshotDate, type AgentId } from "@/content/operating-map";
 import styles from "./HermesExplainer.module.css";
 
 const views = [
@@ -52,20 +52,20 @@ export default function HermesExplainer() {
     <section id="hermes" className={styles.hermes} aria-labelledby="hermes-title">
       <header className={styles.intro}>
         <div>
-          <p>October 2026 · Hermes snapshot</p>
-          <h2 id="hermes-title">How I organized Hermes.</h2>
+          <p>November 2026 · Cloud Duet + Hermes standby architecture</p>
+          <h2 id="hermes-title">How the agent fleet is organized.</h2>
         </div>
         <p className={styles.lead}>
-          This snapshot shows how I organized property work around local agents and jobs.
-          The Systems page covers the newer setup across Hermes, Claude, and the other tools in the studio.
+          Property schedules now run in the cloud on Claude Duet while Hermes (v0.23.5) runs local ops,
+          Cortex memory, and 33 paused standby failover clones on the studio Mac. Explore the specialist lanes below.
         </p>
       </header>
 
-      <dl className={styles.stats} aria-label="Hermes public snapshot">
-        <div><dt>{String(operatingStats.agents).padStart(2, "0")}</dt><dd>AI specialists</dd></div>
-        <div><dt>{operatingStats.routines}</dt><dd>Jobs on a schedule</dd></div>
-        <div><dt>{String(operatingStats.macJobs).padStart(2, "0")}</dt><dd>Always-on helpers</dd></div>
-        <div><dt>{String(operatingStats.chats).padStart(2, "0")}</dt><dd>Chat to run it all</dd></div>
+      <dl className={styles.stats} aria-label="Live fleet architecture snapshot">
+        <div><dt>17+</dt><dd>Cloud Duet workflows</dd></div>
+        <div><dt>14</dt><dd>Active Hermes Mac jobs</dd></div>
+        <div><dt>33</dt><dd>Standby failover clones</dd></div>
+        <div><dt>08</dt><dd>Active specialist lanes</dd></div>
       </dl>
 
       <a className={styles.mapCta} href="/systems">
@@ -214,7 +214,7 @@ export default function HermesExplainer() {
       </div>
 
       <p className={styles.snapshot}>
-        <ShieldCheckIcon aria-hidden="true" />Historical snapshot from {snapshotDate}.
+        <ShieldCheckIcon aria-hidden="true" />Live architecture verified November 30, 2026 (lane directory preserves original {snapshotDate} specialist map).
       </p>
     </section>
   );

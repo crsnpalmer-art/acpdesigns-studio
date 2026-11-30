@@ -30,14 +30,14 @@ const properties = [
   {
     slug: "pinnacle-park",
     title: ["Pinnacle Park", "at Northriver"],
-    meta: "Tuscaloosa, AL · 50 Palmer-managed luxury townhomes",
+    meta: "Tuscaloosa, AL · 50 Palmer-managed luxury townhomes · Northriver Estate site",
     systems: [
-      ["Lyra", "Answers leasing and maintenance calls and texts, day or night."],
-      ["AppFolio Workflow", "Sorts open work orders into a daily sheet for each vendor."],
-      ["Lease Tracker", "Shows occupancy, renewals, and the next action."],
+      ["Lyra + Volley", "24/7 voice/SMS intake plus macOS iMessage reply triage with [CHECK] gates."],
+      ["Claude Duet + Apps Script", "6:30 AM work-order vendor PDFs, Collections HQ, and Realm-X approval cards."],
+      ["AppFolio Site & SEO", "Custom Duda theme, /apply-now flow, GatedResidenceCommunity & FAQ schema."],
     ],
     description:
-      "At Pinnacle Park, calls are answered around the clock, maintenance requests become organized work orders, and routine answers go out on their own while anything about money, a lease, or the law waits for a person.",
+      "At Pinnacle Park, calls are answered around the clock, maintenance becomes daily per-trade vendor PDFs, and our whole-home North Tuscaloosa website targets luxury families without overlapping our student properties.",
     href: "https://www.pinnacleparknr.com/",
     linkLabel: "Visit Pinnacle Park",
     image: "/property-videos/pinnacle-park.jpg",
@@ -46,14 +46,14 @@ const properties = [
   {
     slug: "first-and-main",
     title: ["First and Main", "Condominiums"],
-    meta: "Northport, AL · 30 condominiums · Student living",
+    meta: "Northport, AL · 30 riverfront condos · Student living · Riverfront Editorial site",
     systems: [
-      ["Lyra", "Answers the phone around the clock."],
-      ["Kae", "Gives each resident a move-in page as the unit turns."],
-      ["Inbox sorting", "Drafts leasing email replies for approval."],
+      ["Rent Palmer", "6-step /apply intake and /referral portal generating prefilled friend-apply links."],
+      ["Leasing HQ & Kae", "Apps Script Bedroom Board syncs, Playwright lease-sender, and Kae turn pages."],
+      ["AppFolio Site & SEO", "Custom Duda theme targeting Northport Black Warrior riverfront all-inclusive condos."],
     ],
     description:
-      "At First and Main, leasing questions, maintenance requests, and move-outs move through one shared workflow. Routine answers send on their own; anything about money, a lease, or the law waits for a person.",
+      "At First and Main, prospects move cleanly from our riverfront SEO site to rentpalmer.com, numbered Google Sheet trackers, e-signature lease prep, and Kae move-in checklists—with human sign-off on every lease.",
     href: "https://www.firstandmaincondos.com/",
     linkLabel: "Visit First and Main",
     image: "/property-videos/first-and-main.jpg",
@@ -62,14 +62,14 @@ const properties = [
   {
     slug: "the-station",
     title: ["The Station", "Townhomes"],
-    meta: "Northport, AL · 16 townhomes · Student living",
+    meta: "Northport, AL · 16 brick townhomes · Student living · Historic Main Ave site",
     systems: [
-      ["Lyra", "Catches every inquiry, even after hours."],
-      ["Kae", "Tracks student turnover through move-in."],
-      ["Inbox sorting", "Drafts replies and reminders for approval."],
+      ["Lyra + Rent Palmer", "24/7 calls/texts plus custom /apply and Fall 2027 referral brochure & portal."],
+      ["Duet + Signing Watch", "Cloud renewals, occupancy, and daily unsigned-lease tracking across 4BR units."],
+      ["AppFolio Site & SEO", "Custom Duda theme built around downtown Northport 4BR townhomes with 1GB fiber."],
     ],
     description:
-      "At The Station, a leasing inquiry can become a tour, a signed lease, and a prepared move-in checklist without losing the handoff between people.",
+      "At The Station, a leasing inquiry or resident referral ($100/bed, up to $250/unit) flows straight into our Google Sheet operating suite, AppFolio lease automation, and Kae turnover boards without losing a handoff.",
     href: "https://www.thestationonmainave.com/",
     linkLabel: "Visit The Station",
     image: "/property-videos/the-station.jpg",
@@ -78,14 +78,14 @@ const properties = [
   {
     slug: "forest-lake",
     title: ["Forest Lake", "+ Rosemary Circle"],
-    meta: "Tuscaloosa, AL · 13 homes across two communities · Student living",
+    meta: "Tuscaloosa, AL · 13 standalone homes across two communities · Tuscaloosa Lakeside site",
     systems: [
-      ["Lyra", "One number, answered day and night."],
-      ["Kae", "Move-in pages and turn progress for each house."],
-      ["Weekly reports", "Rent, renewals, and occupancy, every week."],
+      ["Rent Palmer + Flyers", "Direct student applications, resident referrals, and custom Fall 2027 print flyers."],
+      ["Separate-Books Ops", "Shared inbox routing with strict separate LLC books and Collections HQ tracking."],
+      ["AppFolio Site & SEO", "Custom Duda theme targeting standalone 4BR rental houses near UA."],
     ],
     description:
-      "At Forest Lake and Rosemary Circle, recurring questions, maintenance follow-up, and renewals stay organized across thirteen homes—while a person still decides anything about money, a lease, or the law.",
+      "At Forest Lake and Rosemary Circle, standalone-house marketing, Lyra 24/7 intake, Kae turn checklists, and separate-LLC collections stay organized across all thirteen homes—with human judgment on every decision.",
     href: "https://www.forestlakerentals.com/",
     linkLabel: "Visit Forest Lake",
     image: "/property-videos/forest-lake.jpg",

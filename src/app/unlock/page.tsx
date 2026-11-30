@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { LockKeyIcon } from "@phosphor-icons/react/ssr";
 import { isSitePasswordConfigured } from "@/lib/site-auth";
 import UnlockForm from "./UnlockForm";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Private Access · ACP Designs Studio",
-  description: "Password required to view ACP Designs Studio.",
+  description: "Password required to view private 3D renderings and the Palmer Family Tree archive.",
   robots: {
     index: false,
     follow: false,
@@ -25,8 +26,9 @@ export default async function UnlockPage({
   const safeNext =
     typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
       ? next
-      : "/";
+      : "/3d";
   const configured = isSitePasswordConfigured();
+  const isFamily = safeNext.startsWith("/family");
 
   return (
     <main className={styles.page}>
@@ -41,14 +43,22 @@ export default async function UnlockPage({
         />
         <p className={styles.eyebrow}>
           <LockKeyIcon aria-hidden="true" />
-          Private studio access
+          {isFamily ? "Private family archive" : "Private 3D renderings & CAD"}
         </p>
-        <h1 id="unlock-title">Enter password to view.</h1>
+        <h1 id="unlock-title">
+          {isFamily ? "Unlock the Family Tree." : "Unlock 3D Renderings & CAD."}
+        </h1>
         <p className={styles.lead}>
-          ACP Designs Studio is currently private. Enter the studio password to view projects, 3D builds, systems, and the family archive.
+          {isFamily
+            ? "The Palmer Family Tree archive is password protected. Enter the studio password to continue."
+            : "3D architectural renderings, Barndominium CAD/MEP boards, interactive property tours, and the Palmer Construction studio archive are password protected."}
         </p>
         <UnlockForm nextPath={safeNext} configured={configured} />
-        <p className={styles.foot}>Armon Carson Palmer · Tuscaloosa, Alabama</p>
+        <p className={styles.foot}>
+          <Link href="/" style={{ textDecoration: "underline", textUnderlineOffset: "0.25em" }}>
+            ← Back to public portfolio
+          </Link>
+        </p>
       </section>
     </main>
   );

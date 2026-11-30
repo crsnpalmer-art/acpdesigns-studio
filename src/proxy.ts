@@ -1,33 +1,46 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { hasValidSiteSession, SITE_COOKIE_NAME } from "@/lib/site-auth";
 
-const PUBLIC_PATHS = new Set([
-  "/unlock",
-  "/api/site-auth",
-  "/favicon.ico",
-  "/apple-icon",
-  "/manifest.webmanifest",
-  "/robots.txt",
-  "/studio/acp-logo-light.png",
-  "/studio/acp-logo-ink.png",
-]);
+const PROTECTED_PAGE_PREFIXES = ["/3d", "/family"];
 
-function isPublicPath(pathname: string): boolean {
-  if (pathname.startsWith("/_next/")) return true;
-  if (PUBLIC_PATHS.has(pathname)) return true;
+const PROTECTED_RENDER_PATHS = [
+  "/studio/barndominium-twilight.webp",
+  "/studio/barndominium-kitchen.webp",
+  "/studio/barndominium-cutaway.webp",
+  "/studio/barndominium-mep.webp",
+  "/studio/pinnacle-dusk.webp",
+  "/studio/pinnacle-aerial.webp",
+  "/studio/first-and-main-3d.webp",
+  "/studio/the-station-dusk.webp",
+];
+
+function isProtectedPage(pathname: string): boolean {
+  return PROTECTED_PAGE_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+function isProtectedRenderAsset(pathname: string, searchParams: URLSearchParams): boolean {
+  if (PROTECTED_RENDER_PATHS.some((asset) => pathname === asset)) {
+    return true;
+  }
+  if (pathname === "/_next/image") {
+    const targetUrl = searchParams.get("url") || "";
+    return PROTECTED_RENDER_PATHS.some((asset) => targetUrl.startsWith(asset));
+  }
   return false;
 }
 
 export async function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
   const sessionCookie = request.cookies.get(SITE_COOKIE_NAME)?.value;
-  const unlocked = await hasValidSiteSession(sessionCookie);
 
   if (pathname === "/unlock") {
+    const unlocked = await hasValidSiteSession(sessionCookie);
     if (unlocked) {
-      const nextParam = request.nextUrl.searchParams.get("next") || "/";
+      const nextParam = searchParams.get("next") || "/3d";
       const safeNext =
-        nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
+        nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/3d";
       return NextResponse.redirect(new URL(safeNext, request.url));
     }
     const res = NextResponse.next();
@@ -35,23 +48,37 @@ export async function proxy(request: NextRequest) {
     return res;
   }
 
-  if (isPublicPath(pathname)) {
+  const needsPageAuth = isProtectedPage(pathname);
+  const needsAssetAuth = isProtectedRenderAsset(pathname, searchParams);
+
+  if (!needsPageAuth && !needsAssetAuth) {
     return NextResponse.next();
   }
+
+  const unlocked = await hasValidSiteSession(sessionCookie);
 
   if (unlocked) {
     const res = NextResponse.next();
     res.headers.set("X-Robots-Tag", "noindex, nofollow");
+    if (needsPageAuth) {
+      res.headers.set("Cache-Control", "private, no-store");
+    }
     return res;
   }
 
-  if (pathname.startsWith("/api/")) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (needsAssetAuth) {
+    return new NextResponse("Unauthorized", {
+      status: 401,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
   }
 
   const unlockUrl = new URL("/unlock", request.url);
   const destination = `${pathname}${search}`;
-  if (destination && destination !== "/") {
+  if (destination) {
     unlockUrl.searchParams.set("next", destination);
   }
   const response = NextResponse.redirect(unlockUrl);
@@ -61,5 +88,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  matcher: ["/((?!_next/static).*)"],
 };

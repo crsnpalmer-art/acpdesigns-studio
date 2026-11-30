@@ -10,13 +10,13 @@ export function FamilyLockButton() {
   const handleLock = async () => {
     setLocking(true);
     await fetch("/api/site-auth", { method: "DELETE" });
-    window.location.assign("/unlock");
+    window.location.assign("/");
   };
 
   return (
     <button type="button" className={styles.lockBtn} onClick={handleLock} disabled={locking}>
       {locking ? <LockSimpleOpenIcon aria-hidden="true" /> : <LockSimpleIcon aria-hidden="true" />}
-      {locking ? "Locking…" : "Lock site"}
+      {locking ? "Locking…" : "Lock private access"}
     </button>
   );
 }

@@ -10,7 +10,6 @@ import {
   CirclesThreePlusIcon,
   CurrencyDollarIcon,
   HardDrivesIcon,
-  LockSimpleIcon,
   PaletteIcon,
   PhoneCallIcon,
   ShieldCheckIcon,
@@ -121,72 +120,72 @@ function Dossier({ agent }: { agent: Agent }) {
 
 const projects = [
   {
-    discipline: "Property operations",
-    title: "Automated daily ops",
+    discipline: "Cloud + local AI ops",
+    title: "Claude Duet + Hermes standby",
     description:
-      "End-to-end leasing, maintenance, unit turns, and collections workflows across 109 units in four Tuscaloosa and Northport communities—synced directly with AppFolio.",
-    specs: ["Hermes", "Claude Duet", "AppFolio", "109 units"],
-    href: "#workflows",
-    action: "See the workflows",
+      "17+ cloud property workflows in Claude Duet (collections, vendor PDFs, Unit Turn Board, Lyra QA, marketing) paired with 14 active local Hermes jobs and 33 paused failover clones across 109 units in 5 communities.",
+    specs: ["Claude Duet", "Hermes v0.23.5", "Apps Script", "33 failover clones"],
+    href: "#fleet",
+    action: "Explore the fleet",
     icon: BuildingsIcon,
   },
   {
-    discipline: "3D renderings & CAD",
-    title: "Barndominium & 3D tours",
+    discipline: "Leasing, referrals & Sheets",
+    title: "Rent Palmer & Renewals Pipeline",
     description:
-      "A full 45′ × 26′ post-frame barndominium conversion (Cycles renders, 8 DXF trade drawings, 12-sheet permit PDF) plus interactive Three.js walkthroughs for Pinnacle Park, First & Main, and The Station.",
-    specs: ["Blender Cycles", "Three.js GLB", "8 DXF sheets", "MEP & CAD"],
-    href: "/#3d-showcase",
-    action: "Explore 3D & Barndominium",
-    icon: CubeIcon,
+      "Custom Cloudflare application & referral hub (rentpalmer.com) with prefilled friend-apply links, numbered Google Sheet trackers (Leasing HQ, Renewals, Referrals, Applications), Playwright lease-sender, and daily Signing Watch.",
+    specs: ["rentpalmer.com", "4 Sheet trackers", "Referral linking", "Lease-sender"],
+    href: "#leasing-pipeline",
+    action: "See the leasing pipeline",
+    icon: PaletteIcon,
   },
   {
     discipline: "Voice & messaging",
-    title: "Lyra 24/7 phone & SMS",
+    title: "Lyra 24/7 + Volley macOS",
     description:
-      "Answers leasing and maintenance calls and texts around the clock using Twilio and ElevenLabs—verifying callers, checking live availability, and escalating emergencies or money/lease decisions.",
-    specs: ["Twilio", "ElevenLabs", "24/7 voice & SMS", "Human handoff"],
-    href: "/#lyra-demo",
-    action: "Try the Lyra demo",
+      "Lyra answers 24/7 calls & SMS via Twilio, ElevenLabs, Cloudflare KV, and an editable Google Sheet. Volley scans 30 days of iMessages on the Mac and drafts replies with [CHECK] safety gates and door-code masking.",
+    specs: ["Twilio + ElevenLabs", "Volley macOS", "Sheet -> KV/RAG", "Zero auto-send"],
+    href: "#lyra-line",
+    action: "Inspect Lyra & Volley",
     icon: PhoneCallIcon,
   },
   {
-    discipline: "Apps & software",
-    title: "iOS & web products",
+    discipline: "Websites & local SEO",
+    title: "5 AppFolio Websites & Marketing",
     description:
-      "Shipping focused software from scratch: The Portal (CFB transfers on the App Store), HabitForge (live web app), KnowYourHome (iOS home records), TodoToNotes, and Find Your Fit.",
-    specs: ["SwiftUI · iOS", "Next.js", "The Portal", "HabitForge"],
-    href: "/#projects",
+      "Five individually themed property sites built in the AppFolio Websites (Duda) editor plus rentpalmer.com—running anti-cannibalization keyword lanes, JSON-LD + FAQ schema, 60-second YouTube walkthrough kits, and SMS review flows.",
+    specs: ["5 Duda sites", "Anti-cannibalization SEO", "JSON-LD + FAQ", "Video & flyers"],
+    href: "#marketing-sites",
+    action: "Explore sites & SEO",
+    icon: CodeIcon,
+  },
+  {
+    discipline: "Original software",
+    title: "macOS, iOS & web apps",
+    description:
+      "Practical tools built for daily work: Volley (macOS iMessage reply desk), TodoToNotes (open-source macOS handwriting-to-Apple-Notes app), The Portal (App Store), HabitForge, KnowYourHome, Third Eye, and Human Atlas.",
+    specs: ["Volley", "TodoToNotes", "The Portal", "HabitForge"],
+    href: "/#lab",
     action: "View all apps",
     icon: CodeIcon,
   },
   {
-    discipline: "Design & memory",
-    title: "Figma, Cortex & multi-model AI",
+    discipline: "Private studios",
+    title: "3D CAD (palmercc.co) & Family Tree",
     description:
-      "Component systems and visual specs in Figma paired with Cortex structured memory and plain-text playbooks—so Claude, Gemini, and Codex stay aligned across every repo and workflow.",
-    specs: ["Figma", "Cortex", "Claude", "Gemini"],
-    href: "#tools",
-    action: "Inspect the stack",
-    icon: PaletteIcon,
-  },
-  {
-    discipline: "Private archive",
-    title: "Palmer Family Tree",
-    description:
-      "A sourced genealogy archive with 215+ profiles, 739+ verified historical record passages, and readable family line stories built through a two-key agent verification loop.",
-    specs: ["215+ profiles", "739+ citations", "Two-key verify", "Password gated"],
-    href: "/family",
-    action: "Unlock family archive",
-    icon: LockSimpleIcon,
+      "Password-protected architectural 3D studio (Barndominium CAD/MEP, 24 high-res renders, 6 labeled X-ray boards, 5 WebGL tours at /3d & palmercc.co) plus the sourced Palmer Family Tree archive (/family).",
+    specs: ["palmercc.co", "Private /3d", "Private /family", "Two-key verify"],
+    href: "/3d",
+    action: "Unlock private 3D studio",
+    icon: CubeIcon,
   },
 ];
 
 const reviewPath = [
-  ["01 · Incoming", "Twilio calls & SMS, property email, AppFolio records, or CAD specs"],
-  ["02 · Verified", "Cross-checked against live source data, Cortex memory, and approved rules"],
-  ["03 · Prepared", "Hermes, Claude Duet, and Gemini draft replies, vendor sheets, or builds"],
-  ["04 · Approved", "Routine facts ship cleanly; money, leases, and dispatch wait for a person"],
+  ["01 · Incoming", "Lyra calls/SMS, rentpalmer.com forms, property inboxes, iMessages, or scheduled cloud runs"],
+  ["02 · Verified", "Cross-checked against live AppFolio records, numbered Google Sheets, and Cortex wiki memory"],
+  ["03 · Prepared", "Claude Duet, Apps Script, Hermes, and Volley prepare vendor PDFs, drafts, and Realm-X cards"],
+  ["04 · Approved", "Routine facts send cleanly; money, leases, legal notices, dispatch, and Volley texts wait for me"],
 ];
 
 export default function OperatingMap() {
@@ -197,13 +196,14 @@ export default function OperatingMap() {
           <p className={styles.kicker}>ACP Designs Studio / Systems</p>
           <h1 id="systems-title">The work behind <em>the work.</em></h1>
           <p className={styles.lead}>
-            Property operations, interactive 3D, and software we build in the studio. Here’s
-            where AI fits into that work and where a person takes over.
+            How our cloud Claude Duet jobs, local Hermes standby fleet, Lyra voice/SMS, Volley macOS app,
+            leasing &amp; referral trackers, and property websites all fit together—and where a person stays in control.
           </p>
           <div className={styles.jumpLinks}>
-            <a href="#building">What we’re building <ArrowDownIcon aria-hidden="true" /></a>
-            <a href="#tools">AI platforms <ArrowDownIcon aria-hidden="true" /></a>
-            <a href="#fleet">Hermes, Claude Duet &amp; Grok <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#fleet">Duet, Hermes &amp; Standby <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#leasing-pipeline">Leasing &amp; Sheets <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#marketing-sites">Websites &amp; SEO <ArrowDownIcon aria-hidden="true" /></a>
+            <a href="#lyra-line">Lyra &amp; Guardrails <ArrowDownIcon aria-hidden="true" /></a>
           </div>
         </div>
         <div className={styles.diagram}>
@@ -245,10 +245,10 @@ export default function OperatingMap() {
         <SystemsSections />
 
         <details className={styles.archive}>
-          <summary>October Hermes operating map</summary>
+          <summary>Historical snapshot: v1 Local-First Hermes map (October 2026)</summary>
           <header className={styles.teamHead}>
-            <h2>How Hermes was organized.</h2>
-            <span>Snapshot from {snapshotDate}. The lanes and job descriptions show how this version was set up.</span>
+            <h2>How v1 Hermes was organized before the Claude Duet cloud split.</h2>
+            <span>Archived snapshot from {snapshotDate}. Today, 17+ property workflows run in Claude Duet, 14 ops/wiki jobs run live in Hermes, and 33 Hermes property clones stay paused for failover parity.</span>
           </header>
 
           <div className={styles.layout}>

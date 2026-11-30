@@ -5,7 +5,7 @@ import { ArrowRightIcon, ArrowsHorizontalIcon, WaveformIcon } from "@phosphor-ic
 import { useId, useState, type CSSProperties } from "react";
 import styles from "./StudioHome.module.css";
 
-const sceneImage = "/studio/pinnacle-dusk.webp";
+const sceneImage = "/property-videos/pinnacle-park.jpg";
 const sceneSizes = "(max-width: 760px) 94vw, 57vw";
 
 export function StudioScene() {
@@ -38,7 +38,7 @@ export function StudioScene() {
         <Image
           className={styles.street}
           src={sceneImage}
-          alt="Pinnacle Park townhomes with porch lights on at dusk"
+          alt="Pinnacle Park at Northriver townhomes in Tuscaloosa, Alabama"
           fill
           preload
           sizes={sceneSizes}
@@ -57,8 +57,8 @@ export function StudioScene() {
             <ArrowsHorizontalIcon />
           </span>
         )}
-        {trace > 18 && <span className={styles.traceTag} aria-hidden="true">Trace</span>}
-        {trace < 82 && <span className={styles.renderTag} aria-hidden="true">Render</span>}
+        {trace > 18 && <span className={styles.traceTag} aria-hidden="true">Blueprint</span>}
+        {trace < 82 && <span className={styles.renderTag} aria-hidden="true">Property</span>}
         <input
           className={styles.slider}
           id={sliderId}

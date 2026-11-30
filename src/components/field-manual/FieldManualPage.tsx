@@ -13,7 +13,7 @@ import HermesExplainer from "./HermesExplainer";
 import PropertyShowcase from "./PropertyShowcase";
 import StudioHomeIntro from "./StudioHomeIntro";
 import StudioLabSection from "./StudioLabSection";
-import StudioVisualShowcase from "./StudioVisualShowcase";
+import ThreeDLockedTeaser from "./ThreeDLockedTeaser";
 import WorkflowConstellation from "./WorkflowConstellation";
 import styles from "./FieldManual.module.css";
 
@@ -23,40 +23,40 @@ const projectGroups = [
     slug: "property-workflows",
     projects: [
       {
+        name: "Claude Duet + Hermes",
+        detail: "17+ cloud property workflows paired with 14 active Mac ops/wiki jobs and 33 standby failover clones.",
+        status: "Live",
+        href: "/systems#fleet",
+      },
+      {
         name: "Lyra",
-        detail: "24/7 Twilio + ElevenLabs voice & text assistant for leasing and maintenance.",
+        detail: "Always-on Twilio + ElevenLabs voice & SMS assistant synced from Google Sheets to Cloudflare KV & RAG.",
         status: "Live",
         href: "#lyra-demo",
       },
       {
-        name: "Hermes + Claude Duet",
-        detail: "Multi-agent orchestration, scheduled property reviews, and Cortex memory.",
+        name: "Rent Palmer (rentpalmer.com)",
+        detail: "Custom student application (/apply) and referral hub (/referral) with prefilled friend-apply links.",
         status: "Live",
-        href: "/systems",
+        href: "https://rentpalmer.com",
       },
       {
-        name: "AppFolio Workflow",
-        detail: "Open work orders organized into daily vendor sheets and exception flags.",
+        name: "Leasing & Renewals Pipeline",
+        detail: "Numbered Google Sheet suite (Leasing HQ, Renewals, Referrals, Applications), Apps Script syncs & lease-sender.",
+        status: "Live",
+        href: "/systems#leasing-pipeline",
+      },
+      {
+        name: "AppFolio + Collections HQ",
+        detail: "Daily 6:30 AM vendor PDFs via Apps Script, Unit Turn Board, and hybrid Gmail + Realm-X approval cards.",
         status: "Live",
         href: "/systems#workflows",
       },
       {
         name: "Kae",
-        detail: "Move-in pages and turn checklists for student units.",
+        detail: "Move-in pages and turn checklists for student communities.",
         status: "Seasonal",
         href: "#case-studies",
-      },
-      {
-        name: "Lease Tracker",
-        detail: "Occupancy, renewals, and the next action on every unit.",
-        status: "Live",
-        href: "/systems#workflows",
-      },
-      {
-        name: "Palmer Control Center",
-        detail: "Internal command center for daily property operations.",
-        status: "Private",
-        href: null,
       },
     ],
   },
@@ -65,10 +65,22 @@ const projectGroups = [
     slug: "apps-and-software",
     projects: [
       {
+        name: "Volley",
+        detail: "Native macOS iMessage reply desk: scans 30 days, flags urgent work threads, drafts with [CHECK] safety gates.",
+        status: "Built · macOS",
+        href: "#lab",
+      },
+      {
         name: "The Portal",
         detail: "Every FBS college football transfer, in one fast iOS scan.",
         status: "App Store",
         href: "https://apps.apple.com/us/app/the-portal-cfb-transfers/id6757326986",
+      },
+      {
+        name: "TodoToNotes",
+        detail: "Open-source macOS app converting handwritten lists via Claude, OpenAI, or Gemini vision into native Apple Notes checklists.",
+        status: "Built · macOS",
+        href: "#lab",
       },
       {
         name: "HabitForge",
@@ -83,38 +95,38 @@ const projectGroups = [
         href: "#lab",
       },
       {
-        name: "TodoToNotes",
-        detail: "Turns handwritten lists into structured Apple Notes.",
-        status: "Prototype",
-        href: null,
-      },
-      {
         name: "Find Your Fit",
         detail: "Matches prospective residents to the right property.",
         status: "In review",
-        href: null,
+        href: "#lab",
       },
     ],
   },
   {
-    label: "3D, CAD & Family Archive",
+    label: "Websites, Marketing & Private Studios",
     slug: "spatial-and-family",
     projects: [
       {
-        name: "Barndominium 3D CAD & MEP",
-        detail: "45′ × 26′ post-frame conversion with Cycles renders, Three.js viewer, and DXF/PDF permit sets.",
-        status: "Public",
-        href: "#3d-showcase",
+        name: "AppFolio Websites & Local SEO",
+        detail: "5 custom-themed Duda sites with anti-cannibalization keyword lanes, JSON-LD/FAQ schema, review flows & video kits.",
+        status: "Live",
+        href: "/systems#marketing-sites",
       },
       {
-        name: "3D Property Walkthroughs",
-        detail: "Interactive models and panoramas for Pinnacle Park, First and Main, and The Station.",
-        status: "Live",
-        href: "#3d-showcase",
+        name: "Palmer CC Renderings (palmercc.co)",
+        detail: "Private renderings studio: 24 high-res stills, 6 labeled MEP/solar X-ray boards, and 5 interactive WebGL viewers.",
+        status: "Password protected",
+        href: "/3d",
+      },
+      {
+        name: "Barndominium 3D CAD & MEP",
+        detail: "45′ × 26′ post-frame conversion with Cycles renders, Three.js viewer, and 8 DXF / 12-sheet permit sets.",
+        status: "Password protected",
+        href: "/3d",
       },
       {
         name: "Palmer Family Tree",
-        detail: "Sourced genealogy archive, 215+ profiles, and family line stories.",
+        detail: "Sourced genealogy archive, 215+ profiles, 739+ verified citations, and family line stories.",
         status: "Password protected",
         href: "/family",
       },
@@ -132,28 +144,33 @@ const process = [
 
 const propertySites = [
   {
+    name: "Rent Palmer — Applications & Referrals",
+    type: "Custom Cloudflare hub · /apply + /referral",
+    href: "https://rentpalmer.com/",
+  },
+  {
     name: "Palmer Construction Company",
-    type: "Company + full portfolio",
+    type: "AppFolio (Duda) · Portfolio authority hub",
     href: "https://www.palmerconstructioncompany.co/",
   },
   {
     name: "Pinnacle Park at Northriver",
-    type: "Property website",
+    type: "AppFolio (Duda) · North Tuscaloosa 3BR luxury townhomes",
     href: "https://www.pinnacleparknr.com/",
   },
   {
-    name: "First and Main",
-    type: "Property website",
+    name: "First and Main Condominiums",
+    type: "AppFolio (Duda) · Northport riverfront 3BR condos",
     href: "https://www.firstandmaincondos.com/",
   },
   {
     name: "The Station Townhomes",
-    type: "Property website",
+    type: "AppFolio (Duda) · Downtown Northport 4BR townhomes",
     href: "https://www.thestationonmainave.com/",
   },
   {
     name: "Forest Lake Homes",
-    type: "Forest Lake + Rosemary Circle",
+    type: "AppFolio (Duda) · Tuscaloosa 4BR houses + Rosemary Circle",
     href: "https://www.forestlakerentals.com/",
   },
 ];
@@ -169,7 +186,7 @@ export default function FieldManualPage() {
 
       <WorkflowConstellation sectionId="workflow" />
 
-      <StudioVisualShowcase />
+      <ThreeDLockedTeaser />
 
       <StudioLabSection />
 
@@ -233,8 +250,8 @@ export default function FieldManualPage() {
 
       <nav className={styles.propertyDirectory} aria-labelledby="property-directory-title">
         <div className={styles.propertyDirectoryIntro}>
-          <p className={styles.sectionLabel}>Property websites</p>
-          <h2 id="property-directory-title">Visit the full portfolio.</h2>
+          <p className={styles.sectionLabel}>Websites &amp; local SEO</p>
+          <h2 id="property-directory-title">Six live web surfaces, built with zero keyword overlap.</h2>
         </div>
         <ol>
           {propertySites.map((property, index) => (

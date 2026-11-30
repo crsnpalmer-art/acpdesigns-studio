@@ -2,54 +2,54 @@ import styles from "./FieldManual.module.css";
 
 const moments = [
   {
-    when: "Before I wake",
-    title: "Property data syncs",
-    detail: "The day's numbers come over from AppFolio before the workday starts.",
+    when: "6:30 AM",
+    title: "Vendor PDFs & Leasing HQ sync",
+    detail: "Claude Duet builds 6 trade work-order PDFs (published to fixed Drive IDs via Apps Script) while Apps Script refreshes 1 · Leasing HQ.",
+  },
+  {
+    when: "7:05 AM",
+    title: "Rent roll & Lyra balances",
+    detail: "Claude Duet reconciles AppFolio delinquency into Collections HQ and refreshes Lyra's live tenant balance feed.",
   },
   {
     when: "Morning",
-    title: "The digest waits",
-    detail: "One chat message: occupancy, work orders, money, anything overdue.",
+    title: "Digests & Unit Turn Board",
+    detail: "Occupancy, renewals, open maintenance, and turning-unit checklists land in one cloud digest across all 109 units.",
   },
   {
-    when: "Morning",
-    title: "The occupancy board",
-    detail: "Lease Tracker shows which units are open, who's renewing, and what to do next.",
+    when: "On demand",
+    title: "Volley iMessage reply desk",
+    detail: "Opens on the Mac, scans the last 30 days of texts, pins urgent work threads, and drafts safe replies with [CHECK] gates.",
   },
   {
-    when: "Every 5 min",
-    title: "Email triage",
-    detail: "Gmail is sorted; leasing inquiries get a drafted reply. Routine ones can send when they pass a checker.",
+    when: "Weekdays",
+    title: "Inbox triage & Signing Watch",
+    detail: "Claude Duet watches property inboxes and payment promises while Claude Desktop tracks unsigned leases and urgent work texts.",
   },
   {
     when: "All day",
-    title: "Lyra answers the phone",
-    detail: "Leasing and maintenance calls and texts become organized requests, day or night.",
+    title: "Lyra answers 24/7 calls & SMS",
+    detail: "Twilio + ElevenLabs handle leasing and maintenance intake, check live availability, book tours, and text back missed calls.",
   },
   {
-    when: "Morning",
-    title: "The turn board lands",
-    detail: "Each turning unit's checklist, ready for the crew.",
-  },
-  {
-    when: "All day",
-    title: "Approvals, not busywork",
-    detail: "Drafts queue up. Routine answers can send. Money, leases, and legal wait for APPROVE.",
+    when: "Days 6, 11 & 16",
+    title: "Hybrid collections approvals",
+    detail: "Drafts property Gmail notices (with guarantor CCs) and stages native AppFolio Realm-X Plus SMS/note cards—all human-approved.",
   },
   {
     when: "Evening",
-    title: "Follow-up sweep",
-    detail: "Calls and texts get quality-checked, and missed jobs get re-run.",
+    title: "Lyra QA & Duet heartbeats",
+    detail: "Calls and texts are reviewed against property rules, improvement notes are drafted, and every cloud run logs a heartbeat.",
   },
   {
     when: "Overnight",
-    title: "The system tends itself",
-    detail: "The day is written down, the shared notebook is tidied and saved, and backups run weekly.",
+    title: "Hermes tends memory & health",
+    detail: "The studio Mac runs 14 local Hermes jobs for Cortex/planning-wiki curation, login checks, and weekly backups—keeping 33 failover clones ready.",
   },
   {
     when: "Weekly",
-    title: "The ledger lands",
-    detail: "Late rent, renewals, occupancy, and the weekly collections snapshot arrive in chat.",
+    title: "Scorecards, SEO & GBP checks",
+    detail: "Friday collections scorecard, Monday delinquency & tenant directory refresh, plus vacancy-vs-listing and Google Business Profile checks.",
   },
 ] as const;
 

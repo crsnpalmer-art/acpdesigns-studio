@@ -12,7 +12,7 @@ export default function StudioHomeIntro() {
             <p className={styles.kicker}>Independent design &amp; software studio</p>
             <h1 id="hero-title">Built for<br />{" "}<em>real work.</em></h1>
             <p className={styles.leadDetail}>
-              Interactive 3D &amp; CAD, AI-assisted property operations, and apps by Armon Carson Palmer.
+              AI property operations, leasing &amp; marketing systems, macOS/iOS apps, and architectural 3D by Armon Carson Palmer.
             </p>
             <a className={styles.heroLink} href="#selected-work">
               Explore the work <ArrowDownRightIcon aria-hidden="true" />
@@ -26,17 +26,17 @@ export default function StudioHomeIntro() {
         <div className={styles.workGrid}>
           <article className={styles.property}>
             <Image
-              src="/studio/pinnacle-aerial.webp"
-              alt="Aerial model of the Pinnacle Park townhome community in Tuscaloosa"
+              src="/property-videos/first-and-main.jpg"
+              alt="First and Main Condominiums in Northport, Alabama"
               fill
               sizes="(max-width: 680px) 94vw, 62vw"
             />
             <div className={styles.featureCopy}>
-              <p className={styles.kicker}>Interactive 3D</p>
-              <h3>Pinnacle Park</h3>
-              <p>From architectural plans to an interactive townhome walkthrough.</p>
-              <a className={styles.projectLink} href="#case-studies">
-                Explore the property work <ArrowUpRightIcon aria-hidden="true" />
+              <p className={styles.kicker}>Leasing, Websites &amp; AI Ops</p>
+              <h3>Rent Palmer &amp; Portfolio</h3>
+              <p>Five branded property sites, a custom application &amp; referral hub, and 17+ cloud AI workflows across 109 units.</p>
+              <a className={styles.projectLink} href="https://rentpalmer.com" target="_blank" rel="noreferrer">
+                Visit rentpalmer.com <ArrowUpRightIcon aria-hidden="true" />
               </a>
             </div>
           </article>

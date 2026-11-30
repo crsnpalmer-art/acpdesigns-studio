@@ -204,6 +204,53 @@ export default function StudioVisualShowcase() {
         ))}
       </div>
 
+      <article className={styles.palmerccBanner} aria-label="Palmer Construction Company Renderings Studio">
+        <div>
+          <p className={styles.barndoKicker}>Dedicated renderings hub · palmercc.co</p>
+          <h3>Palmer Construction Renderings &amp; 3D Studio</h3>
+          <p>
+            A separate password-protected visual archive built specifically to organize and share our 3D renderings, labeled solar/plumbing/HVAC X-ray boards, downloadable full-resolution stills, and direct browser launchers for every Palmer community model.
+          </p>
+          <div className={styles.palmerccActions}>
+            <a
+              className={styles.palmerccPrimary}
+              href="https://palmercc.co"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open palmercc.co <ArrowUpRightIcon aria-hidden="true" />
+            </a>
+            <a
+              className={styles.hubLink}
+              href="https://palmer-3d-tours.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              style={{ color: "var(--on-dark)" }}
+            >
+              All 3D Tours Hub <ArrowUpRightIcon aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <dl className={styles.palmerccMeta}>
+          <div>
+            <dt>High-res archive</dt>
+            <dd>24 downloadable stills</dd>
+          </div>
+          <div>
+            <dt>Technical boards</dt>
+            <dd>6 labeled MEP &amp; solar X-rays</dd>
+          </div>
+          <div>
+            <dt>WebGL 3D viewers</dt>
+            <dd>5 interactive models</dd>
+          </div>
+          <div>
+            <dt>Communities covered</dt>
+            <dd>Barndo · Pinnacle · F&amp;M · Station · Forest Lake</dd>
+          </div>
+        </dl>
+      </article>
+
       <div className={styles.stackStrip} aria-label="Platforms and tools we build with">
         <div className={styles.stackTitle}>
           <small>The studio stack</small>
