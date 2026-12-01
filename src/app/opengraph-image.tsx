@@ -7,22 +7,34 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Studio palette, mirrored from StudioHome.module.css (.studioTheme) so the share
-// card matches the dark hero of the page it links to.
-const PAPER = "#141c19";
-const INK = "#f5f1e8";
-const MUTED = "#b7c0ba";
-const ACCENT = "#c9a25e";
-const LINE = "rgba(201, 162, 94, 0.1)";
-const RULE = "rgba(245, 241, 232, 0.19)";
+// Screening room palette, mirrored from screening.module.css so the share card
+// matches the page it links to. The accent is kept for the human-approval mark.
+const GROUND = "#0b0c0e";
+const BONE = "#ece8df";
+const MUTED = "#a9adb4";
+const ACCENT = "#8ab8ff";
+const RULE = "rgba(236, 232, 223, 0.16)";
+
+// The hero film's poster, drawn at its own size (1920 x 824, larger than the card)
+// and offset so the pen, hand and notebook sit in the right half, clear of the words.
+const FILM_WIDTH = 1920;
+const FILM_HEIGHT = 824;
+const FILM_LEFT = -30;
+const FILM_TOP = -30;
+
+const dataUri = (bytes: Buffer, type: string) =>
+  `data:${type};base64,${bytes.toString("base64")}`;
 
 export default async function Image() {
   const fontDir = join(process.cwd(), "src/app/og-fonts");
-  const body = await readFile(join(fontDir, "Manrope-SemiBold.ttf"));
-
-  // Faint grid, drawn as discrete rules — Satori has no repeating-gradient.
-  const columns = Array.from({ length: 11 }, (_, i) => (i + 1) * 100);
-  const rows = Array.from({ length: 6 }, (_, i) => (i + 1) * 90);
+  const publicDir = join(process.cwd(), "public");
+  const [wide, sans, mono, film, mark] = await Promise.all([
+    readFile(join(fontDir, "Archivo-ExpandedMedium.ttf")),
+    readFile(join(fontDir, "Archivo-Regular.ttf")),
+    readFile(join(fontDir, "IBMPlexMono-Regular.ttf")),
+    readFile(join(publicDir, "films/hf-01.jpg")),
+    readFile(join(publicDir, "studio/acp-mark-light.png")),
+  ]);
 
   return new ImageResponse(
     (
@@ -32,48 +44,48 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: PAPER,
-          color: INK,
-          fontFamily: "Manrope",
+          background: GROUND,
+          color: BONE,
+          fontFamily: "Archivo",
         }}
       >
-        {columns.map((x) => (
-          <div
-            key={`c${x}`}
-            style={{
-              position: "absolute",
-              top: 0,
-              left: x,
-              width: 1,
-              height: "100%",
-              background: LINE,
-            }}
-          />
-        ))}
-        {rows.map((y) => (
-          <div
-            key={`r${y}`}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: y,
-              width: "100%",
-              height: 1,
-              background: LINE,
-            }}
-          />
-        ))}
-
-        {/* Left margin rail, echoing the page's vertical spine */}
+        {/* The hero film, held on its poster frame */}
+        <img
+          alt=""
+          src={dataUri(film, "image/jpeg")}
+          width={FILM_WIDTH}
+          height={FILM_HEIGHT}
+          style={{
+            position: "absolute",
+            top: FILM_TOP,
+            left: FILM_LEFT,
+            width: FILM_WIDTH,
+            height: FILM_HEIGHT,
+          }}
+        />
+        {/* Ground fades in from the left so the words sit on near-black */}
         <div
           style={{
             position: "absolute",
             top: 0,
-            left: 56,
-            width: 1,
+            left: 0,
+            width: "100%",
             height: "100%",
-            background: RULE,
             display: "flex",
+            background:
+              "linear-gradient(90deg, rgba(11,12,14,1) 0%, rgba(11,12,14,1) 40%, rgba(11,12,14,0.8) 55%, rgba(11,12,14,0.3) 68%, rgba(11,12,14,0) 84%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            background:
+              "linear-gradient(180deg, rgba(11,12,14,0.6) 0%, rgba(11,12,14,0) 24%, rgba(11,12,14,0) 62%, rgba(11,12,14,0.9) 92%)",
           }}
         />
 
@@ -84,7 +96,7 @@ export default async function Image() {
             flexDirection: "column",
             justifyContent: "space-between",
             width: "100%",
-            padding: "52px 64px 48px 96px",
+            padding: "48px 56px 44px",
           }}
         >
           {/* Header row */}
@@ -94,77 +106,45 @@ export default async function Image() {
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "space-between",
+              fontFamily: "IBM Plex Mono",
+              fontSize: 15,
+              letterSpacing: "0.14em",
+              color: MUTED,
             }}
           >
             <div style={{ display: "flex", flexDirection: "row", alignItems: "center" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 46,
-                  height: 46,
-                  background: ACCENT,
-                  color: PAPER,
-                  fontSize: 17,
-                  letterSpacing: "0.02em",
-                }}
-              >
-                ACP
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", marginLeft: 18 }}>
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 17,
-                    letterSpacing: "0.12em",
-                    color: INK,
-                  }}
-                >
-                  ACP DESIGNS STUDIO
-                </div>
+              <img alt="" src={dataUri(mark, "image/png")} width={116} height={32} />
+              <div style={{ display: "flex", marginLeft: 20, color: BONE }}>
+                ACP DESIGNS STUDIO
               </div>
             </div>
-
-            <div
-              style={{
-                display: "flex",
-                fontSize: 12,
-                letterSpacing: "0.18em",
-                color: MUTED,
-                textAlign: "right",
-              }}
-            >
-              TUSCALOOSA, AL
-            </div>
+            <div style={{ display: "flex", color: BONE }}>TUSCALOOSA, AL</div>
           </div>
 
           {/* Headline */}
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 8 }}>
-            {/* Two explicit lines, matching the page hero. The accent period is a
-                sibling on its own row so it cannot get flung to the far edge when
-                a single wrapped row reflows. */}
+          <div style={{ display: "flex", flexDirection: "column" }}>
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontSize: 104,
-                lineHeight: 0.98,
-                letterSpacing: "-0.045em",
-                color: INK,
+                fontFamily: "Archivo Expanded",
+                fontSize: 112,
+                lineHeight: 0.94,
+                letterSpacing: "-0.035em",
+                color: BONE,
               }}
             >
               <div style={{ display: "flex" }}>Built for</div>
-              <div style={{ display: "flex", color: ACCENT }}>real work.</div>
+              <div style={{ display: "flex" }}>real work.</div>
             </div>
             <div
               style={{
                 display: "flex",
-                marginTop: 26,
+                marginTop: 28,
                 fontSize: 25,
-                lineHeight: 1.4,
-                color: MUTED,
-                maxWidth: 760,
+                lineHeight: 1.45,
+                color: BONE,
+                maxWidth: 560,
               }}
             >
               Interactive 3D, AI-assisted property operations, and apps.
@@ -180,15 +160,16 @@ export default async function Image() {
               justifyContent: "space-between",
               borderTop: `1px solid ${RULE}`,
               paddingTop: 22,
+              fontFamily: "IBM Plex Mono",
             }}
           >
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
                 style={{
                   display: "flex",
-                  fontSize: 12,
-                  letterSpacing: "0.16em",
-                  color: ACCENT,
+                  fontSize: 13,
+                  letterSpacing: "0.14em",
+                  color: MUTED,
                 }}
               >
                 PROOF, NOT PROMISES.
@@ -197,8 +178,8 @@ export default async function Image() {
                 style={{
                   display: "flex",
                   fontSize: 15,
-                  letterSpacing: "0.09em",
-                  color: MUTED,
+                  letterSpacing: "0.1em",
+                  color: BONE,
                   marginTop: 10,
                 }}
               >
@@ -212,6 +193,7 @@ export default async function Image() {
                 flexDirection: "column",
                 alignItems: "center",
                 border: `1px solid ${ACCENT}`,
+                background: GROUND,
                 color: ACCENT,
                 padding: "12px 18px",
                 fontSize: 13,
@@ -229,7 +211,9 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Manrope", data: body, style: "normal", weight: 600 },
+        { name: "Archivo Expanded", data: wide, style: "normal", weight: 500 },
+        { name: "Archivo", data: sans, style: "normal", weight: 400 },
+        { name: "IBM Plex Mono", data: mono, style: "normal", weight: 400 },
       ],
     },
   );
