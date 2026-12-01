@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
+import { appIcons } from "@/content/app-icons";
 import { categories, projects, type ProjectCategory } from "@/content/projects";
+import { AppIcon } from "../AppIcon";
 import { MediaSlot } from "../MediaSlot";
 import shared from "../screening.module.css";
 import styles from "./Work.module.css";
@@ -59,6 +61,8 @@ export function WorkList() {
         .map((category) => {
           const items = numbered.filter((project) => project.category === category.id);
           const position = categories.indexOf(category) + 1;
+          // A category with app icons keeps an icon column on every row, so names line up.
+          const iconColumn = items.some((project) => appIcons[project.name]);
           return (
             <section
               // Keyed by filter too, so a filter change remounts the list and it cascades in.
@@ -85,7 +89,16 @@ export function WorkList() {
                   return (
                     <article key={project.name} className={styles.row}>
                       <span className={`${shared.slate} ${styles.rowNumber}`}>{project.number}</span>
-                      <h3 className={styles.rowName}>{project.name}</h3>
+                      <h3 className={`${styles.rowName} ${iconColumn ? styles.rowNameIcon : ""}`}>
+                        {iconColumn ? (
+                          appIcons[project.name] ? (
+                            <AppIcon name={project.name} size={44} className={styles.rowIcon} />
+                          ) : (
+                            <span className={styles.rowIconBlank} aria-hidden="true" />
+                          )
+                        ) : null}
+                        {project.name}
+                      </h3>
                       <p className={styles.rowSummary}>{project.summary}</p>
                       <div className={styles.rowMeta}>
                         <span className={`${shared.chip} ${live ? shared.chipLive : ""}`}>

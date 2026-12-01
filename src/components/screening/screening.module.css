@@ -236,6 +236,15 @@
   font-weight: 500;
 }
 
+/* ---------- App icon ---------- */
+
+/* Rounded like an app tile; the hairline keeps dark icons from sinking into the ground. */
+.appIcon {
+  flex: none;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px rgb(236 232 223 / 0.14);
+}
+
 /* ---------- Status chip ---------- */
 
 .chip {

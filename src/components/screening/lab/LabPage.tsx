@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { labBuilds, type LabItem } from "@/content/hermes-sections";
 import type { SlotId } from "@/content/slots";
+import { AppIcon } from "../AppIcon";
 import { MediaSlot } from "../MediaSlot";
 import { SiteChrome } from "../SiteChrome";
 import shared from "../screening.module.css";
@@ -45,6 +46,7 @@ export default function LabPage() {
               <MediaSlot id={slot} />
             </figure>
             <div className={styles.body}>
+              <AppIcon name={item.name} size={56} />
               <p className={shared.eyebrow}>
                 {item.category} · {item.status}
               </p>

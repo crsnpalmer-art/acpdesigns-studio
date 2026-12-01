@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
 import type { SlotId } from "@/content/slots";
+import { AppIcon } from "../AppIcon";
 import { MediaSlot } from "../MediaSlot";
 import { SiteChrome } from "../SiteChrome";
 import shared from "../screening.module.css";
@@ -21,6 +22,7 @@ const doors: {
   copy: string;
   href: string;
   locked?: boolean;
+  icons?: string[];
 }[] = [
   {
     slot: "HF-02",
@@ -35,6 +37,7 @@ const doors: {
     title: "Apps",
     copy: "Volley, The Portal, TodoToNotes, HabitForge, KnowYourHome and Find Your Fit.",
     href: "/work#apps",
+    icons: ["Volley", "The Portal", "TodoToNotes", "HabitForge", "KnowYourHome"],
   },
   {
     slot: "HF-04",
@@ -149,6 +152,13 @@ export default function HomePage() {
                 </span>
                 <h3 className={styles.doorTitle}>{door.title}</h3>
                 <p className={styles.doorCopy}>{door.copy}</p>
+                {door.icons ? (
+                  <span className={styles.doorIcons} aria-hidden="true">
+                    {door.icons.map((name) => (
+                      <AppIcon key={name} name={name} size={36} />
+                    ))}
+                  </span>
+                ) : null}
               </div>
             </Link>
           ))}

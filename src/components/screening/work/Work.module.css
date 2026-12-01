@@ -105,6 +105,31 @@
   line-height: 1.15;
 }
 
+/* Apps: the icon sits in its own column. The name is at least as tall as the icon and
+   centred beside it, so the row's other parts still line up on the name's baseline. */
+.rowNameIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 60px;
+}
+
+.rowIcon,
+.rowIconBlank {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+}
+
+/* An app with no icon yet keeps an empty tile, so the column stays even. */
+.rowIconBlank {
+  border: 1px dashed var(--dash);
+  border-radius: 22.5%;
+}
+
 .rowSummary {
   flex: 2 1 380px;
   color: var(--muted);
