@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ACP Designs Studio",
     short_name: "ACP Studio",
     description:
-      "Carson Palmer builds useful systems for real property operations, practical software, and human-supervised AI.",
+      "Useful systems for real property operations, practical software, and human-supervised AI.",
     start_url: "/",
     display: "standalone",
     background_color: "#f6f3ec",

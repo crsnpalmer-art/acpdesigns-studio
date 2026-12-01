@@ -99,7 +99,7 @@ export default function HomePage() {
         <div className={styles.heroRow}>
           <p className={`${shared.lead} ${styles.heroLead} ${shared.enter} ${shared.d3}`}>
             AI property operations, leasing &amp; marketing systems, macOS/iOS apps, and
-            architectural 3D by Armon Carson Palmer.
+            architectural 3D.
           </p>
           <div className={`${styles.heroActions} ${shared.enter} ${shared.d4}`}>
             <Link className={shared.btnPrimary} href="/work">

@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 export const alt =
-  "ACP Designs Studio — Built for real work. Interactive 3D, AI-assisted property operations, and apps by Carson Palmer.";
+  "ACP Designs Studio — Built for real work. Interactive 3D, AI-assisted property operations, and apps.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -123,17 +123,6 @@ export default async function Image() {
                 >
                   ACP DESIGNS STUDIO
                 </div>
-                <div
-                  style={{
-                    display: "flex",
-                    fontSize: 12,
-                    letterSpacing: "0.16em",
-                    color: MUTED,
-                    marginTop: 5,
-                  }}
-                >
-                  CARSON PALMER
-                </div>
               </div>
             </div>
 
@@ -178,7 +167,7 @@ export default async function Image() {
                 maxWidth: 760,
               }}
             >
-              Interactive 3D, AI-assisted property operations, and apps by Carson Palmer.
+              Interactive 3D, AI-assisted property operations, and apps.
             </div>
           </div>
 

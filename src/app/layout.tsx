@@ -36,16 +36,16 @@ const plexMonoFont = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.acpdesigns.studio"),
-  title: "ACP Designs Studio — 3D, Software & AI Property Systems",
+  title: "ACP Designs Studio — AI Property Systems, Apps & 3D",
   description:
-    "Armon Carson Palmer (ACP Designs Studio) builds interactive 3D renderings and CAD, iOS & web apps, and human-supervised AI workflows with Hermes, Claude, Gemini, Cortex, Twilio, ElevenLabs, and Figma.",
+    "Human-supervised AI for property operations, leasing and marketing, plus macOS/iOS apps and architectural 3D. An independent studio in Tuscaloosa, Alabama.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "ACP Designs Studio — Built for real work.",
     description:
-      "Interactive 3D & CAD, iOS & web apps, and human-supervised AI property systems by Armon Carson Palmer.",
+      "Human-supervised AI property systems, macOS/iOS apps, and architectural 3D.",
     url: "/",
     siteName: "ACP Designs Studio",
     type: "website",
