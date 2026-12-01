@@ -1,25 +1,10 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Archivo, Cormorant_Garamond, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const displayFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-// Screening-room redesign faces. Archivo carries a width axis so headlines can run wide.
+// Screening-room faces. Archivo carries a width axis so headlines can run wide.
 const archivoFont = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
@@ -87,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} ${sansFont.variable} ${archivoFont.variable} ${plexMonoFont.variable}`}>
+    <html lang="en" className={`${archivoFont.variable} ${plexMonoFont.variable}`}>
       <body>
         {children}
         <script
