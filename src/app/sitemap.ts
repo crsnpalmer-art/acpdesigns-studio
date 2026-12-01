@@ -13,6 +13,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: "https://www.acpdesigns.studio/work",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://www.acpdesigns.studio/work/lyra",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://www.acpdesigns.studio/lab",
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: "https://www.acpdesigns.studio/about",
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
       url: "https://www.acpdesigns.studio/systems",
       lastModified,
       changeFrequency: "monthly",

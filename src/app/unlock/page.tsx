@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { LockKeyIcon } from "@phosphor-icons/react/ssr";
 import { isSitePasswordConfigured } from "@/lib/site-auth";
 import UnlockForm from "./UnlockForm";
+import { SiteChrome } from "@/components/screening/SiteChrome";
+import shared from "@/components/screening/screening.module.css";
 import styles from "./UnlockPage.module.css";
 
 export const dynamic = "force-dynamic";
@@ -31,35 +32,28 @@ export default async function UnlockPage({
   const isFamily = safeNext.startsWith("/family");
 
   return (
-    <main className={styles.page}>
-      <section className={styles.card} aria-labelledby="unlock-title">
-        <Image
-          src="/studio/acp-logo-light.png"
-          alt="ACP Designs Studio"
-          width={701}
-          height={253}
-          className={styles.logo}
-          priority
-        />
-        <p className={styles.eyebrow}>
-          <LockKeyIcon aria-hidden="true" />
-          {isFamily ? "Private family archive" : "Private 3D renderings & CAD"}
-        </p>
-        <h1 id="unlock-title">
-          {isFamily ? "Unlock the Family Tree." : "Unlock 3D Renderings & CAD."}
-        </h1>
-        <p className={styles.lead}>
-          {isFamily
-            ? "The Palmer Family Tree archive is password protected. Enter the studio password to continue."
-            : "3D architectural renderings, Barndominium CAD/MEP boards, interactive property tours, and the Palmer Construction studio archive are password protected."}
-        </p>
-        <UnlockForm nextPath={safeNext} configured={configured} />
-        <p className={styles.foot}>
-          <Link href="/" style={{ textDecoration: "underline", textUnderlineOffset: "0.25em" }}>
+    <SiteChrome current="private">
+      <div className={styles.page}>
+        <section className={styles.card} aria-labelledby="unlock-title">
+          <p className={`${shared.eyebrow} ${styles.eyebrow}`}>
+            <LockKeyIcon aria-hidden="true" size={14} />
+            {isFamily ? "Private family archive" : "Private 3D renderings & CAD"}
+          </p>
+          <h1 id="unlock-title" className={styles.title}>
+            {isFamily ? "Unlock the Family Tree." : "Unlock 3D Renderings & CAD."}
+          </h1>
+          <p className={shared.muted}>
+            {isFamily
+              ? "The Palmer Family Tree archive is password protected. Enter the studio password to continue."
+              : "3D architectural renderings, Barndominium CAD/MEP boards, interactive property tours, and the Palmer Construction studio archive are password protected."}
+          </p>
+          <UnlockForm nextPath={safeNext} configured={configured} />
+          <Link className={shared.textLink} href="/">
             ← Back to public portfolio
           </Link>
-        </p>
-      </section>
-    </main>
+        </section>
+        <p className={styles.gate}>Behind the gate · 3D Renderings &amp; CAD · Palmer Family Tree</p>
+      </div>
+    </SiteChrome>
   );
 }

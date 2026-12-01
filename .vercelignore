@@ -9,3 +9,4 @@ public/*.bak
 public/**/*.bak
 .artifacts
 design-qa.md
+missing-images.md

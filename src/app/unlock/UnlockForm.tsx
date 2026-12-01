@@ -42,7 +42,9 @@ export default function UnlockForm({
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
-      <label htmlFor="site-password">Studio password</label>
+      <label htmlFor="site-password" className={styles.label}>
+        Studio password
+      </label>
       <input
         id="site-password"
         name="password"
@@ -62,7 +64,7 @@ export default function UnlockForm({
         disabled={!configured || submitting}
       >
         {submitting ? "Checking…" : "Enter studio"}
-        <ArrowRightIcon aria-hidden="true" />
+        <ArrowRightIcon aria-hidden="true" size={16} />
       </button>
       {error && (
         <p className={styles.error} role="alert">

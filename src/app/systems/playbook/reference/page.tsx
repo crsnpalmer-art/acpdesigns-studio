@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
-import Playbook, { Faq, Lead, Section, TableWrap } from "@/components/field-manual/Playbook";
+import { SiteChrome } from "@/components/screening/SiteChrome";
+import Playbook, { Faq, Lead, Section, TableWrap } from "@/components/screening/playbook/Playbook";
 
 const description =
   "Questions friends always ask about the AI setup, a plain-language glossary, and ten things that broke along the way, with the lesson from each.";
@@ -149,11 +149,7 @@ function Broke({
 
 export default function PlaybookReferencePage() {
   return (
-    <FieldManualChrome
-      page="playbook"
-      skipHref="#playbook-content"
-      skipLabel="Skip to the playbook"
-    >
+    <SiteChrome current="playbook">
       <Playbook
         current="reference"
         eyebrow="Playbook / Reference"
@@ -419,6 +415,6 @@ export default function PlaybookReferencePage() {
             lesson={"If you travel, your schedule travels with you in ways you will not expect. Set the time zone on purpose in every scheduled job."}
           />
       </Playbook>
-    </FieldManualChrome>
+    </SiteChrome>
   );
 }

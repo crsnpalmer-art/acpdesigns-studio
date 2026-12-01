@@ -113,6 +113,12 @@ body {
   overflow-x: hidden;
 }
 
+/* Redesigned pages are dark edge to edge; keep overscroll from flashing the cream body. */
+body:has([data-screening]) {
+  background: #0b0c0e;
+  color: #ece8df;
+}
+
 /* View Transitions: scope motion to named elements, keep the page steady */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
-import OperatingMap from "@/components/field-manual/OperatingMap";
+import SystemsPage from "@/components/screening/systems/SystemsPage";
 
 const description = "Explore ACP Designs Studio’s property workflows, interactive 3D tours, software, and the AI platforms behind the work.";
 
@@ -21,14 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SystemsPage() {
-  return (
-    <FieldManualChrome
-      page="systems"
-      skipHref="#operating-map"
-      skipLabel="Skip to the systems"
-    >
-      <OperatingMap />
-    </FieldManualChrome>
-  );
+export default function Page() {
+  return <SystemsPage />;
 }

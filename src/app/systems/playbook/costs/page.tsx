@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
-import Playbook, { Callout, Card, Cards, Lead, Section, TableWrap } from "@/components/field-manual/Playbook";
+import { SiteChrome } from "@/components/screening/SiteChrome";
+import Playbook, { Callout, Card, Cards, Lead, Section, TableWrap } from "@/components/screening/playbook/Playbook";
 
 const description =
   "Budget for an AI workflow with model usage, subscriptions, voice, hosting, and the time it takes to review and maintain.";
@@ -32,11 +32,7 @@ function DontBuild({ id, title, lead, children }: { id?: string; title: string; 
 
 export default function PlaybookCostsPage() {
   return (
-    <FieldManualChrome
-      page="playbook"
-      skipHref="#playbook-content"
-      skipLabel="Skip to the playbook"
-    >
+    <SiteChrome current="playbook">
       <Playbook
         current="costs"
         eyebrow="Playbook / Costs"
@@ -459,7 +455,7 @@ export default function PlaybookCostsPage() {
           </TableWrap>
         </Section>
 
-        <Section label="For a manager" title="Four questions to ask every week.">
+        <Section label="For a manager" title="Four questions to ask every week." human>
           <Cards>
             <Card title="What arrived?">
               <p>
@@ -479,6 +475,6 @@ export default function PlaybookCostsPage() {
           </Cards>
         </Section>
       </Playbook>
-    </FieldManualChrome>
+    </SiteChrome>
   );
 }

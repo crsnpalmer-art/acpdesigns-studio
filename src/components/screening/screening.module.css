@@ -1,0 +1,676 @@
+/*
+ * "Screening room" design system: near-black ground, bone type, one accent.
+ * The accent is reserved for the primary action and for moments where a person decides.
+ * Fluid sizes use cqw against .shell, so the layout responds to its container.
+ */
+
+.shell {
+  --bg: #0b0c0e;
+  --panel: #121418;
+  --line: #262a30;
+  --dash: #3a4049;
+  --control: #5c626c;
+  --bone: #ece8df;
+  --muted: #a9adb4;
+  --dim: #8a8f98;
+  --accent: #8ab8ff;
+  --sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --pad-x: clamp(20px, 4.5cqw, 64px);
+  --pad-y: clamp(56px, 7.5cqw, 112px);
+  --gap-section: clamp(32px, 3.5cqw, 48px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  container-type: inline-size;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-feature-settings: normal;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.shell :focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--bone);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* ---------- Type ---------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.slate {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Must follow .eyebrow and .slate so the accent wins when combined with either. */
+.eyebrowAccent {
+  color: var(--accent);
+}
+
+.h1 {
+  font-size: clamp(44px, 11cqw, 164px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.h2 {
+  font-size: clamp(36px, 5.2cqw, 76px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.h2Small {
+  font-size: clamp(30px, 3.6cqw, 52px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.h3 {
+  font-size: 24px;
+  font-stretch: 112%;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.lead {
+  font-size: clamp(18px, 1.6cqw, 22px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Actions ---------- */
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 2px;
+  font-size: 15px;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.btnPrimary:hover {
+  background: #a6c9ff;
+}
+
+.btnGhost {
+  border: 1px solid var(--control);
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.btnGhost:hover {
+  border-color: var(--bone);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--bone);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--control);
+  text-underline-offset: 5px;
+}
+
+.textLink:hover {
+  text-decoration-color: var(--bone);
+}
+
+/* ---------- Layout ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.ruled {
+  border-top: 1px solid var(--line);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 64px;
+}
+
+.headStack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.headAside {
+  flex: 0 1 440px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(24px, 3cqw, 40px) clamp(20px, 3cqw, 40px);
+  border-right: 1px solid var(--line);
+}
+
+.stat:first-child {
+  padding-left: var(--pad-x);
+}
+
+.stat:last-child {
+  border-right: 0;
+}
+
+.statValue {
+  font-size: clamp(40px, 5cqw, 72px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.statValueSmall {
+  font-size: 19px;
+  font-weight: 500;
+}
+
+/* ---------- Status chip ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--dash);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.chipLive {
+  border-color: var(--control);
+  color: var(--bone);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bone);
+}
+
+/* ---------- Media slot (Higgsfield placeholder until media exists) ---------- */
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(18px, 2cqw, 28px);
+  border: 1px dashed var(--dash);
+  background: repeating-linear-gradient(135deg, #111317 0 16px, #0e1013 16px 32px);
+  overflow: hidden;
+}
+
+.slotBleed {
+  /* Without this cap, min-height carries through the aspect ratio and the band outgrows a phone. */
+  max-width: 100%;
+  min-height: 300px;
+  padding: clamp(18px, 2.4cqw, 36px);
+  border-left: 0;
+  border-right: 0;
+}
+
+.slotFilled {
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+}
+
+.slotMedia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Shown on a film that waits for the viewer (reduced motion, or autoplay blocked). */
+.slotPlay {
+  position: absolute;
+  left: clamp(12px, 2cqw, 24px);
+  bottom: clamp(12px, 2cqw, 24px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--control);
+  border-radius: 2px;
+  background: rgb(11 12 14 / 0.78);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.slotPlay:hover {
+  border-color: var(--bone);
+}
+
+.slotTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.slotSubject {
+  font-size: clamp(20px, 2.2cqw, 30px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.slotBleed .slotSubject {
+  font-size: clamp(22px, 3cqw, 40px);
+  line-height: 1.1;
+}
+
+.slotBrief {
+  max-width: 78ch;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.slotBleed .slotBrief {
+  font-size: 13px;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 14px var(--pad-x);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.brandMark {
+  width: auto;
+  height: 26px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 28px;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--bone);
+}
+
+.navLink {
+  box-shadow: inset 0 -1px 0 transparent;
+}
+
+.navLink:hover,
+.navLink[aria-current="page"] {
+  box-shadow: inset 0 -1px 0 var(--bone);
+}
+
+.navPrivate {
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5cqw, 72px);
+  padding: var(--pad-y) var(--pad-x) 40px;
+  border-top: 1px solid var(--line);
+}
+
+.footerLead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 64px;
+}
+
+.footerStatement {
+  max-width: 14ch;
+  font-size: clamp(36px, 6.4cqw, 96px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 32px 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.footerStudio {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.footerMark {
+  width: auto;
+  height: 30px;
+  margin-bottom: 10px;
+  align-self: flex-start;
+}
+
+.footerCoords {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.footerNav {
+  display: flex;
+  flex-direction: column;
+}
+
+.footerNavTitle {
+  margin-bottom: 6px;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+}
+
+.footerLink:hover {
+  text-decoration-color: var(--control);
+}
+
+.footerRule {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Motion ----------
+ * One easing curve (--ease). Every rule sits behind prefers-reduced-motion, and
+ * nothing is hidden by default: load-ins are plain CSS animations, and scroll
+ * reveals only apply where animation-timeline is supported, so reduced motion
+ * and older browsers see the page at rest.
+ */
+
+/* A headline line that can enter on its own. Replaces a <br>. */
+.line {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hover and focus */
+  .btnPrimary,
+  .btnGhost,
+  .textLink,
+  .navLink,
+  .footerLink {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      text-decoration-color 180ms ease;
+  }
+
+  .btnPrimary svg,
+  .btnGhost svg,
+  .textLink svg {
+    transition: translate 260ms var(--ease);
+  }
+
+  /* Arrows lean the way they point; set --nudge where the arrow is not a right arrow. */
+  .btnPrimary:is(:hover, :focus-visible) svg,
+  .btnGhost:is(:hover, :focus-visible) svg,
+  .textLink:is(:hover, :focus-visible) svg {
+    translate: var(--nudge, 3px 0);
+  }
+
+  /* Load-in: page heroes rise into place, staggered with .d1 to .d4. */
+  .enter {
+    animation: rise 900ms var(--ease) both;
+  }
+
+  .d1 {
+    animation-delay: 90ms;
+  }
+
+  .d2 {
+    animation-delay: 180ms;
+  }
+
+  .d3 {
+    animation-delay: 300ms;
+  }
+
+  .d4 {
+    animation-delay: 390ms;
+  }
+
+  /* Film band directly under a page hero: opens like a letterbox on load. */
+  .filmIn {
+    animation: filmOpen 1400ms var(--ease) 420ms both;
+  }
+
+  .filmIn .slotMedia {
+    animation: filmSettle 2200ms var(--ease) 420ms both;
+  }
+
+  /* Content swap (demo step, pipeline panel, filtered list): quick fade and slide. */
+  .swapIn,
+  .cascade > * {
+    animation: swap 420ms var(--ease) both;
+  }
+
+  .cascade > :nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .cascade > :nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .cascade > :nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  .cascade > :nth-child(5) {
+    animation-delay: 180ms;
+  }
+
+  .cascade > :nth-child(n + 6) {
+    animation-delay: 225ms;
+  }
+
+  /* Scroll reveal: rises as it enters the viewport. Already-visible content stays put. */
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .revealEach > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+
+    /* Neighbours in a row arrive just after one another. */
+    .revealEach > :nth-child(4n + 2) {
+      animation-range: entry 30px entry 250px;
+    }
+
+    .revealEach > :nth-child(4n + 3) {
+      animation-range: entry 60px entry 280px;
+    }
+
+    .revealEach > :nth-child(4n + 4) {
+      animation-range: entry 90px entry 310px;
+    }
+
+    .filmReveal {
+      animation: filmOpen linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 320px;
+    }
+
+    .filmReveal .slotMedia {
+      animation: filmSettle linear both;
+      animation-timeline: view();
+      animation-range: entry 0px cover 50%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* Opacity lands early so text near the bottom edge is readable while it settles. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes filmOpen {
+  from {
+    clip-path: inset(14% 0);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes filmSettle {
+  from {
+    scale: 1.08;
+  }
+}

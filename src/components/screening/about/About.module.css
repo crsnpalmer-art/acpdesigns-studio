@@ -1,0 +1,140 @@
+/* About page. Tokens and shared pieces live in ../screening.module.css. */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px clamp(32px, 5cqw, 80px);
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.heroCopy {
+  display: flex;
+  flex: 2 1 560px;
+  flex-direction: column;
+  gap: clamp(20px, 2.5cqw, 32px);
+  min-width: 0;
+}
+
+.h1 {
+  font-size: clamp(36px, 5.6cqw, 84px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.heroLead {
+  max-width: 52ch;
+}
+
+.beliefs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.belief {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.beliefIcon {
+  flex: none;
+  margin-top: 4px;
+}
+
+.art {
+  display: flex;
+  flex: 1 1 320px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.artImage {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+/* How I work */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 26px;
+  background: var(--bg);
+}
+
+.stepTitle {
+  font-size: 22px;
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Operating principles */
+
+.signals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 32px clamp(24px, 3cqw, 48px);
+}
+
+.signal {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.signalAccent {
+  border-top-color: var(--accent);
+}
+
+.signalTitle {
+  font-size: clamp(22px, 2.2cqw, 30px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Contact band */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.contactCopy {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactStatement {
+  font-size: clamp(32px, 4.6cqw, 68px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}

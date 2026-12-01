@@ -1,5 +1,5 @@
-import FieldManualPage from "@/components/field-manual/FieldManualPage";
+import HomePage from "@/components/screening/home/HomePage";
 
 export default function Page() {
-  return <FieldManualPage />;
+  return <HomePage />;
 }

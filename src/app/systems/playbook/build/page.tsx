@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
+import { SiteChrome } from "@/components/screening/SiteChrome";
 import Playbook, {
   Callout,
   Card,
@@ -11,7 +11,7 @@ import Playbook, {
   Lead,
   Section,
   TableWrap,
-} from "@/components/field-manual/Playbook";
+} from "@/components/screening/playbook/Playbook";
 
 const description =
   "How to build the pattern: a phase plan, the stack in build order, worksheets, the pieces in plain English, and the prompts Carson actually uses.";
@@ -199,11 +199,7 @@ function PromptCard({ title, children }: { title: string; children: string }) {
 
 export default function PlaybookBuildPage() {
   return (
-    <FieldManualChrome
-      page="playbook"
-      skipHref="#playbook-content"
-      skipLabel="Skip to the playbook"
-    >
+    <SiteChrome current="playbook">
       <Playbook
         current="build"
         eyebrow="Playbook / Build"
@@ -256,7 +252,7 @@ export default function PlaybookBuildPage() {
           </p>
         </Section>
 
-        <Section label="Rule of thumb" title="Let AI prepare. Let people decide.">
+        <Section label="Rule of thumb" title="Let AI prepare. Let people decide." human>
           <Cards>
             <Card title="Good AI work">
               <p>
@@ -793,6 +789,6 @@ export default function PlaybookBuildPage() {
           </Cards>
         </Section>
       </Playbook>
-    </FieldManualChrome>
+    </SiteChrome>
   );
 }

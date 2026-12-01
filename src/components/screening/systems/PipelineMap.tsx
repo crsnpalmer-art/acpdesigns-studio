@@ -1,0 +1,69 @@
+"use client";
+
+import { useState } from "react";
+import { HUMAN_GATE_TAG, pipelines } from "@/content/pipelines";
+import shared from "../screening.module.css";
+import styles from "./Systems.module.css";
+
+export function PipelineMap() {
+  const [selected, setSelected] = useState(0);
+  const current = pipelines[selected];
+
+  return (
+    <div className={`${styles.mapBody} ${shared.reveal}`}>
+      <div className={styles.picker} role="group" aria-label="Pipelines">
+        {pipelines.map((pipeline, index) => (
+          <button
+            key={pipeline.name}
+            className={styles.pick}
+            type="button"
+            aria-pressed={selected === index}
+            onClick={() => setSelected(index)}
+          >
+            <span className={styles.pickNum}>{String(index + 1).padStart(2, "0")}</span>
+            <span className={styles.pickText}>
+              <span className={styles.pickName}>{pipeline.name}</span>
+              <span className={styles.pickSub}>{pipeline.subLabel}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.panel} aria-live="polite">
+        <div key={selected} className={`${styles.panelHead} ${shared.swapIn}`}>
+          <span className={shared.slate}>
+            Pipeline {String(selected + 1).padStart(2, "0")} · {current.cadence}
+          </span>
+          <h3 className={styles.panelTitle}>{current.title}</h3>
+          <p className={styles.panelSummary}>{current.summary}</p>
+        </div>
+
+        <ol className={`${styles.stages} ${shared.cascade}`}>
+          {current.stages.map((stage, index) => {
+            const gate = stage.tag === HUMAN_GATE_TAG;
+            return (
+              <li
+                key={`${selected}-${stage.tag}`}
+                className={`${styles.stage} ${gate ? styles.stageGate : ""}`}
+              >
+                <span
+                  className={`${shared.slate} ${styles.stageTag} ${gate ? shared.eyebrowAccent : ""}`}
+                >
+                  {String(index + 1).padStart(2, "0")} · {stage.tag}
+                </span>
+                <span className={styles.stageLabel}>{stage.label}</span>
+                <span className={styles.stageSub}>{stage.sub}</span>
+                <span className={styles.stageDetail}>{stage.detail}</span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div key={`boundary-${selected}`} className={`${styles.boundary} ${styles.boundaryIn} ${shared.swapIn}`}>
+          <span className={`${shared.slate} ${shared.eyebrowAccent}`}>Human approval boundary</span>
+          <p className={styles.boundaryRule}>{current.rule}</p>
+        </div>
+      </div>
+    </div>
+  );
+}

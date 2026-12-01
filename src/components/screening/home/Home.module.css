@@ -1,0 +1,306 @@
+/* Home page. Tokens and shared pieces live in ../screening.module.css. */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3cqw, 40px);
+  padding: clamp(48px, 5.5cqw, 80px) var(--pad-x) clamp(36px, 4cqw, 56px);
+}
+
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+}
+
+.heroLead {
+  flex: 1 1 420px;
+  max-width: 560px;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Doubled class: these override a shared class from another stylesheet. */
+.heroCaption.heroCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding: 14px var(--pad-x);
+  color: var(--dim);
+}
+
+/* Four doors */
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 40px 24px;
+}
+
+.door {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--bone);
+}
+
+.door:hover .doorTitle {
+  text-decoration-color: var(--control);
+}
+
+/* The slot is the door's first child; its edge brightens with the title underline. */
+.door:hover > :first-child {
+  border-color: var(--control);
+}
+
+.doorText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.doorSlate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doorTitle {
+  font-size: 30px;
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.doorCopy {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Lyra demo */
+
+.lyra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 48px clamp(32px, 5cqw, 80px);
+  padding: var(--pad-y) var(--pad-x);
+}
+
+.lyraText {
+  display: flex;
+  flex: 1 1 460px;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.lyraLead {
+  max-width: 46ch;
+}
+
+.lyraSlot {
+  flex: 1 1 360px;
+  min-height: 420px;
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 2.4cqw, 32px);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.demoPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demoChoice {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--control);
+  border-radius: 2px;
+  color: var(--bone);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.demoChoice[aria-pressed="true"] {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--bg);
+}
+
+.demoResult {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 190px;
+}
+
+.demoKicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demoBars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.demoBar {
+  position: relative;
+  height: 2px;
+  background: #30353d;
+}
+
+/* The lit part of a bar is a layer that fills from the left. */
+.demoBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  scale: 0 1;
+  transform-origin: left;
+}
+
+.demoBarOn::after {
+  scale: 1 1;
+}
+
+.demoTitle {
+  margin-top: 6px;
+  font-size: clamp(24px, 2.6cqw, 34px);
+  font-stretch: 112%;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.demoNext.demoNext {
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+/* Approval gate */
+
+.gateHeading {
+  max-width: 16ch;
+}
+
+.gate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.gateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.gateCardHuman {
+  border-color: var(--accent);
+}
+
+.gateCopy {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.gateLink {
+  align-self: flex-start;
+}
+
+/* One day, on the clock */
+
+.day {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.dayStep {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 26px;
+  background: var(--bg);
+}
+
+.dayLabel {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.dayNote {
+  max-width: 78ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Motion. Shared load-in, swap and reveal classes live in ../screening.module.css. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .doorTitle {
+    transition: text-decoration-color 180ms ease;
+  }
+
+  .door > :first-child {
+    transition: border-color 180ms ease;
+  }
+
+  /* Once a door has real media, it eases in slightly on hover. */
+  .door :is(img, video) {
+    transition: scale 900ms var(--ease);
+  }
+
+  .door:hover :is(img, video) {
+    scale: 1.03;
+  }
+
+  .demoChoice {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .demoBar::after {
+    transition: scale 420ms var(--ease);
+  }
+
+  /* Doubled class: overrides the shared .swapIn delay. */
+  .demoDetail.demoDetail {
+    animation-delay: 60ms;
+  }
+}

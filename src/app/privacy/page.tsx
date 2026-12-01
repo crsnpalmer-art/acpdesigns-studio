@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
-import Playbook, { Section } from "@/components/field-manual/Playbook";
+import { SiteChrome } from "@/components/screening/SiteChrome";
+import Playbook, { Section } from "@/components/screening/playbook/Playbook";
 
 export const metadata: Metadata = {
   title: "Privacy | ACP Designs Studio",
@@ -51,7 +51,7 @@ function PolicyList({ items }: { items: readonly string[] }) {
 
 export default function PrivacyPage() {
   return (
-    <FieldManualChrome page="other" skipHref="#playbook-content" skipLabel="Skip to the policy">
+    <SiteChrome current="home">
       <Playbook
         back={{ href: "/", label: "Home" }}
         eyebrow="Privacy"
@@ -147,6 +147,6 @@ export default function PrivacyPage() {
           </p>
         </Section>
       </Playbook>
-    </FieldManualChrome>
+    </SiteChrome>
   );
 }

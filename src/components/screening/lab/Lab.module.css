@@ -1,0 +1,88 @@
+/* Lab page. Tokens and shared pieces live in ../screening.module.css. */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: clamp(48px, 5.5cqw, 80px) var(--pad-x) var(--gap-section);
+}
+
+.heroStack {
+  display: flex;
+  flex: 1 1 520px;
+  flex-direction: column;
+  gap: clamp(20px, 2.5cqw, 32px);
+}
+
+.h1 {
+  font-size: clamp(40px, 8cqw, 120px);
+  font-stretch: 125%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.heroLead {
+  flex: 0 1 420px;
+}
+
+.builds {
+  padding: 0 var(--pad-x);
+  border-top: 1px solid var(--line);
+}
+
+.build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px clamp(28px, 4cqw, 64px);
+  padding: clamp(32px, 3.5cqw, 56px) 0;
+}
+
+.build + .build {
+  border-top: 1px solid var(--line);
+}
+
+.media {
+  flex: 1 1 380px;
+  min-width: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.summary {
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 6px 10px;
+  border: 1px solid var(--dash);
+  border-radius: 2px;
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.buildLink {
+  align-self: flex-start;
+}
+
+.closing {
+  padding: clamp(32px, 4cqw, 56px) var(--pad-x) var(--pad-y);
+  border-top: 1px solid var(--line);
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import FieldManualChrome from "@/components/field-manual/FieldManualChrome";
+import { SiteChrome } from "@/components/screening/SiteChrome";
 import Playbook, {
   Callout,
   Card,
@@ -11,7 +11,7 @@ import Playbook, {
   Flow,
   Lead,
   Section,
-} from "@/components/field-manual/Playbook";
+} from "@/components/screening/playbook/Playbook";
 
 const description =
   "The teaching version of Carson's AI setup: the idea in plain English, a 30-minute quickstart, a starter pack, and a notebook template you can copy.";
@@ -88,11 +88,7 @@ const cronLine = `0 8 * * * /bin/sh -c 'set -a; . "$HOME/.morning-brief.env"; se
 
 export default function PlaybookStartPage() {
   return (
-    <FieldManualChrome
-      page="playbook"
-      skipHref="#playbook-content"
-      skipLabel="Skip to the playbook"
-    >
+    <SiteChrome current="playbook">
       <Playbook
         current="start"
         eyebrow="Playbook / Start"
@@ -406,7 +402,7 @@ export default function PlaybookStartPage() {
                 </li>
                 <li>Schedule it using either of the two schedule files. Done.</li>
               </ol>
-              <Download href="/downloads/workflow-starter-pack.zip">Download starter pack (zip)</Download>
+              <Download href="/downloads/workflow-starter-pack.zip" primary>Download starter pack (zip)</Download>
             </Card>
           </Cards>
           <Callout>
@@ -489,6 +485,6 @@ export default function PlaybookStartPage() {
           </p>
         </Section>
       </Playbook>
-    </FieldManualChrome>
+    </SiteChrome>
   );
 }
