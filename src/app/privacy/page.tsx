@@ -5,14 +5,14 @@ import Playbook, { Section } from "@/components/screening/playbook/Playbook";
 export const metadata: Metadata = {
   title: "Privacy | ACP Designs Studio",
   description:
-    "How ACP Designs Studio handles website analytics, contact messages, and Gmail data used by the OpenClaw Gmail Connect integration.",
+    "How ACP Designs Studio handles website analytics, contact messages, and Google Workspace data used by the ACP Designs Studio Workspace integration.",
   alternates: {
     canonical: "/privacy",
   },
   openGraph: {
     title: "Privacy | ACP Designs Studio",
     description:
-      "How ACP Designs Studio handles website analytics, contact messages, and Gmail integration data.",
+      "How ACP Designs Studio handles website analytics, contact messages, and Google Workspace integration data.",
     url: "/privacy",
     siteName: "ACP Designs Studio",
     type: "article",
@@ -25,18 +25,18 @@ const websiteMeasurements = [
   "Anonymous performance measurements such as page speed and Core Web Vitals.",
 ];
 
-const gmailDataTypes = [
-  "Google account identity and the authorized Gmail address.",
-  "Message details such as sender, recipient, date, labels, unread status, and message ID.",
-  "Gmail subjects, snippets, and message bodies when needed to sort property or operations mail.",
+const workspaceDataTypes = [
+  "Google account identity and the authorized email address.",
+  "Gmail message details (sender, recipient, date, labels, unread status, message ID) and subjects/bodies when needed to sort property or operations mail.",
   "Draft or sent-message data only when Carson explicitly approves a send workflow.",
+  "Google Sheets, Drive, Docs, and Calendar data needed for property trackers, lease boards, and daily scheduling.",
 ];
 
-const gmailUses = [
-  "Check property-management inboxes for unread operations mail.",
-  "Route maintenance, leasing, payment, and owner-accounting messages to the correct private review area.",
+const workspaceUses = [
+  "Sync property-management trackers, lease boards, and resident directories in Google Sheets and Drive.",
+  "Check authorized inboxes for operations mail and route summaries to Carson's private Hermes review workspace.",
   "Prepare reply drafts or reminders that Carson can approve, edit, or skip.",
-  "Detect expired or revoked Gmail access so Carson can reconnect the affected account.",
+  "Detect expired or revoked Google access so Carson can reconnect the affected account.",
 ];
 
 function PolicyList({ items }: { items: readonly string[] }) {
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       <Playbook
         back={{ href: "/", label: "Home" }}
         eyebrow="Privacy"
-        meta="Last updated: October 1, 2026"
+        meta="Last updated: December 3, 2026"
         title="Privacy and data use"
         lead={
           <p>
@@ -88,35 +88,35 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section label="Private Gmail integration" title="OpenClaw Gmail Connect">
+        <Section label="Private Google Workspace integration" title="ACP Designs Studio Workspace">
           <p>
             This URL is also the privacy policy for the Google OAuth app named
-            OpenClaw Gmail Connect. The name stays here so it matches the name
-            Google shows during account connection. The current workflow runs
-            inside Carson&apos;s private Hermes setup.
+            ACP Designs Studio Workspace (formerly OpenClaw Gmail Connect). It
+            runs inside Carson&apos;s private Hermes operations setup.
           </p>
 
           <h3>What the integration does</h3>
           <p>
-            The integration uses Google OAuth on Carson&apos;s Mac. It checks
-            authorized Gmail inboxes for property-management messages, routes
-            useful summaries to a private review workspace, and supports
-            approval-based reply drafts.
+            The integration uses Google OAuth on Carson&apos;s private devices.
+            It syncs authorized Google Sheets, Drive, Docs, and Calendar data
+            for property operations, checks authorized Gmail inboxes when
+            enabled, routes summaries to a private review workspace, and
+            supports approval-based reply drafts.
           </p>
 
           <h3>Google user data accessed</h3>
-          <PolicyList items={gmailDataTypes} />
+          <PolicyList items={workspaceDataTypes} />
 
-          <h3>How Gmail data is used</h3>
-          <PolicyList items={gmailUses} />
+          <h3>How Google Workspace data is used</h3>
+          <PolicyList items={workspaceUses} />
 
           <h3>Storage, sharing, and human approval</h3>
           <p>
-            OAuth tokens, polling state, and operations logs are kept on
-            Carson&apos;s local Mac and in its local credential store. Sender and
-            subject summaries may be posted to Carson&apos;s private Hermes and
-            Telegram review workspace. Gmail data is not sold, used for ads, or
-            shared for unrelated marketing.
+            OAuth tokens, sync state, and operations logs are kept on
+            Carson&apos;s private devices and local credential stores. Sender
+            and subject summaries may be posted to Carson&apos;s private Hermes
+            and Telegram review workspace. Google user data is never sold, used
+            for ads, or shared for unrelated marketing.
           </p>
           <p>
             The integration may prepare drafts. It sends only through workflows
@@ -136,13 +136,14 @@ export default function PrivacyPage() {
             <a href="https://myaccount.google.com/permissions">
               Google Account third-party access
             </a>{" "}
-            and remove OpenClaw Gmail Connect. Carson can also remove the local
-            credentials from his Mac.
+            and remove ACP Designs Studio Workspace. Carson can also remove the
+            local credentials from his devices.
           </p>
 
           <h3>Contact</h3>
           <p>
-            Questions about this policy or the Gmail integration can be sent to{" "}
+            Questions about this policy or the Google Workspace integration can
+            be sent to{" "}
             <a href="mailto:crsnpalmer@gmail.com">crsnpalmer@gmail.com</a>.
           </p>
         </Section>
