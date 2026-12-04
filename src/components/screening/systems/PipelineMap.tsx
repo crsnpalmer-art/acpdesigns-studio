@@ -3,7 +3,19 @@
 import { useEffect, useState } from "react";
 import { HUMAN_GATE_TAG, pipelines } from "@/content/pipelines";
 import shared from "../screening.module.css";
+import { StackIconRow, type StackIconId } from "./StackIcons";
 import styles from "./Systems.module.css";
+
+const PIPELINE_ICONS: StackIconId[][] = [
+  ["twilio", "elevenlabs", "cloudflare", "sheets", "claude"],
+  ["claude", "appfolio", "gmail", "sheets", "drive", "appsscript"],
+  ["hermes", "telegram", "obsidian", "claude", "gemini", "openai"],
+  ["cloudflare", "sheets", "appsscript", "appfolio", "claude"],
+  ["volley", "apple", "swift", "claude", "openai"],
+  ["appfolio", "cloudflare", "gemini", "nextjs", "vercel"],
+  ["blender", "threejs", "figma", "vercel"],
+  ["claude", "openai", "sheets", "nextjs", "vercel"],
+];
 
 const HASH_TO_PIPELINE: Record<string, number> = {
   "#lyra-line": 0,
@@ -51,9 +63,14 @@ export function PipelineMap() {
 
       <div className={styles.panel} aria-live="polite">
         <div key={selected} className={`${styles.panelHead} ${shared.swapIn}`}>
-          <span className={shared.slate}>
-            Pipeline {String(selected + 1).padStart(2, "0")} · {current.cadence}
-          </span>
+          <div className={styles.panelMetaRow}>
+            <span className={shared.slate}>
+              Pipeline {String(selected + 1).padStart(2, "0")} · {current.cadence}
+            </span>
+            {PIPELINE_ICONS[selected] ? (
+              <StackIconRow ids={PIPELINE_ICONS[selected]} size={26} />
+            ) : null}
+          </div>
           <h3 className={styles.panelTitle}>{current.title}</h3>
           <p className={styles.panelSummary}>{current.summary}</p>
         </div>

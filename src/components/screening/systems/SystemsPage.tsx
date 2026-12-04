@@ -13,7 +13,37 @@ import { MediaSlot } from "../MediaSlot";
 import { SiteChrome } from "../SiteChrome";
 import shared from "../screening.module.css";
 import { PipelineMap } from "./PipelineMap";
+import {
+  StackIcon,
+  StackIconRow,
+  stackAppWall,
+  type StackIconId,
+} from "./StackIcons";
 import styles from "./Systems.module.css";
+
+const fleetIcons: Record<string, StackIconId[]> = {
+  "claude-duet": ["claude", "appfolio", "gmail", "sheets"],
+  bridges: ["claude", "appsscript", "drive", "apple"],
+  hermes: ["hermes", "telegram", "obsidian"],
+  "grok-bot": ["xai"],
+};
+
+const modelIcons: Record<string, StackIconId[]> = {
+  claude: ["claude"],
+  gemini: ["gemini"],
+  codex: ["openai"],
+  elevenlabs: ["elevenlabs"],
+  cortex: ["obsidian", "markdown"],
+};
+
+const toolIcons: Record<string, StackIconId[]> = {
+  Hermes: ["hermes", "telegram"],
+  "Volley (macOS)": ["volley", "swift", "apple"],
+  "Twilio & Cloudflare": ["twilio", "cloudflare"],
+  "AppFolio + Realm-X": ["appfolio"],
+  "Google Workspace & Apps Script": ["gmail", "sheets", "drive", "appsscript"],
+  "Blender, Three.js & Figma": ["blender", "threejs", "figma"],
+};
 
 const stats = [
   { value: "109", label: "Rental units · 5 communities" },
@@ -25,7 +55,7 @@ const stats = [
 const index = [
   { href: "#map", label: "Every workflow, connected." },
   { href: "#fleet", label: "Fleet architecture" },
-  { href: "#stack", label: "The AI platforms we use." },
+  { href: "#stack", label: "The apps & AI platforms we use." },
   { href: "#request-path", label: "How one request moves." },
   { href: "#guardrails", label: "A person still makes the calls that matter." },
   { href: "#knowledge", label: "A shared notebook, in plain text." },
@@ -124,6 +154,9 @@ export default function SystemsPage() {
                     {layer.name}
                   </h3>
                   <span className={styles.layerRole}>{layer.role}</span>
+                  {fleetIcons[layer.id] ? (
+                    <StackIconRow ids={fleetIcons[layer.id]} size={30} muted={retired} />
+                  ) : null}
                 </div>
                 <div className={styles.layerMain}>
                   <p>{layer.summary}</p>
@@ -144,18 +177,41 @@ export default function SystemsPage() {
       </section>
 
       <section id="stack" className={section}>
-        <div className={`${shared.headStack} ${shared.reveal}`}>
-          <p className={shared.eyebrow}>
-            Studio stack · {models.length} models · {tools.length} tools
+        <div className={`${shared.sectionHead} ${shared.reveal}`}>
+          <div className={shared.headStack}>
+            <p className={shared.eyebrow}>
+              Studio stack · {stackAppWall.length}{" "}applications &amp; platforms
+            </p>
+            <h2 className={shared.h2}>The apps &amp; AI platforms we use.</h2>
+          </div>
+          <p className={`${shared.muted} ${shared.headAside}`}>
+            Every piece of software, AI model, and bridge working together behind the scenes.
           </p>
-          <h2 className={shared.h2}>The AI platforms we use.</h2>
         </div>
+
+        <ul className={`${styles.appWall} ${shared.revealEach}`} aria-label="Applications powering the studio">
+          {stackAppWall.map((app) => (
+            <li key={app.id} className={styles.appTile}>
+              <StackIcon id={app.id} size={36} />
+              <div className={styles.appTileMeta}>
+                <span className={styles.appTileName}>{app.name}</span>
+                <span className={styles.appTileGroup}>{app.group}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
         <div className={`${styles.stackCols} ${shared.revealEach}`}>
           <dl className={styles.stackList}>
             {models.map((model) => (
               <div key={model.id} className={styles.stackRow}>
                 <dt className={styles.stackTerm}>
-                  <span className={styles.stackName}>{model.name}</span>
+                  <span className={styles.stackTitleGroup}>
+                    {modelIcons[model.id] ? (
+                      <StackIconRow ids={modelIcons[model.id]} size={28} />
+                    ) : null}
+                    <span className={styles.stackName}>{model.name}</span>
+                  </span>
                   <span className={`${shared.slate} ${styles.stackRole}`}>{model.role}</span>
                 </dt>
                 <dd className={styles.stackBlurb}>{model.blurb}</dd>
@@ -166,7 +222,12 @@ export default function SystemsPage() {
             {tools.map((tool) => (
               <div key={tool.name} className={styles.stackRow}>
                 <dt className={styles.stackTerm}>
-                  <span className={styles.stackName}>{tool.name}</span>
+                  <span className={styles.stackTitleGroup}>
+                    {toolIcons[tool.name] ? (
+                      <StackIconRow ids={toolIcons[tool.name]} size={28} />
+                    ) : null}
+                    <span className={styles.stackName}>{tool.name}</span>
+                  </span>
                   <span className={`${shared.slate} ${styles.stackRole}`}>{tool.category}</span>
                 </dt>
                 <dd className={styles.stackBlurb}>{tool.blurb}</dd>
