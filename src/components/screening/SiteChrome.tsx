@@ -11,8 +11,8 @@ const contactHref = "mailto:crsnpalmer@gmail.com";
 const navItems: { page: SitePage; label: string; href: string }[] = [
   { page: "work", label: "Work", href: "/work" },
   { page: "systems", label: "Systems", href: "/systems" },
-  { page: "playbook", label: "Playbook", href: "/systems/playbook" },
   { page: "lab", label: "Lab", href: "/lab" },
+  { page: "playbook", label: "Playbook", href: "/systems/playbook" },
   { page: "about", label: "About", href: "/about" },
 ];
 
@@ -26,7 +26,7 @@ function SiteHeader({ current }: { current?: SitePage }) {
           alt="ACP Designs Studio"
           width={660}
           height={182}
-          sizes="110px"
+          unoptimized
           priority
         />
       </Link>
@@ -41,15 +41,17 @@ function SiteHeader({ current }: { current?: SitePage }) {
             {item.label}
           </Link>
         ))}
+      </nav>
+      <div className={styles.headerActions}>
         <Link
-          className={`${styles.navLink} ${styles.navPrivate}`}
+          className={styles.navPrivateBtn}
           href="/3d"
           aria-current={current === "private" ? "page" : undefined}
         >
-          <LockSimpleIcon aria-hidden="true" size={14} />
+          <LockSimpleIcon aria-hidden="true" size={15} />
           Private
         </Link>
-      </nav>
+      </div>
     </header>
   );
 }
@@ -75,7 +77,7 @@ function SiteFooter() {
             alt="ACP Designs Studio"
             width={660}
             height={182}
-            sizes="110px"
+            unoptimized
           />
           <span>Property systems studio</span>
           <span>Tuscaloosa, Alabama</span>
