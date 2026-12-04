@@ -62,7 +62,7 @@ const index = [
   { href: "#off-page", label: "What stays off this page." },
 ];
 
-const oldAnchors = ["workflows", "leasing-pipeline", "marketing-sites", "lyra-line"];
+const oldAnchors = ["workflows", "leasing-pipeline", "marketing-sites", "lyra-line", "volley"];
 
 const section = `${shared.section} ${shared.ruled}`;
 

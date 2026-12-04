@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import type { CaseStudy } from "@/content/case-studies";
 import { projects } from "@/content/projects";
+import { AppIcon } from "../AppIcon";
 import { MediaSlot } from "../MediaSlot";
 import { SiteChrome } from "../SiteChrome";
+import { StackIconRow } from "../systems/StackIcons";
 import shared from "../screening.module.css";
 import styles from "./CaseStudy.module.css";
 
@@ -14,18 +16,30 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <SiteChrome current="work">
       <section className={styles.hero}>
-        <nav className={`${shared.eyebrow} ${styles.crumbs} ${shared.enter}`} aria-label="Breadcrumb">
-          <Link className={styles.crumbLink} href="/work">
-            Work
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span>{study.category}</span>
-          <span aria-hidden="true">/</span>
-          <span className={styles.crumbCurrent} aria-current="page">
-            {study.kind}
-          </span>
-        </nav>
-        <h1 className={`${styles.title} ${shared.enter} ${shared.d1}`}>{study.title}</h1>
+        <div className={styles.heroMeta}>
+          <nav className={`${shared.eyebrow} ${styles.crumbs} ${shared.enter}`} aria-label="Breadcrumb">
+            <Link className={styles.crumbLink} href="/work">
+              Work
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span>{study.category}</span>
+            <span aria-hidden="true">/</span>
+            <span className={styles.crumbCurrent} aria-current="page">
+              {study.kind}
+            </span>
+          </nav>
+          {study.stackIcons ? (
+            <div className={`${shared.enter} ${shared.d1}`}>
+              <StackIconRow ids={study.stackIcons} size={30} />
+            </div>
+          ) : null}
+        </div>
+        <div className={`${styles.titleRow} ${shared.enter} ${shared.d1}`}>
+          {study.appIcon ? <AppIcon name={study.appIcon} size={76} /> : null}
+          <h1 className={`${styles.title} ${study.title.length > 10 ? styles.titleLong : ""}`}>
+            {study.title}
+          </h1>
+        </div>
         <div className={`${styles.heroRow} ${shared.enter} ${shared.d3}`}>
           <p className={`${shared.lead} ${styles.heroLead}`}>{study.intro}</p>
           <Link className={shared.btnPrimary} href={study.action.href}>
@@ -50,7 +64,26 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         ))}
       </section>
 
-      <section className={shared.section} id="loop">
+      {study.outcome ? (
+        <section className={shared.section} id="outcome" aria-label="Problem, build, and result">
+          <div className={`${styles.outcomeGrid} ${shared.revealEach}`}>
+            <article className={styles.outcomeCard}>
+              <span className={shared.slate}>01 · The problem</span>
+              <p className={styles.outcomeBody}>{study.outcome.problem}</p>
+            </article>
+            <article className={styles.outcomeCard}>
+              <span className={shared.slate}>02 · What I built</span>
+              <p className={styles.outcomeBody}>{study.outcome.built}</p>
+            </article>
+            <article className={`${styles.outcomeCard} ${styles.outcomeResult}`}>
+              <span className={`${shared.slate} ${shared.eyebrowAccent}`}>03 · The result</span>
+              <p className={styles.outcomeBody}>{study.outcome.result}</p>
+            </article>
+          </div>
+        </section>
+      ) : null}
+
+      <section className={`${shared.section} ${study.outcome ? shared.ruled : ""}`} id="loop">
         <div className={`${shared.sectionHead} ${shared.reveal}`}>
           <div className={shared.headStack}>
             <p className={shared.eyebrow}>{study.loop.eyebrow}</p>
@@ -131,34 +164,36 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
         </ol>
       </section>
 
-      <section className={`${shared.section} ${shared.ruled}`} id="communities">
-        <div className={`${shared.sectionHead} ${shared.reveal}`}>
-          <div className={shared.headStack}>
-            <p className={shared.eyebrow}>{study.communities.eyebrow}</p>
-            <h2 className={shared.h2}>{study.communities.heading}</h2>
+      {study.communities ? (
+        <section className={`${shared.section} ${shared.ruled}`} id="communities">
+          <div className={`${shared.sectionHead} ${shared.reveal}`}>
+            <div className={shared.headStack}>
+              <p className={shared.eyebrow}>{study.communities.eyebrow}</p>
+              <h2 className={shared.h2}>{study.communities.heading}</h2>
+            </div>
+            <p className={`${shared.muted} ${shared.headAside}`}>{study.communities.note}</p>
           </div>
-          <p className={`${shared.muted} ${shared.headAside}`}>{study.communities.note}</p>
-        </div>
-        <div className={`${styles.communities} ${shared.revealEach}`}>
-          {study.communities.items.map((community) => (
-            <figure key={community.name} className={styles.community}>
-              <div className={styles.communityPhoto}>
-                <Image
-                  className={styles.communityImage}
-                  src={community.image}
-                  alt={community.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 25vw"
-                />
-              </div>
-              <figcaption className={styles.communityCaption}>
-                <span className={styles.communityName}>{community.name}</span>
-                <span className={styles.communityMeta}>{community.meta}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+          <div className={`${styles.communities} ${shared.revealEach}`}>
+            {study.communities.items.map((community) => (
+              <figure key={community.name} className={styles.community}>
+                <div className={styles.communityPhoto}>
+                  <Image
+                    className={styles.communityImage}
+                    src={community.image}
+                    alt={community.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  />
+                </div>
+                <figcaption className={styles.communityCaption}>
+                  <span className={styles.communityName}>{community.name}</span>
+                  <span className={styles.communityMeta}>{community.meta}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <nav className={styles.more} aria-label="More work">
         <Link className={`${shared.textLink} ${styles.moreLink} ${styles.moreBack}`} href="/work">

@@ -40,7 +40,7 @@ export const projects: Project[] = [
       "Cloud property workflows paired with local Mac ops/wiki jobs and paused failover clones.",
     status: "Live",
     category: "property-ai",
-    link: { label: "How it runs", href: "/systems#fleet" },
+    link: { label: "Case study", href: "/work/duet-hermes" },
   },
   {
     name: "Rent Palmer (rentpalmer.com)",
@@ -78,6 +78,7 @@ export const projects: Project[] = [
       "Native macOS iMessage reply desk: scans 30 days, flags urgent work threads, drafts with [CHECK] safety gates.",
     status: "Built · macOS",
     category: "apps",
+    link: { label: "Case study", href: "/work/volley" },
   },
   {
     name: "The Portal",
