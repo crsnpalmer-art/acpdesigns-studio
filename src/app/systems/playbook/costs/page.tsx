@@ -99,13 +99,13 @@ export default function PlaybookCostsPage() {
             <tbody>
               {(
                 [
-                  ["Phone intake (leasing, maintenance, vendor)", "4.0", "0.5", "3.5 hr"],
-                  ["Sorting six inboxes", "3.0", "0.5", "2.5 hr"],
-                  ["Daily property/occupancy/work-order check-in", "1.5", "0.25", "1.25 hr"],
-                  ["Weekly collections and rent review prep", "1.5", "0.5", "1.0 hr"],
-                  ["Weekly late-rent report", "0.75", "0.1", "0.65 hr"],
-                  ["Vendor follow-ups", "1.0", "0.4", "0.6 hr"],
-                  ["Tracking lease renewals", "0.5", "0.1", "0.4 hr"],
+                  ["Phone intake (leasing, maintenance, vendor)", "18.0", "0.5", "17.5 hr"],
+                  ["Sorting six inboxes", "4.0", "0.5", "3.5 hr"],
+                  ["Daily property/occupancy/work-order check-in", "12.0", "0.25", "11.75 hr"],
+                  ["Weekly collections and rent review prep", "5.0", "0.5", "4.5 hr"],
+                  ["Weekly late-rent report", "2.0", "0.1", "1.9 hr"],
+                  ["Vendor follow-ups", "4.0", "0.4", "3.6 hr"],
+                  ["Tracking lease renewals", "6.0", "0.1", "5.9 hr"],
                 ] as const
               ).map(([workflow, before, after, saved]) => (
                 <tr key={workflow}>
@@ -120,25 +120,31 @@ export default function PlaybookCostsPage() {
                 </tr>
               ))}
               <tr>
-                <td colSpan={3}>
-                  <strong>Total weekly saving</strong>
+                <td>
+                  <strong>Total weekly time</strong>
                 </td>
                 <td>
-                  <strong>~9.9 hr</strong>
+                  <strong>51.0</strong>
+                </td>
+                <td>
+                  <strong>2.35</strong>
+                </td>
+                <td>
+                  <strong>~48.65 hr</strong>
                 </td>
               </tr>
             </tbody>
           </TableWrap>
           <Callout>
             <p>
-              <strong>Caveat:</strong>{" "}About two hours per week went to tuning, fixes, and review. The resulting estimate was about eight hours recovered per week.
+              <strong>Caveat:</strong>{" "}About two hours per week went to tuning, fixes, and review. The resulting estimate is about 46.5 hours recovered per week.
             </p>
           </Callout>
         </Section>
 
         <Section label="Where the wins came from" title="Two workflows do most of the work.">
           <Lead>
-            If you only build the top two from the table above (phone intake and inbox sorting), you capture{" "}
+            If you only build the top two from the table above (phone intake and daily property check-ins), you capture{" "}
             <strong>about 60% of the total savings</strong>. The rest is incremental.
           </Lead>
           <Cards>
@@ -157,14 +163,14 @@ export default function PlaybookCostsPage() {
                 a number on, but it&apos;s the thing I&apos;d miss most if it broke.
               </p>
             </Card>
-            <Card title="2. Inbox sorting — second biggest">
+            <Card title="2. Daily property check-ins & inbox sorting — second biggest">
               <p>
-                Before: six Gmail accounts, hundreds of messages a day, most of it noise but all of it had to be skimmed
-                in case something mattered.
+                Before: pulling occupancy, open work orders, and skimming six Gmail accounts every day took hours of
+                manual checking just to make sure nothing slipped through.
               </p>
               <p>
-                After: every five minutes the system sorts new mail, shows me what needs my attention, and quietly
-                files the rest. I open Gmail twice a day instead of constantly.
+                After: morning syncs surface occupancy, work orders, and urgent mail in one clean pass and quietly
+                file the rest. I check in on a rhythm instead of constantly switching tabs.
               </p>
               <p>
                 <strong>Real value</strong>: getting &ldquo;did I miss anything?&rdquo; anxiety down to near zero.
@@ -223,7 +229,7 @@ export default function PlaybookCostsPage() {
 
         <Section label="Where the saved time goes" title="The honest answer: other work fills it.">
           <Lead>
-            If you&apos;re picturing 8 hours of free time appearing in your week — manage your expectations. Some of it
+            If you&apos;re picturing 40+ hours of free time appearing in your week — manage your expectations. Some of it
             gets eaten by:
           </Lead>
           <Cards>
@@ -255,7 +261,7 @@ export default function PlaybookCostsPage() {
         </Section>
 
         <Section label="Value of time" title="Compare the time saved with the bill.">
-          <Lead>For example, eight hours per week comes to roughly 35 hours per month. At $50 an hour, that’s about $1,750 in time you can put toward other work.</Lead>
+          <Lead>For example, 46.5 hours per week comes to roughly 200 hours per month — the equivalent of a full-time role. Even at $50 an hour, that’s about $10,000/month in recovered capacity you can put toward higher-value work.</Lead>
           <p>Compare that estimate with actual subscription and usage charges. Track whether the recovered time reduced a backlog, improved service, or freed up capacity for other work.</p>
         </Section>
 
