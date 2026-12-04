@@ -13,33 +13,33 @@ const propertyRenders = [
     tag: "50 townhomes · 360° & 3D",
     detail:
       "Photo-matched Cycles renders, 6-view 360° walkthrough with Day ↔ Dusk and Pool Pavilion, plus architectural 2D & 3D plans.",
-    image: "/studio/pinnacle-aerial.webp",
+    image: "/api/studio/pinnacle-aerial.webp",
     alt: "3D aerial rendering of Pinnacle Park at Northriver townhomes",
-    href: "https://palmer-pinnacle.vercel.app/panoramas/",
+    href: "https://pinnacle-park-model.vercel.app/panoramas/",
     cta: "Launch 360° Tour",
-    tourHref: "https://palmer-pinnacle.vercel.app/",
+    tourHref: "https://pinnacle-park-model.vercel.app/",
   },
   {
     title: "First and Main Condominiums",
     tag: "30 condos · 360° & A111 plans",
     detail:
       "Live Day ↔ Dusk 360° room walkthroughs, 3D tour, and dimension-verified A111 architectural 2D floor plans.",
-    image: "/studio/first-and-main-3d.webp",
+    image: "/api/studio/first-and-main-3d.webp",
     alt: "3D tour preview of First and Main Condominiums in Northport",
-    href: "https://palmer-firstmain.vercel.app/panoramas/",
+    href: "https://first-main-condominiums.vercel.app/panoramas/",
     cta: "Launch 360° Tour",
-    tourHref: "https://palmer-firstmain.vercel.app/",
+    tourHref: "https://first-main-condominiums.vercel.app/",
   },
   {
     title: "The Station Townhomes",
     tag: "16 townhomes · 360° & floor plans",
     detail:
       "Twilight & daylight 360° walkthroughs, Cycles gallery, and detailed 2D/3D unit layouts for Main Avenue townhomes.",
-    image: "/studio/the-station-dusk.webp",
+    image: "/api/studio/the-station-dusk.webp",
     alt: "Twilight 3D rendering of The Station Townhomes in Northport, Alabama",
-    href: "https://palmer-station.vercel.app/panoramas/",
+    href: "https://the-station-3d.vercel.app/panoramas/",
     cta: "Launch 360° Tour",
-    tourHref: "https://palmer-station.vercel.app/",
+    tourHref: "https://the-station-3d.vercel.app/",
   },
 ];
 

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
-import { agents } from "@/content/operating-map";
 import {
   fleetEvolution,
   guardrails,
@@ -17,10 +16,10 @@ import { PipelineMap } from "./PipelineMap";
 import styles from "./Systems.module.css";
 
 const stats = [
+  { value: "109", label: "Rental units · 5 communities" },
   { value: "17+", label: "Cloud Duet workflows" },
-  { value: "14", label: "Active Hermes Mac jobs" },
-  { value: "33", label: "Standby failover clones" },
   { value: "8", label: "Live connected pipelines" },
+  { value: "24/7", label: "Voice & SMS intake" },
 ];
 
 const index = [
@@ -75,12 +74,6 @@ export default function SystemsPage() {
               </a>
             </li>
           ))}
-          <li>
-            <a className={`${styles.indexLink} ${styles.indexLinkMuted}`} href="#archive">
-              <span className={styles.indexNum}>—</span>
-              October 2026 archive
-            </a>
-          </li>
         </ol>
       </nav>
 
@@ -283,7 +276,7 @@ export default function SystemsPage() {
         </div>
         <div className={styles.playbookActions}>
           <Link className={shared.btnPrimary} href="/systems/playbook">
-            Start
+            Quickstart
             <ArrowRightIcon size={16} aria-hidden="true" />
           </Link>
           <Link className={`${shared.btnGhost} ${styles.ghostNarrow}`} href="/systems/playbook/build">
@@ -300,37 +293,6 @@ export default function SystemsPage() {
           </Link>
         </div>
       </section>
-
-      <details id="archive" className={styles.archive}>
-        <summary className={styles.archiveSummary}>
-          <span>Historical snapshot: v1 Local-First Hermes map (October 2026)</span>
-          <span className={shared.slate}>
-            <span className={styles.hintClosed}>Show {agents.length} lanes</span>
-            <span className={styles.hintOpen}>Hide</span>
-          </span>
-        </summary>
-        <div className={styles.archiveBody}>
-          <ul className={styles.lanes}>
-            {agents.map((agent) => (
-              <li key={agent.id} className={styles.lane}>
-                <span className={shared.slate}>{agent.lane}</span>
-                <span className={styles.laneName}>{agent.name}</span>
-                <span className={styles.laneTitle}>{agent.title}</span>
-                <p className={styles.laneDetail}>{agent.detail}</p>
-                <ul className={styles.laneOwns}>
-                  {agent.owns.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.archiveNote}>
-            Live architecture verified November 30, 2026 (lane directory preserves original October
-            7, 2026 specialist map).
-          </p>
-        </div>
-      </details>
     </SiteChrome>
   );
 }

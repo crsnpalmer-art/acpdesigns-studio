@@ -37,7 +37,7 @@ export const projects: Project[] = [
   {
     name: "Claude Duet + Hermes",
     summary:
-      "17+ cloud property workflows paired with 14 active Mac ops/wiki jobs and 33 standby failover clones.",
+      "Cloud property workflows paired with local Mac ops/wiki jobs and paused failover clones.",
     status: "Live",
     category: "property-ai",
     link: { label: "How it runs", href: "/systems#fleet" },
@@ -53,15 +53,15 @@ export const projects: Project[] = [
   {
     name: "Leasing & Renewals Pipeline",
     summary:
-      "Numbered Google Sheet suite (Leasing HQ, Renewals, Referrals, Applications), Apps Script syncs & lease-sender.",
+      "Connected leasing, renewal, referral, and application Google Sheets with Apps Script syncs and approval-gated lease prep.",
     status: "Live",
     category: "property-ai",
     link: { label: "How it runs", href: "/systems#leasing-pipeline" },
   },
   {
-    name: "AppFolio + Collections HQ",
+    name: "AppFolio + Collections Ops",
     summary:
-      "Daily 6:30 AM vendor PDFs via Apps Script, Unit Turn Board, and hybrid Gmail + Realm-X approval cards.",
+      "Morning vendor work-order PDFs via Apps Script, unit turn tracking, and hybrid Gmail + Realm-X approval cards.",
     status: "Live",
     category: "property-ai",
     link: { label: "How it runs", href: "/systems#workflows" },
@@ -176,11 +176,10 @@ export const projects: Project[] = [
     link: { label: "Unlock", href: "/3d" },
   },
   {
-    name: "Human Atlas",
+    name: "PT Customizable Beta",
     summary:
       "Interactive 3D anatomy explorer built on BodyParts3D: 2,234 individually selectable meshes across 15 anatomical systems and 3,432 searchable concepts.",
-    status: "Live demo",
+    status: "Beta",
     category: "spatial",
-    link: { label: "Open live demo", href: "https://human-atlas-seven.vercel.app" },
   },
 ];

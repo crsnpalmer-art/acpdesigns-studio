@@ -16,7 +16,7 @@ const navItems: { page: SitePage; label: string; href: string }[] = [
   { page: "about", label: "About", href: "/about" },
 ];
 
-function SiteHeader({ current }: { current: SitePage }) {
+function SiteHeader({ current }: { current?: SitePage }) {
   return (
     <header className={styles.header}>
       <Link className={styles.brand} href="/" aria-label="ACP Designs Studio home">
@@ -26,6 +26,7 @@ function SiteHeader({ current }: { current: SitePage }) {
           alt="ACP Designs Studio"
           width={660}
           height={182}
+          sizes="110px"
           priority
         />
       </Link>
@@ -74,6 +75,7 @@ function SiteFooter() {
             alt="ACP Designs Studio"
             width={660}
             height={182}
+            sizes="110px"
           />
           <span>Property systems studio</span>
           <span>Tuscaloosa, Alabama</span>
@@ -88,7 +90,7 @@ function SiteFooter() {
         </nav>
         <nav className={styles.footerNav} aria-label="Playbook">
           <span className={`${styles.slate} ${styles.footerNavTitle}`}>Playbook</span>
-          <Link className={styles.footerLink} href="/systems/playbook">Start</Link>
+          <Link className={styles.footerLink} href="/systems/playbook">Quickstart</Link>
           <Link className={styles.footerLink} href="/systems/playbook/build">Build</Link>
           <Link className={styles.footerLink} href="/systems/playbook/costs">Costs</Link>
           <Link className={styles.footerLink} href="/systems/playbook/reference">Reference</Link>
@@ -108,8 +110,11 @@ function SiteFooter() {
   );
 }
 
-/** Page shell for the redesigned pages: skip link, header, main, footer. */
-export function SiteChrome({ current, children }: { current: SitePage; children: React.ReactNode }) {
+/**
+ * Page shell for every page: skip link, header, main, footer.
+ * `current` marks the page's link in the header; leave it out for a page with no link there.
+ */
+export function SiteChrome({ current, children }: { current?: SitePage; children: React.ReactNode }) {
   return (
     <div className={styles.shell} data-screening>
       <a className={styles.skip} href="#main-content">

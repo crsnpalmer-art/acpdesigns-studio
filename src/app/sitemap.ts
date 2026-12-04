@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import live from "@/content/hermes-live.json";
 
-// Pages change when the content snapshot does, not on every build.
-const lastModified = new Date(live.verified);
+// Update when major portfolio content changes rather than on every build.
+const lastModified = new Date("2026-12-04");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
           label: "Sheet → KV + RAG",
           sub: "Facts & live balances",
           detail:
-            "Reads policies from Lyra Answers Google Sheet synced to Cloudflare KV & RAG, plus daily 7:05 AM tenant balances.",
+            "Reads policies from an editable property answers sheet synced to Cloudflare KV & RAG, plus a daily tenant balance feed.",
         },
         {
           tag: "Human gate",
@@ -89,10 +89,10 @@ export const caseStudies: CaseStudy[] = [
         },
         {
           tag: "Result",
-          label: "QA & Heartbeats",
+          label: "QA & Health Logs",
           sub: "Self-improving loop",
           detail:
-            "Claude Duet runs call QA, drafts KB improvements, and writes every cloud check to Duet Heartbeat.",
+            "Claude Duet runs call QA, drafts knowledge-base improvements, and records every cloud check in a health log.",
         },
       ],
     },

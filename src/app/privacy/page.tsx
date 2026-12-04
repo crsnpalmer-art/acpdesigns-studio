@@ -51,7 +51,7 @@ function PolicyList({ items }: { items: readonly string[] }) {
 
 export default function PrivacyPage() {
   return (
-    <SiteChrome current="home">
+    <SiteChrome>
       <Playbook
         back={{ href: "/", label: "Home" }}
         eyebrow="Privacy"
@@ -91,8 +91,8 @@ export default function PrivacyPage() {
         <Section label="Private Google Workspace integration" title="ACP Designs Studio Workspace">
           <p>
             This URL is also the privacy policy for the Google OAuth app named
-            ACP Designs Studio Workspace (formerly OpenClaw Gmail Connect). It
-            runs inside Carson&apos;s private Hermes operations setup.
+            ACP Designs Studio Workspace. It runs inside Carson&apos;s private
+            Hermes operations setup.
           </p>
 
           <h3>What the integration does</h3>

@@ -9,6 +9,8 @@ type Props = {
   bleed?: boolean;
   /** Let the parent size the slot instead of its aspect ratio. */
   fill?: boolean;
+  /** Responsive image sizes hint for next/image optimization. */
+  sizes?: string;
   className?: string;
 };
 
@@ -16,7 +18,13 @@ type Props = {
  * One media slot. Shows the Higgsfield placeholder (slot ID, medium, ratio, brief)
  * until `src` is set for that slot in src/content/slots.ts, then shows the media.
  */
-export function MediaSlot({ id, bleed = false, fill = false, className }: Props) {
+export function MediaSlot({
+  id,
+  bleed = false,
+  fill = false,
+  sizes = "(max-width: 760px) 100vw, 50vw",
+  className,
+}: Props) {
   const slot: Slot = slots[id];
   const aspectRatio = fill ? undefined : slot.ratio.replace(":", " / ");
   const classes = [styles.slot, bleed ? styles.slotBleed : "", className ?? ""];
@@ -35,7 +43,7 @@ export function MediaSlot({ id, bleed = false, fill = false, className }: Props)
             src={slot.src}
             alt={slot.alt ?? ""}
             fill
-            sizes="(max-width: 760px) 100vw, 60vw"
+            sizes={sizes}
           />
         )}
       </div>

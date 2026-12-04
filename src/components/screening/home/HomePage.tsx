@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon, LockSimpleIcon } from "@phosphor-icons/react/ssr";
+import { projects } from "@/content/projects";
 import type { SlotId } from "@/content/slots";
 import { AppIcon } from "../AppIcon";
 import { MediaSlot } from "../MediaSlot";
@@ -15,6 +16,9 @@ const stats = [
   { value: "24/7", label: "Voice & SMS intake with Lyra" },
 ];
 
+const propertyAiCount = projects.filter((p) => p.category === "property-ai").length;
+const appsCount = projects.filter((p) => p.category === "apps").length;
+
 const doors: {
   slot: SlotId;
   slate: string;
@@ -26,16 +30,16 @@ const doors: {
 }[] = [
   {
     slot: "HF-02",
-    slate: "01 · 6 systems · 109 units",
+    slate: `01 · ${propertyAiCount} systems · 109 units`,
     title: "Property AI",
-    copy: "Lyra, Claude Duet + Hermes, Rent Palmer, the leasing & renewals pipeline, AppFolio + Collections HQ and Kae.",
+    copy: "Lyra, Claude Duet + Hermes, Rent Palmer, the leasing & renewals pipeline, AppFolio + Collections Ops and Kae.",
     href: "/work#property-ai",
   },
   {
     slot: "HF-03",
-    slate: "02 · 6 apps · macOS, iOS, web",
+    slate: `02 · ${appsCount} apps · macOS, iOS, web`,
     title: "Apps",
-    copy: "Volley, The Portal, TodoToNotes, HabitForge, KnowYourHome and Find Your Fit.",
+    copy: "Volley, The Portal, TodoToNotes, HabitForge, KnowYourHome, and 5 more studio utilities.",
     href: "/work#apps",
     icons: ["Volley", "The Portal", "TodoToNotes", "HabitForge", "KnowYourHome"],
   },
@@ -76,14 +80,14 @@ const gateSteps = [
 ];
 
 const daySteps: { time: string; label: string; human?: boolean }[] = [
-  { time: "6:30 AM", label: "Vendor PDFs & Leasing HQ sync" },
-  { time: "7:05 AM", label: "Rent roll & Lyra balances" },
-  { time: "Morning", label: "Digests & Unit Turn Board" },
+  { time: "Early morning", label: "Vendor PDFs & leasing sync" },
+  { time: "Morning", label: "Rent roll & Lyra balances" },
+  { time: "Mid-morning", label: "Digests & unit turn board" },
   { time: "On demand", label: "Volley iMessage reply desk" },
-  { time: "Weekdays", label: "Inbox triage & Signing Watch" },
+  { time: "Weekdays", label: "Inbox triage & signing watch" },
   { time: "All day", label: "Lyra answers 24/7 calls & SMS" },
-  { time: "Days 6, 11 & 16", label: "Hybrid collections approvals", human: true },
-  { time: "Evening", label: "Lyra QA & Duet heartbeats" },
+  { time: "Milestones", label: "Hybrid collections approvals", human: true },
+  { time: "Evening", label: "Lyra QA & cloud health logs" },
   { time: "Overnight", label: "Hermes tends memory & health" },
   { time: "Weekly", label: "Scorecards, SEO & GBP checks" },
 ];
@@ -137,14 +141,17 @@ export default function HomePage() {
         <div className={`${shared.sectionHead} ${shared.reveal}`}>
           <h2 className={shared.h2}>Selected work.</h2>
           <Link className={shared.textLink} href="/work">
-            All 21 projects
+            All {projects.length} projects
             <ArrowRightIcon aria-hidden="true" size={16} />
           </Link>
         </div>
         <div className={`${styles.doors} ${shared.revealEach}`}>
           {doors.map((door) => (
             <Link key={door.title} className={styles.door} href={door.href}>
-              <MediaSlot id={door.slot} />
+              <MediaSlot
+                id={door.slot}
+                sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
+              />
               <div className={styles.doorText}>
                 <span className={`${shared.slate} ${styles.doorSlate}`}>
                   {door.locked ? <LockSimpleIcon aria-hidden="true" size={13} /> : null}

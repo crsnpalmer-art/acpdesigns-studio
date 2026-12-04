@@ -6,6 +6,14 @@ export const metadata: Metadata = {
   description:
     "How ACP Designs Studio works: observe, clarify, build, prove and improve, with human approval at the center of every system.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About | ACP Designs Studio",
+    description:
+      "How ACP Designs Studio works: observe, clarify, build, prove and improve, with human approval at the center of every system.",
+    url: "/about",
+    siteName: "ACP Designs Studio",
+    type: "website",
+  },
 };
 
 export default function Page() {

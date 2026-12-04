@@ -165,8 +165,8 @@ export default function PlaybookReferencePage() {
           <Faq question="How long did this take to build?">
             <p>
               Evenings and weekends since January 2026 to get to what&apos;s on the Systems page today. The first useful
-              version (one scheduled job that waits for my approval in chat) took about a weekend. Lyra (then called
-              Sarah) took maybe three weeks. The shared notebook took a few weeks to get right. The rest was added
+              version (one scheduled job that waits for my approval in chat) took about a weekend. Lyra took maybe
+              three weeks. The shared notebook took a few weeks to get right. The rest was added
               a little at a time.
             </p>
             <p>
@@ -346,7 +346,7 @@ export default function PlaybookReferencePage() {
             label="№ 02 · Passwords"
             title={"The password that lived in two places."}
             lead={"Lyra's daily call review stopped for half a day before I noticed."}
-            happened={"I changed the password for the voice service as routine housekeeping, and updated it where I thought it lived. The next morning the daily review of Lyra's calls (she was called Sarah then) failed. A second script was reading that password from another spot I had forgotten about."}
+            happened={"I changed the password for the voice service as routine housekeeping, and updated it where I thought it lived. The next morning the daily review of Lyra's calls failed. A second script was reading that password from another spot I had forgotten about."}
             did={"I updated both places, wrote a note that this password lives in two spots, and added it to my checklist for changing passwords."}
             lesson={"Passwords get copied. Before you change one, list every place it is used. If you cannot list them, you do not fully know your own system."}
           />

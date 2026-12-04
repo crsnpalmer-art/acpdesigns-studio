@@ -8,23 +8,23 @@ export const workflows = [
     id: "lyra-call",
     label: "24/7 Voice & SMS Intake (Lyra)",
     summary:
-      "Lyra answers calls and two-way texts over Twilio with ElevenLabs voice synthesis, synced to an editable Google Sheet -> Cloudflare Worker KV & RAG knowledge base plus a live daily tenant balance feed.",
+      "Lyra answers calls and two-way texts over Twilio with ElevenLabs voice synthesis, backed by an editable property answers sheet synced to Cloudflare KV & RAG plus a daily tenant balance feed.",
     steps: [
       "Identify caller via live tenant directory and verify identity before account details",
       "Answer approved property rules, check availability, book tours, or text back missed calls",
-      "Run twice-daily QA, draft KB improvements, and log every cloud check to Duet Heartbeat",
+      "Run regular call QA, draft knowledge-base improvements, and log cloud health checks",
     ],
-    human: "I confirm tours, approve lease commitments, edit Lyra Answers in Sheets, and handle escalations.",
+    human: "I confirm tours, approve lease commitments, edit property answers, and handle escalations.",
   },
   {
     id: "leasing-renewals",
     label: "Leasing, Intake, Referrals & Renewals",
     summary:
-      "Connects rentpalmer.com (/apply 6-step student intake + /referral with prefilled friend-apply links and print flyers) directly into numbered Google Sheet trackers, Apps Script syncs, and AppFolio lease automation.",
+      "Connects rentpalmer.com (/apply 6-step student intake + /referral with prefilled friend-apply links and print flyers) directly into structured Google Sheet trackers, Apps Script syncs, and AppFolio lease automation.",
     steps: [
       "Prospects apply on rentpalmer.com/apply; residents submit referrals on /referral ($100/bed, up to $250/unit) and share prefilled links",
-      "Google Apps Script syncs 1 · Leasing HQ twice daily alongside Renewals, Referrals, and Applications sheets",
-      "Playwright lease-sender prepares by-the-bed/renewal e-signature packets while Claude Desktop tracks unsigned leases",
+      "Google Apps Script syncs leasing, renewal, referral, and application sheets automatically",
+      "Browser automation prepares by-the-bed and renewal e-signature packets while a daily watch tracks unsigned leases",
     ],
     human: "I review every parsed lease draft, check live balances, and issue explicit APPROVE / SEND commands.",
   },
@@ -32,11 +32,11 @@ export const workflows = [
     id: "collections-duet",
     label: "Cloud Collections & Compliance (Claude Duet)",
     summary:
-      "Five 100% cloud-native Claude Duet jobs manage daily rent-roll syncs, delinquency scoring, hybrid notice drafting, and Alabama statutory compliance across all 109 units.",
+      "Cloud-native Claude Duet workflows manage daily rent-roll syncs, delinquency scoring, hybrid notice drafting, and Alabama statutory compliance across all 109 units.",
     steps: [
-      "7:05 AM daily sync updates Collections HQ and Lyra - Tenant Balances while filtering holds and exclusions",
-      "Days 6, 11, and 16 draft Property Gmail notices (with guarantor CCs & ledger PDFs) plus native AppFolio Realm-X SMS/note cards",
-      "Weekday reply/promise tracker verifies posted AppFolio cash; Friday scorecard archives week-over-week progress",
+      "Morning sync updates the collections tracker and Lyra's balance feed while filtering holds and exclusions",
+      "Scheduled follow-up milestones draft Gmail notices (with guarantor CCs & ledger PDFs) plus native AppFolio Realm-X approval cards",
+      "Weekday reply/promise tracker verifies posted AppFolio cash; weekly scorecard archives progress",
     ],
     human: "Zero unattended sends or ledger edits—I verify dollar amounts and approve every notice or payment plan.",
   },
@@ -44,11 +44,11 @@ export const workflows = [
     id: "appfolio-sync",
     label: "Work Orders, Vendor PDFs & Unit Turns",
     summary:
-      "Claude Duet pulls open AppFolio work orders at 6:30 AM, stages 6 trade PDFs published to fixed Drive links via Google Apps Script, and keeps the Unit Turn Board and Kae student move-ins aligned.",
+      "Claude Duet pulls open AppFolio work orders each morning, stages trade PDFs published to stable Drive links via Google Apps Script, and keeps unit turn tracking and Kae student move-ins aligned.",
     steps: [
-      "Export open AppFolio work orders and build 6 clean per-trade PDF sheets every morning",
-      "10-minute Apps Script publisher updates fixed Drive file IDs with revision history, MD5 dedup, and retry backoff",
-      "Track Unit Turn Board checklists, Kae move-in pages, and monthly preventive maintenance packets",
+      "Export open AppFolio work orders and build clean per-trade PDF sheets every morning",
+      "Apps Script publisher refreshes stable vendor Drive links with revision history, dedup, and retry backoff",
+      "Track unit turn checklists, Kae move-in pages, and monthly preventive maintenance packets",
     ],
     human: "I review scope, confirm resident entry permission, and approve vendor dispatch.",
   },
@@ -94,14 +94,14 @@ export const leasingPipeline = {
       ],
     },
     {
-      eyebrow: "02 · Numbered Google Sheet Trackers",
+      eyebrow: "02 · Connected Google Sheet Trackers",
       title: "One connected operating suite",
-      body: "Instead of burying state inside opaque SaaS tabs, daily property operations run through clean, numbered Google Sheets synced automatically by Google Apps Script and Claude Duet.",
+      body: "Instead of burying state inside opaque SaaS tabs, daily property operations run through structured Google Sheets synced automatically by Google Apps Script and Claude Duet.",
       bullets: [
-        "1 · Leasing HQ — daily occupancy, 2027 Bedroom Board, Tenant Picks & Action Queue (Apps Script sync at 6:30 AM & 11:00 AM CT)",
-        "2 · Renewal Forms 2027-28 & 3 · Referrals Fall 2027 — timestamped resident intake and payout tracking",
-        "4 · Applications 2027-28 — live student form submissions linked to unit matching",
-        "Collections HQ, Lyra - Tenant Balances, Unit Turn Board & Lyra Answers — live cloud sources of truth",
+        "Leasing tracker — daily occupancy, bedroom availability, tenant picks, and action queue synced automatically",
+        "Renewal and referral trackers — timestamped resident intake and payout tracking",
+        "Student applications sheet — live form submissions linked to unit matching",
+        "Collections, balance, turn-board, and property-answers sheets — live cloud sources of truth",
       ],
     },
     {
@@ -109,10 +109,10 @@ export const leasingPipeline = {
       title: "AppFolio automation with human gates",
       body: "Turns verified tracker rows or turnover notes into real AppFolio e-signature packets without manual re-typing, while guarding every send against stale balances or missing terms.",
       bullets: [
-        "Playwright lease-sender automates student by-the-bed, renewal, and conventional full-unit AppFolio PDFs",
-        "Cross-checks live tenant balances from Collections HQ and Lyra before preparing any renewal",
+        "Browser automation prepares student by-the-bed, renewal, and conventional full-unit AppFolio PDFs",
+        "Cross-checks live tenant balances before preparing any renewal",
         "Requires explicit APPROVE and SEND steps per packet—never fires unattended",
-        "Claude Desktop signing-watch-daily flags unsigned packets so nothing stalls mid-season",
+        "Daily signing watch flags unsigned packets so nothing stalls mid-season",
       ],
     },
   ],
@@ -127,7 +127,7 @@ export const marketingWebsites = {
       url: "https://www.palmerconstructioncompany.co/",
       platform: "AppFolio Websites (Duda) · Authority Hub",
       lane: "Tuscaloosa & Northport family-owned portfolio hub",
-      detail: "Corporate anchor with custom Montserrat / JetBrains Mono styling, RealEstateAgent JSON-LD, cross-links to every community, and centralized resident resources.",
+      detail: "Corporate anchor with custom Montserrat / JetBrains Mono styling, Organization & LocalBusiness JSON-LD, cross-links to every community, and centralized resident resources.",
     },
     {
       name: "Pinnacle Park at Northriver",
@@ -220,7 +220,7 @@ export const requestPath = [
     id: "logged",
     label: "Recorded",
     headline: "Every run leaves a record.",
-    body: "Duet Heartbeats, Drive PDF revisions, outreach logs, and plain-text Cortex/wiki entries make every run verifiable.",
+    body: "Cloud health logs, Drive PDF revisions, outreach logs, and plain-text Cortex/wiki entries make every run verifiable.",
   },
 ];
 
@@ -230,23 +230,23 @@ export const lyra = {
   tools: [
     { name: "Recognize the caller", detail: "Matches calls and texts against our weekly-synced AppFolio tenant directory (Current, Notice, and Future residents)." },
     { name: "Confirm identity first", detail: "Verifies caller details before sharing account-specific information or checking balances." },
-    { name: "Check live availability & balances", detail: "Reads live vacancies and the daily 7:05 AM Lyra - Tenant Balances feed synced by Claude Duet." },
+    { name: "Check live availability & balances", detail: "Reads live vacancies and the daily tenant balance feed synced by Claude Duet." },
     { name: "Book tours & text missed calls", detail: "Captures tour requests within approved hours, enforces anti-double-booking, and sends one text back after a missed call." },
-    { name: "Editable Sheet -> KV + RAG brain", detail: "I edit policies in the Lyra Answers Google Sheet and sync updates straight to the Cloudflare Worker KV (SMS) and ElevenLabs RAG (voice)." },
+    { name: "Editable Sheet -> KV + RAG brain", detail: "I edit policies in an answers sheet and sync updates straight to Cloudflare KV (SMS) and ElevenLabs RAG (voice)." },
     { name: "Raise an emergency", detail: "Flags true emergencies (water leaks, no heat in freeze, gas routing to Spire) immediately with caller context." },
-    { name: "Self-improving QA + Heartbeats", detail: "Claude Duet runs call QA, drafts KB improvements, watches spend, and logs every run to a Duet Heartbeat monitor." },
+    { name: "Self-improving QA + health logs", detail: "Claude Duet runs call QA, drafts knowledge-base improvements, watches spend, and logs every run to a cloud health monitor." },
   ],
   boundaries: [
     "She never places outbound calls. Texts go out only as replies, one missed-call text-back, or safe portal/booking follow-ups.",
     "Always discloses she is an AI assistant and never invents rates, screening outcomes, or policy exceptions.",
     "Routine factual and maintenance how-to texts can send cleanly; legal, fair-housing, payment disputes, and evictions pause for me.",
     "Maintenance issues are written up with full context. Who gets dispatched is always my decision.",
-    "Non-emergency resident-facing changes deploy only after 5 PM Central to protect active daytime callers.",
+    "Non-emergency resident-facing changes deploy only outside peak daytime hours to protect active callers.",
   ],
   phases: [
     { label: "April 2026", detail: "Live on the phone via Twilio + ElevenLabs: caller verification, live availability, emergency alerts, and call logging." },
-    { label: "September 2026", detail: "Renamed Lyra, launched two-way SMS via Cloudflare Worker, missed-call text-back, and the editable Lyra Answers Google Sheet." },
-    { label: "November 2026", detail: "Moved QA, Improvement Drafter, Spend Watch, and daily Tenant Balance syncs to Claude Duet with Heartbeat health tracking." },
+    { label: "September 2026", detail: "Renamed Lyra, launched two-way SMS via Cloudflare Workers, missed-call text-back, and the editable property answers sheet." },
+    { label: "November 2026", detail: "Moved QA, improvement drafting, spend checks, and daily balance syncs to Claude Duet with cloud health tracking." },
   ],
 };
 
@@ -266,7 +266,7 @@ export const knowledge = {
       label: "Approved property facts",
       body:
         "Property rules, rates, resident guides, and policies maintained in editable Google Sheets and structured JSON—read-only to Volley and synced to Lyra after review.",
-      bullets: ["Lyra Answers Sheet", "Property guides", "Read-only Volley facts", "Live AppFolio truth"],
+      bullets: ["Property answers sheet", "Property guides", "Read-only Volley facts", "Live AppFolio truth"],
     },
   ],
   why: [
@@ -281,7 +281,7 @@ export const guardrails: string[] = [
   "Volley never runs in the background and never auto-sends: unresolved [CHECK] items lock the Send button, door codes are masked automatically, and a 3-second cancel bar re-checks live threads before sending.",
   "Collections notices use draft-only Property Gmail messages and one-click AppFolio Realm-X Plus approval cards—zero unattended sends or ledger edits.",
   "Public portfolio pages show architecture and outcomes only—no tenant names, balances, unit codes, Sheet IDs, or private family records. 3D renderings (/3d) and the Family Tree (/family) stay password-protected.",
-  "Multi-platform resilience: Hermes keeps 33 paused standby property workflows on the Mac so cloud operations can fail over cleanly without vendor lock-in.",
+  "Multi-platform resilience: Hermes keeps paused standby property workflows on the Mac so cloud operations can fail over cleanly without vendor lock-in.",
 ];
 
 export const underTheHood = {
@@ -293,11 +293,11 @@ export const underTheHood = {
     { id: "cortex", name: "Cortex & Planning Wiki", role: "Shared AI memory", blurb: "Plain-text Markdown wiki plus Holographic fact store keeping every agent, decision, and playbook aligned." },
   ],
   tools: [
-    { category: "Local control plane", name: "Hermes (v0.23.5)", blurb: "Runs 14 active local ops/wiki jobs across 8 Telegram lanes and maintains 33 paused failover clones of every cloud property workflow." },
+    { category: "Local control plane", name: "Hermes", blurb: "Runs local ops and wiki jobs across dedicated Telegram lanes and maintains paused failover clones of cloud property workflows." },
     { category: "Messaging desk", name: "Volley (macOS)", blurb: "Native SwiftUI iMessage triage and reply-drafting app with 30-day scan, [CHECK] blockers, and door-code masking." },
-    { category: "Phone & edge web", name: "Twilio & Cloudflare", blurb: "Twilio carries Lyra's voice/SMS; Cloudflare Workers power lyra-proxy, rentpalmer.com, and KnowYourHome backends." },
+    { category: "Phone & edge web", name: "Twilio & Cloudflare", blurb: "Twilio carries Lyra's voice/SMS; Cloudflare Workers power Lyra's messaging edge, rentpalmer.com, and KnowYourHome backends." },
     { category: "Property records", name: "AppFolio + Realm-X", blurb: "Source of truth for occupancy, work orders, leases, and accounting—plus AppFolio Websites (Duda) for all 5 property sites." },
-    { category: "Trackers & bridges", name: "Google Workspace & Apps Script", blurb: "Numbered leasing/collections Sheets plus Apps Script bridges for fixed-ID vendor PDFs and twice-daily Leasing HQ syncs." },
+    { category: "Trackers & bridges", name: "Google Workspace & Apps Script", blurb: "Connected leasing and collections sheets plus Apps Script bridges for vendor PDFs and scheduled sheet syncs." },
     { category: "3D, CAD & UI", name: "Blender, Three.js & Figma", blurb: "Cycles architectural rendering, DXF/PDF permit sets, interactive WebGL property tours (palmercc.co), and Figma UI specs." },
   ],
 };
@@ -328,10 +328,10 @@ export const fleetEvolution: FleetLayer[] = [
     summary:
       "Runs recurring portfolio operations in the cloud so morning vendor PDFs, delinquency tracking, leasing checks, and inbox triage fire reliably even when the Mac is asleep.",
     owns: [
-      "Collections (5 jobs): 7:05 AM Collections HQ + Lyra Tenant Balances sync, weekly delinquency/bounce gate, Days 6/11/16 hybrid Gmail + Realm-X approval cards, reply watch & Friday scorecard",
-      "Maintenance & Turns: 6:30 AM open work-order sync & 6 vendor PDFs, Unit Turn Board, preventive maintenance & compliance watches",
-      "Leasing & Marketing: ops digests, renewal pipeline, occupancy, tenant directory refresh (462 residents), vacancy-vs-listing & GBP review watches",
-      "Lyra Ops & Email: Call QA, Improvement Drafter, Spend Watch, Duet Heartbeat logging, and portfolio inbox triage",
+      "Collections: daily rent-roll & balance syncs, delinquency/bounce checks, scheduled hybrid Gmail + Realm-X approval cards, reply watch & weekly scorecard",
+      "Maintenance & Turns: morning open work-order sync & per-trade vendor PDFs, unit turn tracking, preventive maintenance & compliance watches",
+      "Leasing & Marketing: ops digests, renewal pipeline, occupancy, resident directory refresh, vacancy-vs-listing & GBP review watches",
+      "Lyra Ops & Email: call QA, knowledge-base improvement drafts, spend monitoring, cloud health logging, and portfolio inbox triage",
     ],
     lesson:
       "Moving scheduled property ops to Claude Duet cut local-machine sleep failures to zero while keeping strict draft-only and one-click human approval gates.",
@@ -342,28 +342,28 @@ export const fleetEvolution: FleetLayer[] = [
     status: "Active · Bridges",
     role: "Desktop scans & serverless Sheet/Drive glue",
     summary:
-      "Lightweight bridges connect cloud workflows to Google Drive, numbered Leasing Sheets, and local macOS Messages without heavy always-on daemons.",
+      "Lightweight bridges connect cloud workflows to Google Drive, leasing sheets, and local macOS Messages without heavy always-on daemons.",
     owns: [
-      "Google Apps Script Maintenance PDF Publisher (every 10 min): publishes Duet's 6 staged trade PDFs to fixed Drive IDs with revision history, MD5 dedup & retry backoff",
-      "Google Apps Script Leasing HQ Sync (6:30 AM & 11:00 AM CT): refreshes 1 · Leasing HQ, Tenant Picks, and Action Queue automatically",
-      "Claude Desktop signing-watch-daily: tracks unsigned AppFolio lease packets and flags stalled renewals",
-      "Claude Desktop urgent-work-text-scan: weekday scan producing the 30-day waiting-for-reply list that pairs directly with Volley",
+      "Google Apps Script Maintenance PDF Publisher: refreshes staged trade PDFs at stable Drive links with revision history, dedup & retry backoff",
+      "Google Apps Script Leasing Sync: refreshes occupancy, picks, and action queues automatically",
+      "Claude Desktop daily signing watch: tracks unsigned AppFolio lease packets and flags stalled renewals",
+      "Claude Desktop urgent-text scan: weekday scan producing the waiting-for-reply list that pairs directly with Volley",
     ],
     lesson:
       "Small deterministic Apps Script triggers and focused desktop scans handle the last mile more cleanly than monolithic cron bots.",
   },
   {
     id: "hermes",
-    name: "Hermes (v0.23.5)",
+    name: "Hermes",
     status: "Active · Local Mac",
-    role: "14 active local jobs + 33 standby failover clones",
+    role: "Local ops/wiki jobs + paused failover clones",
     summary:
-      "Our local multi-agent switchboard and Telegram hub on the studio Mac—running system health and Cortex/wiki curation today while maintaining 100% standby parity for every cloud property workflow.",
+      "Our local multi-agent switchboard and Telegram hub on the studio Mac—running system health and Cortex/wiki curation today while maintaining standby failover parity for cloud property workflows.",
     owns: [
-      "14 active local jobs: Ops/System Health, Playwright & Gmail credential monitors, weekly backups, weekly agent-rules check, and nightly/weekly Cortex + Planning Wiki curation",
-      "33 paused standby property workflows across collections, maintenance, leasing, lyra, and marketing—verified zero broken refs and ready for one-command failover",
-      "8-lane multiplexed gateway with Kanban handoffs and Holographic fact store",
-      "Local studio tools tied to Mac files, including Playwright lease-sender and Lyra KB sync",
+      "Local ops & memory jobs: system health checks, login & credential monitors, weekly backups, weekly rules checks, and Cortex + Planning Wiki curation",
+      "Paused standby property workflows across collections, maintenance, leasing, Lyra, and marketing—ready for failover if cloud ops ever pause",
+      "Multi-lane multiplexed gateway with Kanban handoffs and Holographic fact store",
+      "Local studio tools tied to Mac files, including browser lease prep and Lyra knowledge sync",
     ],
     lesson:
       "Keep Hermes focused on what belongs on the Mac—health, durable memory, and verified failover readiness—instead of duplicating live cloud runs.",
@@ -423,14 +423,12 @@ export const labBuilds: LabItem[] = [
     linkLabel: "Open rentpalmer.com",
   },
   {
-    name: "Human Atlas",
+    name: "PT Customizable Beta",
     category: "Interactive 3D · Web",
-    status: "Live demo",
+    status: "Beta",
     summary:
       "Interactive 3D anatomy explorer built on BodyParts3D: 2,234 individually selectable meshes across 15 anatomical systems and 3,432 searchable concepts.",
     stack: ["React", "Three.js", "2,234 meshes"],
-    href: "https://human-atlas-seven.vercel.app",
-    linkLabel: "Open live demo",
   },
   {
     name: "KnowYourHome",

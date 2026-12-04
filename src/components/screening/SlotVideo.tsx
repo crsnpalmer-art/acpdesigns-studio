@@ -86,7 +86,7 @@ export function SlotVideo({ src, poster, label }: Props) {
         className={styles.slotMedia}
         src={src}
         poster={poster}
-        preload="metadata"
+        preload="none"
         loop
         muted
         playsInline

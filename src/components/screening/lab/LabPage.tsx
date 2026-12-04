@@ -9,7 +9,7 @@ import shared from "../screening.module.css";
 import styles from "./Lab.module.css";
 
 const lineup: { name: string; slot: SlotId }[] = [
-  { name: "Human Atlas", slot: "HF-30" },
+  { name: "PT Customizable Beta", slot: "HF-30" },
   { name: "Third Eye", slot: "HF-31" },
   { name: "Jarvis", slot: "HF-32" },
   { name: "Tablemate", slot: "HF-33" },
@@ -43,7 +43,7 @@ export default function LabPage() {
         {builds.map(({ item, slot }) => (
           <article key={item.name} className={styles.build}>
             <figure className={styles.media}>
-              <MediaSlot id={slot} />
+              <MediaSlot id={slot} sizes="(max-width: 820px) 100vw, 45vw" />
             </figure>
             <div className={styles.body}>
               <AppIcon name={item.name} size={56} />

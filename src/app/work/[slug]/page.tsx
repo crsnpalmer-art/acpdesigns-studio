@@ -16,10 +16,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
+  const title = `${study.title.replace(/\.$/, "")} case study | ACP Designs Studio`;
   return {
-    title: `${study.title.replace(/\.$/, "")} case study | ACP Designs Studio`,
+    title,
     description: study.description,
     alternates: { canonical: `/work/${study.slug}` },
+    openGraph: {
+      title,
+      description: study.description,
+      url: `/work/${study.slug}`,
+      siteName: "ACP Designs Studio",
+      type: "article",
+    },
   };
 }
 

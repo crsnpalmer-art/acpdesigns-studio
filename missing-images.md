@@ -9,7 +9,7 @@ To replace an image: save the new one in `public/films/` under the same file nam
 If a spot ever loses its `src` in `src/content/slots.ts`, it goes back to a dashed card that
 reads "Higgsfield brief: ..." and visitors see that card too.
 
-Sizes, crops and full briefs: https://claude.ai/artifact/QDN3Rx3kBYjxAthFtJUjJ7
+Sizes, crops, and briefs live in the local studio spec.
 
 ## Home page, the four doors (4:5, 1080 x 1350)
 
@@ -59,7 +59,7 @@ brass connectors and the glass prism at the ends of the row.
 
 | Spot | Build | File name | Done |
 | --- | --- | --- | --- |
-| HF-30 | Human Atlas | `hf-30.jpg` | yes |
+| HF-30 | PT Customizable Beta | `hf-30.jpg` | yes |
 | HF-31 | Third Eye | `hf-31.jpg` | yes |
 | HF-32 | Jarvis | `hf-32.jpg` | yes |
 | HF-33 | Tablemate | `hf-33.jpg` | yes |

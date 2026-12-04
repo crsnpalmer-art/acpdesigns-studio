@@ -1,12 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HUMAN_GATE_TAG, pipelines } from "@/content/pipelines";
 import shared from "../screening.module.css";
 import styles from "./Systems.module.css";
 
+const HASH_TO_PIPELINE: Record<string, number> = {
+  "#lyra-line": 0,
+  "#workflows": 1,
+  "#leasing-pipeline": 3,
+  "#marketing-sites": 5,
+};
+
 export function PipelineMap() {
   const [selected, setSelected] = useState(0);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const idx = HASH_TO_PIPELINE[window.location.hash];
+      if (idx !== undefined) {
+        setSelected(idx);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
   const current = pipelines[selected];
 
   return (
